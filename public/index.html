@@ -6,8 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="RicoDessau – App-Entwicklung, Minecraft Plugins, Webdesign und IT-Dienstleistungen aus Dessau-Roßlau.">
     <link rel="stylesheet" href="css/style.css">
-
-    <!-- Firebase SDK (compat) -->
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 </head>
@@ -17,23 +15,17 @@
 <header class="header" id="pageHeader">
     <div class="header-inner">
         <a href="#" class="logo-wrap">
-            <img
-                src="assets/logo.png"
-                class="logo"
-                alt="RicoDessau Logo"
-                onerror="this.style.display='none';document.getElementById('logoFallback').style.display='flex';"
-            >
+            <img src="assets/logo.png" class="logo" alt="RicoDessau Logo"
+                onerror="this.style.display='none';document.getElementById('logoFallback').style.display='flex';">
             <span class="logo-fallback" id="logoFallback">RD</span>
             <div class="logo-text">
                 <span class="logo-name">RicoDessau</span>
                 <span class="logo-sub">Medien &amp; IT-Dienstleistungen</span>
             </div>
         </a>
-
         <div class="nav-toggle" id="navToggle">
             <span></span><span></span><span></span>
         </div>
-
         <nav class="nav" id="navMenu">
             <a href="#leistungen">Leistungen</a>
             <a href="#tech">Tech-Stack</a>
@@ -65,7 +57,6 @@
         <p class="section-eyebrow">Was ich biete</p>
         <h2>Leistungen</h2>
         <div class="grid grid-3">
-
             <div class="card">
                 <div class="card-icon">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -76,7 +67,6 @@
                 <h3>App-Entwicklung</h3>
                 <p>Mobile &amp; Desktop Apps für Android und Windows – nativ und performant, entwickelt mit Kotlin, Java und C#.</p>
             </div>
-
             <div class="card">
                 <div class="card-icon">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -86,7 +76,6 @@
                 <h3>Softwareentwicklung</h3>
                 <p>Individuelle Softwarelösungen und Automatisierungen – maßgeschneidert für deine spezifischen Anforderungen.</p>
             </div>
-
             <div class="card">
                 <div class="card-icon">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -96,7 +85,6 @@
                 <h3>Minecraft Paper Plugins</h3>
                 <p>Individuelle Paper-Plugins für Minecraft-Server – von Gameplay-Mechaniken bis hin zu Admin-Tools, entwickelt in Java.</p>
             </div>
-
             <div class="card">
                 <div class="card-icon">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -107,7 +95,6 @@
                 <h3>Webdesign &amp; Webentwicklung</h3>
                 <p>Moderne, responsive Websites – sauber gecoded in HTML &amp; CSS, optimiert für alle Geräte und schnelles Laden.</p>
             </div>
-
             <div class="card">
                 <div class="card-icon">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -117,7 +104,6 @@
                 <h3>IT-Dienstleistungen</h3>
                 <p>Technische Beratung, Systemeinrichtung und IT-Support – zuverlässig und praxisnah für Privat und Unternehmen.</p>
             </div>
-
             <div class="card">
                 <div class="card-icon">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -128,7 +114,6 @@
                 <h3>Content Creation &amp; Streaming</h3>
                 <p>Livestreams auf Twitch, Video-Content und Social-Media-Präsenz – technisch sauber und wachstumsorientiert.</p>
             </div>
-
         </div>
     </div>
 </section>
@@ -140,41 +125,13 @@
         <h2>Tech-Stack</h2>
         <p class="section-desc">Fundierte Kenntnisse in diesen Sprachen und Technologien – eingesetzt für eigene Projekte und Kundenlösungen.</p>
         <div class="tech-grid">
-            <div class="tech-badge">
-                <span class="tech-icon">⬛</span>
-                <span class="tech-name">C#</span>
-                <span class="tech-sub">Desktop &amp; Software</span>
-            </div>
-            <div class="tech-badge">
-                <span class="tech-icon">🟢</span>
-                <span class="tech-name">Kotlin</span>
-                <span class="tech-sub">Android Apps</span>
-            </div>
-            <div class="tech-badge">
-                <span class="tech-icon">🟠</span>
-                <span class="tech-name">Java</span>
-                <span class="tech-sub">Minecraft Plugins</span>
-            </div>
-            <div class="tech-badge">
-                <span class="tech-icon">🌐</span>
-                <span class="tech-name">HTML &amp; CSS</span>
-                <span class="tech-sub">Webentwicklung</span>
-            </div>
-            <div class="tech-badge">
-                <span class="tech-icon">🐍</span>
-                <span class="tech-name">Python</span>
-                <span class="tech-sub">Automatisierung</span>
-            </div>
-            <div class="tech-badge">
-                <span class="tech-icon">🔥</span>
-                <span class="tech-name">Firebase</span>
-                <span class="tech-sub">Hosting &amp; Datenbank</span>
-            </div>
-            <div class="tech-badge">
-                <span class="tech-icon">📦</span>
-                <span class="tech-name">Paper API</span>
-                <span class="tech-sub">MC Server Plugins</span>
-            </div>
+            <div class="tech-badge"><span class="tech-icon">⬛</span><span class="tech-name">C#</span><span class="tech-sub">Desktop &amp; Software</span></div>
+            <div class="tech-badge"><span class="tech-icon">🟢</span><span class="tech-name">Kotlin</span><span class="tech-sub">Android Apps</span></div>
+            <div class="tech-badge"><span class="tech-icon">🟠</span><span class="tech-name">Java</span><span class="tech-sub">Minecraft Plugins</span></div>
+            <div class="tech-badge"><span class="tech-icon">🌐</span><span class="tech-name">HTML &amp; CSS</span><span class="tech-sub">Webentwicklung</span></div>
+            <div class="tech-badge"><span class="tech-icon">🐍</span><span class="tech-name">Python</span><span class="tech-sub">Automatisierung</span></div>
+            <div class="tech-badge"><span class="tech-icon">🔥</span><span class="tech-name">Firebase</span><span class="tech-sub">Hosting &amp; Datenbank</span></div>
+            <div class="tech-badge"><span class="tech-icon">📦</span><span class="tech-name">Paper API</span><span class="tech-sub">MC Server Plugins</span></div>
         </div>
     </div>
 </section>
@@ -185,43 +142,30 @@
         <p class="section-eyebrow">Meine Arbeit</p>
         <h2>Projekte</h2>
         <div class="grid">
-
             <div class="card">
                 <div class="proj-badge">App</div>
                 <h3>Minecraft Community App</h3>
                 <p>Native Android-App für einen Minecraft-Server – mit Spielerstatistiken, Server-Status, Events und Community-Features, powered by Firebase.</p>
-                <div class="proj-tags">
-                    <span>Kotlin</span><span>Firebase</span><span>Android</span><span>Minecraft</span>
-                </div>
+                <div class="proj-tags"><span>Kotlin</span><span>Firebase</span><span>Android</span><span>Minecraft</span></div>
             </div>
-
             <div class="card">
                 <div class="proj-badge">Plugin</div>
                 <h3>Minecraft Paper Plugins</h3>
                 <p>Eigenentwickelte Paper-Plugins für Minecraft-Server – individuelle Gameplay-Mechaniken, Rangsysteme und Admin-Tools in Java.</p>
-                <div class="proj-tags">
-                    <span>Java</span><span>Paper API</span><span>Minecraft</span>
-                </div>
+                <div class="proj-tags"><span>Java</span><span>Paper API</span><span>Minecraft</span></div>
             </div>
-
             <div class="card">
                 <div class="proj-badge">Web</div>
                 <h3>Diese Homepage</h3>
                 <p>Eigenständig entwickelte Business-Homepage – statisches HTML/CSS mit Firebase Hosting und GitHub Actions für automatisches Deployment.</p>
-                <div class="proj-tags">
-                    <span>HTML</span><span>CSS</span><span>Firebase</span>
-                </div>
+                <div class="proj-tags"><span>HTML</span><span>CSS</span><span>Firebase</span></div>
             </div>
-
             <div class="card">
                 <div class="proj-badge">Stream</div>
                 <h3>RicoDessau auf Twitch</h3>
                 <p>Aktiver Streaming-Kanal mit Tech- und Coding-Content – aufgebaut mit professionellem Setup und wachsender Community.</p>
-                <div class="proj-tags">
-                    <span>Twitch</span><span>Content</span><span>Live</span>
-                </div>
+                <div class="proj-tags"><span>Twitch</span><span>Content</span><span>Live</span></div>
             </div>
-
         </div>
     </div>
 </section>
@@ -232,7 +176,6 @@
         <p class="section-eyebrow">Was Kunden sagen</p>
         <h2>Bewertungen</h2>
         <p class="section-desc">Echte Erfahrungen von Kunden und Kooperationspartnern. Alle Bewertungen werden vor Veröffentlichung geprüft.</p>
-
         <div class="reviews-grid" id="reviewsGrid">
             <div class="reviews-loading" id="reviewsLoading">
                 <div class="loading-dots"><span></span><span></span><span></span></div>
@@ -242,7 +185,6 @@
                 <p>Noch keine Bewertungen vorhanden. Sei der Erste!</p>
             </div>
         </div>
-
         <div class="review-submit-wrap">
             <button class="btn secondary" id="toggleReviewForm">+ Bewertung hinterlassen</button>
             <form class="review-form" id="reviewForm" style="display:none;" onsubmit="submitReview(event)">
@@ -325,8 +267,7 @@
 <footer class="footer">
     <div class="footer-inner">
         <div class="footer-logo">
-            <img src="assets/logo.png" class="footer-logo-img" alt="RicoDessau Logo"
-                 onerror="this.style.display='none'">
+            <img src="assets/logo.png" class="footer-logo-img" alt="RicoDessau Logo" onerror="this.style.display='none'">
             <span>© <span id="year"></span> RicoDessau – Medien &amp; IT-Dienstleistungen · Ricardo Renitzsch</span>
         </div>
         <div class="footer-links">
@@ -360,15 +301,15 @@ window.addEventListener('scroll', () => {
 });
 
 /* ── Mobile Nav ── */
-const toggle = document.getElementById('navToggle');
-const nav    = document.getElementById('navMenu');
-toggle.addEventListener('click', () => {
-    nav.classList.toggle('open');
-    toggle.classList.toggle('is-open');
+const navToggleBtn = document.getElementById('navToggle');
+const navMenu      = document.getElementById('navMenu');
+navToggleBtn.addEventListener('click', () => {
+    navMenu.classList.toggle('open');
+    navToggleBtn.classList.toggle('is-open');
 });
-nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    nav.classList.remove('open');
-    toggle.classList.remove('is-open');
+navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navMenu.classList.remove('open');
+    navToggleBtn.classList.remove('is-open');
 }));
 
 /* ── Kontaktformular ── */
@@ -379,10 +320,8 @@ function handleContactSubmit(e) {
 }
 
 /* ════════════════════════════════════════
-   BEWERTUNGEN
+   BEWERTUNGEN – Hilfsfunktionen
    ════════════════════════════════════════ */
-
-/* Hilfsfunktionen */
 function escapeHtml(str) {
     return String(str)
         .replace(/&/g, '&amp;')
@@ -406,7 +345,7 @@ function formatDate(ts) {
     return d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
 }
 
-/* Bewertungen laden */
+/* ── Bewertungen laden ── */
 async function loadReviews() {
     const grid    = document.getElementById('reviewsGrid');
     const loading = document.getElementById('reviewsLoading');
@@ -426,7 +365,7 @@ async function loadReviews() {
         }
 
         snap.forEach(doc => {
-            const r = doc.data();
+            const r    = doc.data();
             const card = document.createElement('div');
             card.className = 'review-card';
             card.innerHTML = `
@@ -442,4 +381,97 @@ async function loadReviews() {
             grid.appendChild(card);
         });
     } catch (err) {
-        loading.innerHTML = '<p style="color:var(--text-soft);font-size:0.88rem;">Bewertungen konnten nicht ge
+        loading.innerHTML = '<p style="color:var(--text-soft);font-size:0.88rem;">Bewertungen konnten nicht geladen werden.</p>';
+        console.error('loadReviews error:', err);
+    }
+}
+loadReviews();
+
+/* ── Formular Toggle ── */
+const toggleReviewBtn = document.getElementById('toggleReviewForm');
+const reviewForm      = document.getElementById('reviewForm');
+const cancelReviewBtn = document.getElementById('cancelReviewBtn');
+
+toggleReviewBtn.addEventListener('click', () => {
+    const isHidden = reviewForm.style.display === 'none';
+    reviewForm.style.display = isHidden ? 'flex' : 'none';
+    toggleReviewBtn.textContent = isHidden ? '✕ Abbrechen' : '+ Bewertung hinterlassen';
+});
+cancelReviewBtn.addEventListener('click', () => {
+    reviewForm.style.display = 'none';
+    toggleReviewBtn.textContent = '+ Bewertung hinterlassen';
+});
+
+/* ── Stern-Auswahl ── */
+const starBtns = document.querySelectorAll('.star-btn');
+const rRating  = document.getElementById('rRating');
+
+starBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        const val = parseInt(btn.dataset.val);
+        rRating.value = val;
+        starBtns.forEach(b => {
+            b.classList.toggle('active', parseInt(b.dataset.val) <= val);
+        });
+    });
+    btn.addEventListener('mouseenter', () => {
+        const val = parseInt(btn.dataset.val);
+        starBtns.forEach(b => {
+            b.classList.toggle('hover', parseInt(b.dataset.val) <= val);
+        });
+    });
+});
+document.getElementById('starInput').addEventListener('mouseleave', () => {
+    starBtns.forEach(b => b.classList.remove('hover'));
+});
+
+/* ── Zeichenzähler ── */
+document.getElementById('rText').addEventListener('input', function () {
+    document.getElementById('charCount').textContent = `${this.value.length} / 500`;
+});
+
+/* ── Bewertung absenden ── */
+async function submitReview(e) {
+    e.preventDefault();
+    const btn     = document.getElementById('submitReviewBtn');
+    const success = document.getElementById('reviewSuccess');
+    const error   = document.getElementById('reviewError');
+    const name    = document.getElementById('rName').value.trim();
+    const rating  = parseInt(rRating.value);
+    const text    = document.getElementById('rText').value.trim();
+
+    error.textContent = '';
+    success.classList.remove('visible');
+
+    if (rating < 1) {
+        error.textContent = 'Bitte wähle eine Sternbewertung aus.';
+        return;
+    }
+
+    btn.disabled    = true;
+    btn.textContent = 'Wird gesendet…';
+
+    try {
+        await db.collection('reviews').add({
+            name,
+            rating,
+            text,
+            status:    'pending',
+            timestamp: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        success.classList.add('visible');
+        e.target.reset();
+        rRating.value = 0;
+        starBtns.forEach(b => b.classList.remove('active'));
+        document.getElementById('charCount').textContent = '0 / 500';
+    } catch (err) {
+        error.textContent = 'Fehler beim Senden. Bitte versuche es erneut.';
+        console.error('submitReview error:', err);
+    } finally {
+        btn.disabled    = false;
+        btn.textContent = 'Absenden';
+    }
+}
+</script>
+</body>
+</html>
