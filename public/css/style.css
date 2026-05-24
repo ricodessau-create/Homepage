@@ -8,6 +8,21 @@
     --radius: 14px;
 }
 
+body.light {
+    background: #f5f5f5;
+    color: #111;
+}
+
+body.light .section-inner,
+body.light .hero-inner {
+    background: #ffffff;
+    color: #111;
+}
+
+body.light .nav a {
+    color: #333;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -80,6 +95,37 @@ body {
 .nav a:hover {
     color: var(--text);
     background: rgba(255, 255, 255, 0.05);
+}
+
+.nav-toggle {
+    width: 32px;
+    height: 24px;
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+}
+
+.nav-toggle span {
+    height: 3px;
+    background: var(--text);
+    border-radius: 3px;
+    transition: 0.3s;
+}
+
+.nav.open {
+    display: flex;
+}
+
+.theme-btn {
+    margin-left: 12px;
+    background: rgba(255,255,255,0.08);
+    border: none;
+    padding: 8px 12px;
+    border-radius: 999px;
+    color: var(--text);
+    cursor: pointer;
+    font-size: 1rem;
 }
 
 .hero {
@@ -214,7 +260,31 @@ body {
 }
 
 @media (max-width: 840px) {
-    .grid-3 {
-        grid-template-columns: 1fr;
+    .nav {
+        position: absolute;
+        top: 70px;
+        right: 18px;
+        background: rgba(5, 7, 18, 0.95);
+        flex-direction: column;
+        padding: 18px;
+        border-radius: 14px;
+        display: none;
+        gap: 12px;
+    }
+
+    .nav-toggle {
+        display: flex;
+    }
+
+    .nav-toggle.open span:nth-child(1) {
+        transform: rotate(45deg) translateY(8px);
+    }
+
+    .nav-toggle.open span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .nav-toggle.open span:nth-child(3) {
+        transform: rotate(-45deg) translateY(-8px);
     }
 }
