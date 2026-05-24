@@ -233,7 +233,6 @@
         <h2>Bewertungen</h2>
         <p class="section-desc">Echte Erfahrungen von Kunden und Kooperationspartnern. Alle Bewertungen werden vor Veröffentlichung geprüft.</p>
 
-        <!-- Bewertungen werden hier per JS geladen -->
         <div class="reviews-grid" id="reviewsGrid">
             <div class="reviews-loading" id="reviewsLoading">
                 <div class="loading-dots"><span></span><span></span><span></span></div>
@@ -244,7 +243,6 @@
             </div>
         </div>
 
-        <!-- Formular zum Einreichen -->
         <div class="review-submit-wrap">
             <button class="btn secondary" id="toggleReviewForm">+ Bewertung hinterlassen</button>
             <form class="review-form" id="reviewForm" style="display:none;" onsubmit="submitReview(event)">
@@ -340,16 +338,15 @@
 
 <script>
 /* ════════════════════════════════════════
-   FIREBASE CONFIG – hier deine Daten eintragen!
-   Firebase Console → Projekteinstellungen → Deine Apps
+   FIREBASE CONFIG
    ════════════════════════════════════════ */
 const firebaseConfig = {
-    apiKey:            "DEIN_API_KEY",
-    authDomain:        "DEIN_PROJECT.firebaseapp.com",
-    projectId:         "DEIN_PROJECT_ID",
-    storageBucket:     "DEIN_PROJECT.appspot.com",
-    messagingSenderId: "DEINE_SENDER_ID",
-    appId:             "DEINE_APP_ID"
+    apiKey:            "AIzaSyAOveNB-jjzS2mILQ9lgzGJnV8u_Gu9Evw",
+    authDomain:        "ricodessau-homepage.firebaseapp.com",
+    projectId:         "ricodessau-homepage",
+    storageBucket:     "ricodessau-homepage.firebasestorage.app",
+    messagingSenderId: "543666160695",
+    appId:             "1:543666160695:web:4115d2da62681e7cab6bb2"
 };
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
@@ -385,7 +382,16 @@ function handleContactSubmit(e) {
    BEWERTUNGEN
    ════════════════════════════════════════ */
 
-/* Sterne rendern */
+/* Hilfsfunktionen */
+function escapeHtml(str) {
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+}
+
 function starsHTML(rating) {
     let s = '';
     for (let i = 1; i <= 5; i++) {
@@ -394,7 +400,6 @@ function starsHTML(rating) {
     return s;
 }
 
-/* Datum formatieren */
 function formatDate(ts) {
     if (!ts) return '';
     const d = ts.toDate ? ts.toDate() : new Date(ts);
@@ -437,10 +442,4 @@ async function loadReviews() {
             grid.appendChild(card);
         });
     } catch (err) {
-        loading.innerHTML = '<p style="color:var(--text-soft);font-size:0.88rem;">Bewertungen konnten nicht geladen werden.</p>';
-        console.error(err);
-    }
-}
-loadReviews();
-
-/* Formular Tog
+        loading.innerHTML = '<p style="color:var(--text-soft);font-size:0.88rem;">Bewertungen konnten nicht ge
