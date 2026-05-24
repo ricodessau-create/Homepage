@@ -17,11 +17,20 @@
                 <span class="logo-sub">Web Solutions</span>
             </div>
         </div>
-        <nav class="nav">
+
+        <div class="nav-toggle" id="navToggle">
+            <span></span><span></span><span></span>
+        </div>
+
+        <nav class="nav" id="navMenu">
             <a href="#leistungen">Leistungen</a>
             <a href="#referenzen">Referenzen</a>
             <a href="#kontakt">Kontakt</a>
+            <a href="impressum.html">Impressum</a>
+            <a href="datenschutz.html">Datenschutz</a>
         </nav>
+
+        <button id="themeToggle" class="theme-btn">☀️</button>
     </div>
 </header>
 
@@ -101,6 +110,19 @@
 </footer>
 
 <script>
+    const navToggle = document.getElementById("navToggle");
+    const navMenu = document.getElementById("navMenu");
+    navToggle.onclick = () => {
+        navMenu.classList.toggle("open");
+        navToggle.classList.toggle("open");
+    };
+
+    const themeBtn = document.getElementById("themeToggle");
+    themeBtn.onclick = () => {
+        document.body.classList.toggle("light");
+        themeBtn.textContent = document.body.classList.contains("light") ? "🌙" : "☀️";
+    };
+
     document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 
