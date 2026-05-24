@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Rico Dessau – Web Solutions</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-inner">
+        <div class="logo-wrap">
+            <img src="assets/logo.png" class="logo">
+            <div class="logo-text">
+                <span class="logo-name">RICO DESSAU</span>
+                <span class="logo-sub">Web Solutions</span>
+            </div>
+        </div>
+        <nav class="nav">
+            <a href="#leistungen">Leistungen</a>
+            <a href="#referenzen">Referenzen</a>
+            <a href="#kontakt">Kontakt</a>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-inner">
+        <h1>Professionelle Weblösungen für Unternehmen</h1>
+        <p>Moderne, schnelle und sichere Websites – maßgeschneidert für deinen Business‑Erfolg.</p>
+        <div class="hero-actions">
+            <a href="#leistungen" class="btn primary">Leistungen</a>
+            <a href="#kontakt" class="btn secondary">Kontakt</a>
+        </div>
+    </div>
+</section>
+
+<section id="leistungen" class="section">
+    <div class="section-inner">
+        <h2>Leistungen</h2>
+        <div class="grid-3">
+            <div class="card">
+                <h3>Business Websites</h3>
+                <p>Moderne, seriöse und schnelle Unternehmensseiten – optimiert für alle Geräte.</p>
+            </div>
+            <div class="card">
+                <h3>Branding & Design</h3>
+                <p>Visuelle Identitäten, die Vertrauen schaffen und deine Marke stärken.</p>
+            </div>
+            <div class="card">
+                <h3>Hosting & Deployment</h3>
+                <p>Firebase‑Hosting, GitHub‑Workflows und sichere Deployment‑Pipelines.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="referenzen" class="section">
+    <div class="section-inner">
+        <h2>Referenzen</h2>
+        <div class="grid-3">
+            <div class="card">
+                <h3>Landingpages</h3>
+                <p>Konversionsstarke Seiten für Kampagnen und Produktvorstellungen.</p>
+            </div>
+            <div class="card">
+                <h3>Portfolio Websites</h3>
+                <p>Strukturierte, klare und moderne Präsentationen für Freelancer & Firmen.</p>
+            </div>
+            <div class="card">
+                <h3>Corporate Webdesign</h3>
+                <p>Seriöse, CI‑konforme Webauftritte für Unternehmen jeder Größe.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="kontakt" class="section">
+    <div class="section-inner">
+        <h2>Kontakt</h2>
+        <p>Bereit für dein Projekt? Lass uns sprechen.</p>
+        <form class="form">
+            <input type="text" placeholder="Name">
+            <input type="email" placeholder="E-Mail">
+            <textarea rows="4" placeholder="Nachricht"></textarea>
+            <button class="btn primary">Absenden</button>
+        </form>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-inner">
+        <span>© <span id="year"></span> Rico Dessau</span>
+        <div class="footer-links">
+            <a href="#leistungen">Leistungen</a>
+            <a href="#referenzen">Referenzen</a>
+            <a href="#kontakt">Kontakt</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
