@@ -2,21 +2,23 @@
 <html lang="de">
 <head>
     <meta charset="UTF-8">
-    <title>Rico Dessau – Web Solutions</title>
+    <title>RicoDessau – Medien & IT-Dienstleistungen</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="RicoDessau – Software- und App-Entwicklung, Webdesign, IT-Dienstleistungen und Content Creation aus Dessau-Roßlau.">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
+<!-- ═══ HEADER ═══ -->
 <header class="header">
     <div class="header-inner">
-        <div class="logo-wrap">
-            <img src="assets/logo.png" class="logo">
+        <a href="#" class="logo-wrap">
+            <img src="assets/logo.png" class="logo" alt="RicoDessau Logo">
             <div class="logo-text">
-                <span class="logo-name">RICO DESSAU</span>
-                <span class="logo-sub">Web Solutions</span>
+                <span class="logo-name">RicoDessau</span>
+                <span class="logo-sub">Medien &amp; IT-Dienstleistungen</span>
             </div>
-        </div>
+        </a>
 
         <div class="nav-toggle" id="navToggle">
             <span></span><span></span><span></span>
@@ -24,106 +26,267 @@
 
         <nav class="nav" id="navMenu">
             <a href="#leistungen">Leistungen</a>
-            <a href="#referenzen">Referenzen</a>
+            <a href="#tech">Tech-Stack</a>
+            <a href="#referenzen">Projekte</a>
             <a href="#kontakt">Kontakt</a>
             <a href="impressum.html">Impressum</a>
             <a href="datenschutz.html">Datenschutz</a>
         </nav>
-
-        <button id="themeToggle" class="theme-btn">☀️</button>
     </div>
 </header>
 
+<!-- ═══ HERO ═══ -->
 <section class="hero">
     <div class="hero-inner">
-        <h1>Professionelle Weblösungen für Unternehmen</h1>
-        <p>Moderne, schnelle und sichere Websites – maßgeschneidert für deinen Business‑Erfolg.</p>
+        <p class="hero-eyebrow">&lt;/&gt; &nbsp;Software · Content · Lösungen</p>
+        <h1>Dein Partner für<br>App-Entwicklung &amp; digitale Medien</h1>
+        <p>Maßgeschneiderte Software, moderne Websites und professioneller Content –<br>alles aus einer Hand, von Ricardo Renitzsch aus Dessau-Roßlau.</p>
         <div class="hero-actions">
-            <a href="#leistungen" class="btn primary">Leistungen</a>
-            <a href="#kontakt" class="btn secondary">Kontakt</a>
+            <a href="#leistungen" class="btn primary">Leistungen entdecken</a>
+            <a href="#kontakt" class="btn secondary">Kontakt aufnehmen</a>
         </div>
     </div>
 </section>
 
+<!-- ═══ LEISTUNGEN ═══ -->
 <section id="leistungen" class="section">
     <div class="section-inner">
+        <p class="section-eyebrow">Was ich biete</p>
         <h2>Leistungen</h2>
-        <div class="grid-3">
+        <div class="grid grid-3">
+
             <div class="card">
-                <h3>Business Websites</h3>
-                <p>Moderne, seriöse und schnelle Unternehmensseiten – optimiert für alle Geräte.</p>
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="5" y="2" width="14" height="20" rx="2"/>
+                        <line x1="12" y1="18" x2="12.01" y2="18" stroke-width="2.5"/>
+                    </svg>
+                </div>
+                <h3>App-Entwicklung</h3>
+                <p>Mobile &amp; Desktop Apps für Android und Windows – nativ und performant, entwickelt mit Kotlin, Java und C#.</p>
             </div>
+
             <div class="card">
-                <h3>Branding & Design</h3>
-                <p>Visuelle Identitäten, die Vertrauen schaffen und deine Marke stärken.</p>
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+                    </svg>
+                </div>
+                <h3>Softwareentwicklung</h3>
+                <p>Individuelle Softwarelösungen und Automatisierungen – maßgeschneidert für deine Anforderungen.</p>
             </div>
+
             <div class="card">
-                <h3>Hosting & Deployment</h3>
-                <p>Firebase‑Hosting, GitHub‑Workflows und sichere Deployment‑Pipelines.</p>
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="3" width="20" height="14" rx="2"/>
+                        <polyline points="8 21 12 17 16 21"/>
+                    </svg>
+                </div>
+                <h3>Webdesign &amp; Webentwicklung</h3>
+                <p>Moderne, responsive Websites – sauber gecoded in HTML &amp; CSS, optimiert für alle Geräte und schnelles Laden.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                </div>
+                <h3>IT-Dienstleistungen</h3>
+                <p>Technische Beratung, Systemeinrichtung und IT-Support – zuverlässig und praxisnah für Privatpersonen und Unternehmen.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="23 7 16 12 23 17 23 7"/>
+                        <rect x="1" y="5" width="15" height="14" rx="2"/>
+                    </svg>
+                </div>
+                <h3>Content Creation &amp; Streaming</h3>
+                <p>Livestreams auf Twitch, Video-Content und Social-Media-Präsenz – authentisch, technisch sauber und wachstumsorientiert.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+                    </svg>
+                </div>
+                <h3>Hosting &amp; Deployment</h3>
+                <p>Firebase Hosting, GitHub Actions und CI/CD-Pipelines – dein Projekt läuft schnell, sicher und automatisiert.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ═══ TECH-STACK ═══ -->
+<section id="tech" class="section section-alt">
+    <div class="section-inner">
+        <p class="section-eyebrow">Womit ich arbeite</p>
+        <h2>Tech-Stack</h2>
+        <p class="section-desc">Fundierte Kenntnisse in diesen Sprachen und Technologien – eingesetzt für eigene Projekte und Kundenlösungen.</p>
+        <div class="tech-grid">
+            <div class="tech-badge">
+                <span class="tech-icon">⬛</span>
+                <span class="tech-name">C#</span>
+                <span class="tech-sub">Desktop &amp; Software</span>
+            </div>
+            <div class="tech-badge">
+                <span class="tech-icon">🟢</span>
+                <span class="tech-name">Kotlin</span>
+                <span class="tech-sub">Android Apps</span>
+            </div>
+            <div class="tech-badge">
+                <span class="tech-icon">🟠</span>
+                <span class="tech-name">Java</span>
+                <span class="tech-sub">Backend &amp; Apps</span>
+            </div>
+            <div class="tech-badge">
+                <span class="tech-icon">🌐</span>
+                <span class="tech-name">HTML &amp; CSS</span>
+                <span class="tech-sub">Webentwicklung</span>
+            </div>
+            <div class="tech-badge">
+                <span class="tech-icon">🐍</span>
+                <span class="tech-name">Python</span>
+                <span class="tech-sub">Automatisierung &amp; Skripte</span>
+            </div>
+            <div class="tech-badge">
+                <span class="tech-icon">🔥</span>
+                <span class="tech-name">Firebase</span>
+                <span class="tech-sub">Hosting &amp; Datenbank</span>
             </div>
         </div>
     </div>
 </section>
 
+<!-- ═══ REFERENZEN / PROJEKTE ═══ -->
 <section id="referenzen" class="section">
     <div class="section-inner">
-        <h2>Referenzen</h2>
-        <div class="grid-3">
+        <p class="section-eyebrow">Meine Arbeit</p>
+        <h2>Projekte</h2>
+        <div class="grid">
+
             <div class="card">
-                <h3>Landingpages</h3>
-                <p>Konversionsstarke Seiten für Kampagnen und Produktvorstellungen.</p>
+                <div class="proj-badge">App</div>
+                <h3>Community-App</h3>
+                <p>Eigenentwickelte App für die RicoDessau-Community – mit Firebase-Backend, Echtzeit-Daten und nativem Android-UI.</p>
+                <div class="proj-tags">
+                    <span>Kotlin</span><span>Firebase</span><span>Android</span>
+                </div>
             </div>
+
             <div class="card">
-                <h3>Portfolio Websites</h3>
-                <p>Strukturierte, klare und moderne Präsentationen für Freelancer & Firmen.</p>
+                <div class="proj-badge">Web</div>
+                <h3>Diese Homepage</h3>
+                <p>Eigenständig entwickelte Business-Homepage – statisches HTML/CSS, deployed via Firebase Hosting und GitHub Actions.</p>
+                <div class="proj-tags">
+                    <span>HTML</span><span>CSS</span><span>Firebase</span>
+                </div>
             </div>
+
             <div class="card">
-                <h3>Corporate Webdesign</h3>
-                <p>Seriöse, CI‑konforme Webauftritte für Unternehmen jeder Größe.</p>
+                <div class="proj-badge">Stream</div>
+                <h3>RicoDessau auf Twitch</h3>
+                <p>Aktiver Streaming-Kanal mit Tech- und Coding-Content – aufgebaut mit professionellem Setup und wachsender Community.</p>
+                <div class="proj-tags">
+                    <span>Twitch</span><span>Content</span><span>Live</span>
+                </div>
             </div>
+
         </div>
     </div>
 </section>
 
-<section id="kontakt" class="section">
+<!-- ═══ KONTAKT ═══ -->
+<section id="kontakt" class="section section-alt">
     <div class="section-inner">
+        <p class="section-eyebrow">Lass uns reden</p>
         <h2>Kontakt</h2>
-        <p>Bereit für dein Projekt? Lass uns sprechen.</p>
-        <form class="form">
-            <input type="text" placeholder="Name">
-            <input type="email" placeholder="E-Mail">
-            <textarea rows="4" placeholder="Nachricht"></textarea>
-            <button class="btn primary">Absenden</button>
-        </form>
+        <p class="section-desc">Du hast ein Projekt, eine Idee oder eine Frage? Schreib mir – ich melde mich innerhalb von 24 Stunden.</p>
+        <div class="contact-grid">
+            <div>
+                <p style="margin-bottom:14px; color:var(--text-soft); font-size:0.93rem;">Ich freue mich auf deine Anfrage – egal ob Webprojekt, App-Entwicklung, IT-Support oder Content-Kooperation.</p>
+                <ul class="contact-list">
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        <a href="mailto:kontakt@ricodessau.de">kontakt@ricodessau.de</a>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        Dessau-Roßlau, Sachsen-Anhalt
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2H3v16h5l3 3 3-3h7V2z"/></svg>
+                        Twitch: <a href="https://twitch.tv/ricodessau" target="_blank" rel="noopener">twitch.tv/ricodessau</a>
+                    </li>
+                </ul>
+            </div>
+            <form class="contact-form" onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label for="cName">Name</label>
+                    <input type="text" id="cName" placeholder="Dein Name" required>
+                </div>
+                <div class="form-group">
+                    <label for="cEmail">E-Mail</label>
+                    <input type="email" id="cEmail" placeholder="deine@email.de" required>
+                </div>
+                <div class="form-group">
+                    <label for="cMsg">Nachricht</label>
+                    <textarea id="cMsg" rows="4" placeholder="Beschreibe dein Anliegen..." required></textarea>
+                </div>
+                <button type="submit" class="btn primary" style="width:100%;">Nachricht senden →</button>
+                <p class="form-success" id="formSuccess">✓ Danke! Ich melde mich bald.</p>
+            </form>
+        </div>
     </div>
 </section>
 
+<!-- ═══ FOOTER ═══ -->
 <footer class="footer">
     <div class="footer-inner">
-        <span>© <span id="year"></span> Rico Dessau</span>
+        <div class="footer-logo">
+            <img src="assets/logo.png" class="footer-logo-img" alt="RicoDessau Logo">
+            <span>© <span id="year"></span> RicoDessau – Medien &amp; IT-Dienstleistungen · Ricardo Renitzsch</span>
+        </div>
         <div class="footer-links">
-            <a href="#leistungen">Leistungen</a>
-            <a href="#referenzen">Referenzen</a>
-            <a href="#kontakt">Kontakt</a>
+            <a href="impressum.html">Impressum</a>
+            <a href="datenschutz.html">Datenschutz</a>
         </div>
     </div>
 </footer>
 
 <script>
-    const navToggle = document.getElementById("navToggle");
-    const navMenu = document.getElementById("navMenu");
-    navToggle.onclick = () => {
-        navMenu.classList.toggle("open");
-        navToggle.classList.toggle("open");
-    };
+    // Jahr automatisch setzen
+    document.getElementById('year').textContent = new Date().getFullYear();
 
-    const themeBtn = document.getElementById("themeToggle");
-    themeBtn.onclick = () => {
-        document.body.classList.toggle("light");
-        themeBtn.textContent = document.body.classList.contains("light") ? "🌙" : "☀️";
-    };
+    // Mobile Nav
+    const toggle = document.getElementById('navToggle');
+    const nav    = document.getElementById('navMenu');
+    toggle.addEventListener('click', () => {
+        nav.classList.toggle('open');
+        toggle.classList.toggle('is-open');
+    });
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+        nav.classList.remove('open');
+        toggle.classList.remove('is-open');
+    }));
 
-    document.getElementById("year").textContent = new Date().getFullYear();
+    // Navbar scrolled
+    window.addEventListener('scroll', () => {
+        document.querySelector('.header').classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // Kontaktformular Demo
+    function handleSubmit(e) {
+        e.preventDefault();
+        document.getElementById('formSuccess').classList.add('visible');
+        e.target.reset();
+    }
 </script>
 
 </body>
