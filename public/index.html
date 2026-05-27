@@ -375,6 +375,9 @@
 </footer>
 
 <script>
+/* ════════════════════════════════════════
+   FIREBASE CONFIG
+   ════════════════════════════════════════ */
 const firebaseConfig = {
     apiKey:            "AIzaSyAOveNB-jjzS2mILQ9lgzGJnV8u_Gu9Evw",
     authDomain:        "ricodessau-homepage.firebaseapp.com",
@@ -383,4 +386,166 @@ const firebaseConfig = {
     messagingSenderId: "543666160695",
     appId:             "1:543666160695:web:4115d2da62681e7cab6bb2"
 };
-f
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+/* ── Jahr ── */
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ── Navbar scroll ── */
+window.addEventListener('scroll', () => {
+    document.getElementById('pageHeader').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+/* ── Mobile Nav ── */
+const navToggleBtn = document.getElementById('navToggle');
+const navMenu      = document.getElementById('navMenu');
+navToggleBtn.addEventListener('click', () => {
+    navMenu.classList.toggle('open');
+    navToggleBtn.classList.toggle('is-open');
+});
+navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navMenu.classList.remove('open');
+    navToggleBtn.classList.remove('is-open');
+}));
+
+/* ── Kontaktformular ── */
+function handleContactSubmit(e) {
+    e.preventDefault();
+    document.getElementById('contactSuccess').classList.add('visible');
+    e.target.reset();
+}
+
+/* ════════════════════════════════════════
+   BEWERTUNGEN – Hilfsfunktionen
+   ════════════════════════════════════════ */
+function escapeHtml(str) {
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+}
+function starsHTML(rating) {
+    let s = '';
+    for (let i = 1; i <= 5; i++) {
+        s += `<span class="star ${i <= rating ? 'filled' : ''}" aria-hidden="true">★</span>`;
+    }
+    return s;
+}
+function formatDate(ts) {
+    if (!ts) return '';
+    const d = ts.toDate ? ts.toDate() : new Date(ts);
+    return d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+}
+
+/* ── Bewertungen laden ── */
+async function loadReviews() {
+    const grid    = document.getElementById('reviewsGrid');
+    const loading = document.getElementById('reviewsLoading');
+    const empty   = document.getElementById('reviewsEmpty');
+    try {
+        const snap = await db.collection('reviews')
+            .where('status', '==', 'approved')
+            .orderBy('timestamp', 'desc')
+            .limit(12)
+            .get();
+        loading.style.display = 'none';
+        if (snap.empty) { empty.style.display = 'block'; return; }
+        snap.forEach(doc => {
+            const r    = doc.data();
+            const card = document.createElement('div');
+            card.className = 'review-card';
+            card.innerHTML = `
+                <div class="review-stars">${starsHTML(r.rating)}</div>
+                <p class="review-text">${escapeHtml(r.text)}</p>
+                <div class="review-author">
+                    <span class="review-avatar">${escapeHtml(r.name.charAt(0).toUpperCase())}</span>
+                    <div>
+                        <strong>${escapeHtml(r.name)}</strong>
+                        <span class="review-date">${formatDate(r.timestamp)}</span>
+                    </div>
+                </div>`;
+            grid.appendChild(card);
+        });
+    } catch (err) {
+        loading.innerHTML = '<p style="color:var(--text-soft);font-size:0.88rem;">Bewertungen konnten nicht geladen werden.</p>';
+        console.error('loadReviews error:', err);
+    }
+}
+loadReviews();
+
+/* ── Formular Toggle ── */
+const toggleReviewBtn = document.getElementById('toggleReviewForm');
+const reviewForm      = document.getElementById('reviewForm');
+const cancelReviewBtn = document.getElementById('cancelReviewBtn');
+toggleReviewBtn.addEventListener('click', () => {
+    const isHidden = reviewForm.style.display === 'none';
+    reviewForm.style.display = isHidden ? 'flex' : 'none';
+    toggleReviewBtn.textContent = isHidden ? '✕ Abbrechen' : '+ Bewertung hinterlassen';
+});
+cancelReviewBtn.addEventListener('click', () => {
+    reviewForm.style.display = 'none';
+    toggleReviewBtn.textContent = '+ Bewertung hinterlassen';
+});
+
+/* ── Stern-Auswahl ── */
+const starBtns = document.querySelectorAll('.star-btn');
+const rRating  = document.getElementById('rRating');
+starBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        const val = parseInt(btn.dataset.val);
+        rRating.value = val;
+        starBtns.forEach(b => { b.classList.toggle('active', parseInt(b.dataset.val) <= val); });
+    });
+    btn.addEventListener('mouseenter', () => {
+        const val = parseInt(btn.dataset.val);
+        starBtns.forEach(b => { b.classList.toggle('hover', parseInt(b.dataset.val) <= val); });
+    });
+});
+document.getElementById('starInput').addEventListener('mouseleave', () => {
+    starBtns.forEach(b => b.classList.remove('hover'));
+});
+
+/* ── Zeichenzähler ── */
+document.getElementById('rText').addEventListener('input', function () {
+    document.getElementById('charCount').textContent = `${this.value.length} / 500`;
+});
+
+/* ── Bewertung absenden ── */
+async function submitReview(e) {
+    e.preventDefault();
+    const btn     = document.getElementById('submitReviewBtn');
+    const success = document.getElementById('reviewSuccess');
+    const error   = document.getElementById('reviewError');
+    const name    = document.getElementById('rName').value.trim();
+    const rating  = parseInt(rRating.value);
+    const text    = document.getElementById('rText').value.trim();
+    error.textContent = '';
+    success.classList.remove('visible');
+    if (rating < 1) { error.textContent = 'Bitte wähle eine Sternbewertung aus.'; return; }
+    btn.disabled    = true;
+    btn.textContent = 'Wird gesendet…';
+    try {
+        await db.collection('reviews').add({
+            name, rating, text,
+            status:    'pending',
+            timestamp: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        success.classList.add('visible');
+        e.target.reset();
+        rRating.value = 0;
+        starBtns.forEach(b => b.classList.remove('active'));
+        document.getElementById('charCount').textContent = '0 / 500';
+    } catch (err) {
+        error.textContent = 'Fehler beim Senden. Bitte versuche es erneut.';
+        console.error('submitReview error:', err);
+    } finally {
+        btn.disabled    = false;
+        btn.textContent = 'Absenden';
+    }
+}
+</script>
+</body>
+</html>
