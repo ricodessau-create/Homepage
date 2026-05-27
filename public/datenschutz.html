@@ -9,19 +9,18 @@
 <body>
 <header class="header">
     <div class="header-inner">
-        <div class="logo-wrap">
-            <img src="assets/logo.png" class="logo" alt="RicoDessau Logo">
-            <div class="logo-text">
-                <span class="logo-name">RicoDessau – Medien & IT-Dienstleistungen</span>
-            </div>
-        </div>
+        <a href="index.html" class="logo-wrap">
+            <img src="assets/logo.png" class="logo" alt="RicoDessau Logo"
+                onerror="this.style.display='none';document.getElementById('logoFallback').style.display='flex';">
+            <span class="logo-fallback" id="logoFallback">RD</span>
+        </a>
         <div class="nav-toggle" id="navToggle">
             <span></span><span></span><span></span>
         </div>
         <nav class="nav" id="navMenu">
             <a href="index.html#leistungen">Leistungen</a>
             <a href="index.html#tech">Tech-Stack</a>
-            <a href="index.html#referenzen">Projekte</a>
+            <a href="index.html#projekte">Projekte</a>
             <a href="index.html#kontakt">Kontakt</a>
             <a href="impressum.html">Impressum</a>
             <a href="datenschutz.html">Datenschutz</a>
@@ -44,7 +43,7 @@
             <p>Der Schutz deiner persönlichen Daten ist mir wichtig. Personenbezogene Daten werden vertraulich und entsprechend den gesetzlichen Datenschutzvorschriften sowie dieser Datenschutzerklärung behandelt.</p>
 
             <h2 style="margin-top:18px;">Server-Logfiles</h2>
-            <p>Beim Aufruf dieser Website werden automatisch Informationen durch den Hosting-Provider erfasst (z. B. IP-Adresse, Datum und Uhrzeit des Abrufs, verwendeter Browser). Diese Daten werden ausschließlich zur Sicherstellung eines störungsfreien Betriebs und zur Verbesserung des Angebots ausgewertet.</p>
+            <p>Beim Aufruf dieser Website werden automatisch Informationen durch den Hosting-Provider erfasst (z. B. IP-Adresse, Datum und Uhrzeit des Abrufs, verwendeter Browser). Diese Daten werden ausschließlich zur Sicherstellung eines störungsfreien Betriebs und zur Verbesserung des Angebots ausgewertet.</p>
 
             <h2 style="margin-top:18px;">Kontaktaufnahme</h2>
             <p>Wenn du per E-Mail Kontakt aufnimmst, werden die von dir übermittelten Daten zur Bearbeitung der Anfrage gespeichert. Diese Daten werden ohne deine Einwilligung nicht an Dritte weitergegeben.</p>
@@ -66,7 +65,7 @@
 
 <footer class="footer">
     <div class="footer-inner">
-        <span>© <span id="year"></span> RicoDessau – Medien & IT-Dienstleistungen</span>
+        <span>© <span id="year"></span> RicoDessau – Medien & IT-Dienstleistungen · Ricardo Renitzsch</span>
         <div class="footer-links">
             <a href="impressum.html">Impressum</a>
             <a href="datenschutz.html">Datenschutz</a>
