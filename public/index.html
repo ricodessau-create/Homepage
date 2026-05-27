@@ -2,12 +2,12 @@
 <html lang="de">
 <head>
     <meta charset="UTF-8">
-    <title>Medien & IT-Dienstleistungen – RicoDessau</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RicoDessau – Medien & IT-Dienstleistungen</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -15,7 +15,7 @@
         <div class="header-inner">
             <div class="logo-wrap">
                 <a href="index.html">
-                    <img src="assets/logo.png" class="logo" alt="RicoDessau Logo">
+                    <img src="assets/logo.png" class="header-logo" alt="Logo">
                 </a>
             </div>
             <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen">
@@ -24,139 +24,152 @@
                 <span class="bar"></span>
             </button>
             <nav class="nav" id="navMenu">
-                <a href="#leistungen">Dienstleistungen</a>
+                <a href="#leistungen">Leistungen</a>
                 <a href="#projekte">Projekte</a>
                 <a href="#techstack">Tech Stack</a>
-                <a href="#kontakt" class="btn-nav">Kontakt</a>
+                <a href="#kontakt" class="btn-kontakt">Kontakt</a>
             </nav>
         </div>
     </header>
 
     <section class="hero">
         <div class="hero-inner">
-            <div class="hero-content">
-                <h1>Zukunftsfähige IT-Lösungen & innovative Medienpräsenzen</h1>
-                <p>Ich unterstütze Sie bei der Konzeption, Entwicklung und Skalierung digitaler Produkte. Maßgeschneiderter Code, durchdachte User Experience und performante Architekturen.</p>
-                <div class="hero-actions">
-                    <a href="#projekte" class="btn btn-primary">Projekte ansehen</a>
-                    <a href="#kontakt" class="btn btn-secondary">Projekt anfragen</a>
+            <h1 class="hero-title">Medien & <br><span class="text-gradient">IT-Dienstleistungen</span></h1>
+            <p class="hero-subtitle">Professionelle Softwareentwicklung, moderne Webauftritte und maßgeschneiderte digitale Lösungen für Ihr Unternehmen.</p>
+            <div class="hero-actions">
+                <a href="#projekte" class="btn btn-primary">Projekte ansehen</a>
+                <a href="#kontakt" class="btn btn-secondary">Kontakt aufnehmen</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="leistungen" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Portfolio</span>
+                <h2 class="section-title">Meine Dienstleistungen</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">💻</div>
+                    <h3>Webentwicklung</h3>
+                    <p>Performante, responsive und SEO-optimierte Webseiten und Webapplikationen basierend auf modernen Webtechnologien.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📱</div>
+                    <h3>App-Entwicklung</h3>
+                    <p>Konzeption und Umsetzung von mobilen Applikationen für iOS und Android – intuitiv, stabil und zukunftssicher.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎨</div>
+                    <h3>Medien & Design</h3>
+                    <p>Kreative Mediengestaltung, UI/UX-Design und digitales Branding, um Ihre Marke professionell im Web zu positionieren.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="leistungen" class="services-section">
-        <div class="section-header">
-            <h2>Dienstleistungen</h2>
-            <div class="accent-line"></div>
-        </div>
-        <div class="grid-3">
-            <div class="card">
-                <div class="card-icon">💻</div>
-                <h3>Webentwicklung</h3>
-                <p>Moderne, responsive Webseiten und Webapplikationen, kompromisslos optimiert auf Performance, SEO und Benutzerführung.</p>
+    <section id="projekte" class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Referenzen</span>
+                <h2 class="section-title">Ausgewählte Projekte</h2>
             </div>
-            <div class="card">
-                <div class="card-icon">📱</div>
-                <h3>App-Entwicklung</h3>
-                <p>Konzeption und native sowie plattformübergreifende Umsetzung von Applikationen für mobile Endgeräte.</p>
-            </div>
-            <div class="card">
-                <div class="card-icon">🎨</div>
-                <h3>Medien & Design</h3>
-                <p>Kreative Mediengestaltung, Digital Branding und maßgeschneiderte UI/UX-Konzepte, die im Gedächtnis bleiben.</p>
-            </div>
-        </div>
-    </section>
-
-    <section id="projekte" class="projects-section">
-        <div class="section-header">
-            <h2>Ausgewählte Projekte</h2>
-            <div class="accent-line"></div>
-        </div>
-        
-        <div class="projects-container">
-            <div class="project-card">
-                <div class="project-info">
-                    <span class="project-tag">Web & Mobile Platform</span>
-                    <h3>Community App</h3>
-                    <p>Eine interaktive Plattform zur digitalen Vernetzung von Communities. Ermöglicht nahtlose Echtzeit-Kommunikation, dynamisches Event-Management und sicheren Cloud-basierten Datenaustausch.</p>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-content">
+                        <span class="project-category">Web & Mobile Application</span>
+                        <h3>Community App</h3>
+                        <p>Eine interaktive Plattform zur Vernetzung von Gemeinschaften. Bietet Echtzeit-Kommunikation, Event-Management und geschützte Bereiche für den sicheren Austausch von Informationen.</p>
+                    </div>
                 </div>
-            </div>
-
-            <div class="project-card highlight-new">
-                <div class="project-info">
-                    <span class="project-tag">Software-Architektur / Retail</span>
-                    <h3>Buchhandlungs-App</h3>
-                    <p>Eine intuitive, performante Applikation zur digitalen Strukturierung, Präsentation und Abwicklung von Literaturbeständen. Entwickelt mit Fokus auf agile Datensynchronisation, komplexe Filtersysteme und eine barrierefreie UX.</p>
+                
+                <div class="project-card">
+                    <div class="project-content">
+                        <span class="project-category">Mobile & Database Application</span>
+                        <h3>Buchhandlungs-App</h3>
+                        <p>Eine durchdachte Applikation zur digitalen Verwaltung, Präsentation und Strukturierung von Literaturbeständen. Entwickelt mit Fokus auf performante Datensynchronisation und intuitive Nutzerführung.</p>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="techstack" class="tech-section">
-        <div class="section-header">
-            <h2>Tech Stack & Kompetenzen</h2>
-            <div class="accent-line"></div>
-        </div>
-        <div class="tech-grid">
-            <div class="tech-box">
-                <h4>Frontend</h4>
-                <p>HTML5, CSS3, Modern JavaScript (ES6+), Responsive UI-Frameworks</p>
+    <section id="techstack" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Technologien</span>
+                <h2 class="section-title">Tech Stack & Kompetenzen</h2>
             </div>
-            <div class="tech-box">
-                <h4>Backend & Cloud</h4>
-                <p>Firebase Hosting, Cloud Functions, Serverless Infrastrukturen, NoSQL-Datenbanken</p>
-            </div>
-            <div class="tech-box special-tech">
-                <h4>Mobile & Native Ecosystems</h4>
-                <div class="tech-item-swift">
-                    <h5>Swift</h5>
-                    <span class="badge-learning">In aktiver Vertiefung</span>
-                    <p>Kontinuierlicher Ausbau nativer iOS-Kompetenzen zur zukunftssicheren Realisierung von High-Performance-Apps im Apple-Ökosystem.</p>
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <h3>Frontend</h3>
+                    <p>HTML5, CSS3, JavaScript (ES6+), Responsive Design, UI-Optimierung</p>
+                </div>
+                <div class="tech-card">
+                    <h3>Backend & Infrastructure</h3>
+                    <p>Firebase Hosting, Cloud Functions, NoSQL-Datenbanken, Serverless Architekturen</p>
+                </div>
+                <div class="tech-card highlight-tech">
+                    <h3>Mobile Ecosystems</h3>
+                    <p>Swift <span class="badge-status">In kontinuierlicher Vertiefung</span></p>
+                    <p class="tech-desc">Fortlaufender Ausbau nativer iOS-Entwicklungskompetenzen zur professionellen Realisierung performanter Applikationen im Apple-Ökosystem.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="kontakt" class="contact-section">
-        <div class="contact-card">
-            <h2>Gemeinsam Großes bauen</h2>
-            <p>Haben Sie eine Idee oder ein konkretes Vorhaben? Lassen Sie uns Ihre digitale Präsenz realisieren.</p>
-            <form class="contact-form" onsubmit="return false;">
-                <div class="form-group">
-                    <input type="text" placeholder="Ihr Name" required>
-                </div>
-                <div class="form-group">
-                    <input type="email" placeholder="Ihre E-Mail-Adresse" required>
-                </div>
-                <div class="form-group">
-                    <textarea placeholder="Beschreiben Sie kurz Ihr Vorhaben..." rows="5" required></textarea>
-                </div>
-                <div class="form-row-btns">
-                    <button type="submit" class="btn btn-primary">Nachricht senden</button>
-                </div>
-            </form>
+    <section id="kontakt" class="section section-alt">
+        <div class="container msg-container">
+            <div class="contact-box">
+                <h2>Lassen Sie uns Ihr Projekt starten</h2>
+                <p>Haben Sie Fragen oder eine Projektidee? Schreiben Sie mir eine Nachricht – ich melde mich zeitnah bei Ihnen.</p>
+                
+                <form class="contact-form" onsubmit="return false;">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" placeholder="Ihr Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">E-Mail</label>
+                        <input type="email" id="email" placeholder="Ihre E-Mail-Adresse" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Nachricht</label>
+                        <textarea id="message" placeholder="Beschreiben Sie kurz Ihr Vorhaben..." rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Nachricht senden</button>
+                </form>
+            </div>
         </div>
     </section>
 
     <footer class="footer">
-        <div class="footer-inner">
+        <div class="footer-container">
             <p>&copy; 2026 RicoDessau. Alle Rechte vorbehalten.</p>
             <div class="footer-links">
                 <a href="datenschutz.html">Datenschutz</a>
-                <a href="#">Impressum</a>
+                <a href="impressum.html">Impressum</a>
             </div>
         </div>
     </footer>
 
     <script>
+        // Mobiles Menü Toggle
         const navToggle = document.getElementById('navToggle');
         const navMenu = document.getElementById('navMenu');
 
         navToggle.addEventListener('click', () => {
             navMenu.classList.toggle('open');
             navToggle.classList.toggle('active');
+        });
+
+        // Menü bei Klick auf Link schließen
+        document.querySelectorAll('.nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('open');
+                navToggle.classList.remove('active');
+            });
         });
     </script>
 </body>
