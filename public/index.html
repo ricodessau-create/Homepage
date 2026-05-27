@@ -15,7 +15,7 @@
     <div class="header-inner">
         <a href="#" class="logo-wrap">
             <img src="assets/logo.png" class="logo" alt="RicoDessau Logo"
-                 onerror="this.style.display='none';document.getElementById('logoFallback').style.display='flex';">
+                onerror="this.style.display='none';document.getElementById('logoFallback').style.display='flex';">
             <span class="logo-fallback" id="logoFallback">RD</span>
             <div class="logo-text">
                 <span class="logo-name">RicoDessau</span>
@@ -128,7 +128,6 @@
             <div class="tech-badge"><span class="tech-icon">🐍</span><span class="tech-name">Python</span><span class="tech-sub">Automatisierung</span></div>
             <div class="tech-badge"><span class="tech-icon">🔥</span><span class="tech-name">Firebase</span><span class="tech-sub">Hosting &amp; Datenbank</span></div>
             <div class="tech-badge"><span class="tech-icon">📦</span><span class="tech-name">Paper API</span><span class="tech-sub">MC Server Plugins</span></div>
-            <div class="tech-badge"><span class="tech-icon">🍎</span><span class="tech-name">Swift</span><span class="tech-sub">iOS-Entwicklung</span></div>
         </div>
     </div>
 </section>
@@ -161,12 +160,6 @@
                 <h3>RicoDessau auf Twitch</h3>
                 <p>Aktiver Streaming-Kanal mit Tech- und Coding-Content – aufgebaut mit professionellem Setup und wachsender Community.</p>
                 <div class="proj-tags"><span>Twitch</span><span>Content</span><span>Live</span></div>
-            </div>
-            <div class="card">
-                <div class="proj-badge">App</div>
-                <h3>iOS Buchhaltungs-App</h3>
-                <p>Maßgeschneiderte, intuitive iOS-Anwendung zur effizienten Verwaltung von Finanzen, Belegen und Ausgaben für Freiberufler und Kleingewerbe.</p>
-                <div class="proj-tags"><span>Swift</span><span>iOS</span><span>Finanzen</span></div>
             </div>
         </div>
     </div>
@@ -293,10 +286,12 @@ const db = firebase.firestore();
 
 /* ── Jahr ── */
 document.getElementById('year').textContent = new Date().getFullYear();
+
 /* ── Navbar scroll ── */
 window.addEventListener('scroll', () => {
     document.getElementById('pageHeader').classList.toggle('scrolled', window.scrollY > 40);
 });
+
 /* ── Mobile Nav ── */
 const navToggleBtn = document.getElementById('navToggle');
 const navMenu      = document.getElementById('navMenu');
@@ -308,6 +303,7 @@ navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
     navMenu.classList.remove('open');
     navToggleBtn.classList.remove('is-open');
 }));
+
 /* ── Kontaktformular ── */
 function handleContactSubmit(e) {
     e.preventDefault();
@@ -387,4 +383,19 @@ loadReviews();
 const toggleReviewBtn = document.getElementById('toggleReviewForm');
 const reviewForm      = document.getElementById('reviewForm');
 const cancelReviewBtn = document.getElementById('cancelReviewBtn');
-togg
+
+toggleReviewBtn.addEventListener('click', () => {
+    const isHidden = reviewForm.style.display === 'none';
+    reviewForm.style.display = isHidden ? 'flex' : 'none';
+    toggleReviewBtn.textContent = isHidden ? '✕ Abbrechen' : '+ Bewertung hinterlassen';
+});
+cancelReviewBtn.addEventListener('click', () => {
+    reviewForm.style.display = 'none';
+    toggleReviewBtn.textContent = '+ Bewertung hinterlassen';
+});
+
+/* ── Stern-Auswahl ── */
+const starBtns = document.querySelectorAll('.star-btn');
+const rRating  = document.getElementById('rRating');
+
+starBtns.forEa
