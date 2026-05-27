@@ -2,476 +2,162 @@
 <html lang="de">
 <head>
     <meta charset="UTF-8">
-    <title>RicoDessau – Medien & IT-Dienstleistungen</title>
+    <title>Medien & IT-Dienstleistungen – RicoDessau</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="RicoDessau – App-Entwicklung, Minecraft Plugins, Webdesign und IT-Dienstleistungen aus Dessau-Roßlau.">
     <link rel="stylesheet" href="css/style.css">
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-<!-- ═══ HEADER ═══ -->
-<header class="header" id="pageHeader">
-    <div class="header-inner">
-        <a href="#" class="logo-wrap">
-            <img src="assets/logo.png" class="logo" alt="RicoDessau Logo"
-                onerror="this.style.display='none';document.getElementById('logoFallback').style.display='flex';">
-            <span class="logo-fallback" id="logoFallback">RD</span>
-            <div class="logo-text">
-                <span class="logo-name">RicoDessau</span>
-                <span class="logo-sub">Medien &amp; IT-Dienstleistungen</span>
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo-wrap">
+                <a href="index.html">
+                    <img src="assets/logo.png" class="logo" alt="RicoDessau Logo">
+                </a>
             </div>
-        </a>
-        <div class="nav-toggle" id="navToggle">
-            <span></span><span></span><span></span>
+            <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+            <nav class="nav" id="navMenu">
+                <a href="#leistungen">Dienstleistungen</a>
+                <a href="#projekte">Projekte</a>
+                <a href="#techstack">Tech Stack</a>
+                <a href="#kontakt" class="btn-nav">Kontakt</a>
+            </nav>
         </div>
-        <nav class="nav" id="navMenu">
-            <a href="#leistungen">Leistungen</a>
-            <a href="#tech">Tech-Stack</a>
-            <a href="#projekte">Projekte</a>
-            <a href="#bewertungen">Bewertungen</a>
-            <a href="#kontakt">Kontakt</a>
-            <a href="impressum.html">Impressum</a>
-            <a href="datenschutz.html">Datenschutz</a>
-        </nav>
-    </div>
-</header>
+    </header>
 
-<!-- ═══ HERO ═══ -->
-<section class="hero">
-    <div class="hero-inner">
-        <p class="hero-eyebrow">&lt;/&gt; &nbsp;Software · Content · Lösungen</p>
-        <h1>Dein Partner für<br>App-Entwicklung &amp; digitale Medien</h1>
-        <p>Maßgeschneiderte Software, Minecraft-Plugins, moderne Websites und professioneller Content – alles aus einer Hand von Ricardo Renitzsch aus Dessau-Roßlau.</p>
-        <div class="hero-actions">
-            <a href="#leistungen" class="btn primary">Leistungen entdecken</a>
-            <a href="#kontakt" class="btn secondary">Kontakt aufnehmen</a>
-        </div>
-    </div>
-</section>
-
-<!-- ═══ LEISTUNGEN ═══ -->
-<section id="leistungen" class="section">
-    <div class="section-inner">
-        <p class="section-eyebrow">Was ich biete</p>
-        <h2>Leistungen</h2>
-        <div class="grid grid-3">
-            <div class="card">
-                <div class="card-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="5" y="2" width="14" height="20" rx="2"/>
-                        <line x1="12" y1="18" x2="12.01" y2="18" stroke-width="2.5"/>
-                    </svg>
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-content">
+                <h1>Zukunftsfähige IT-Lösungen & innovative Medienpräsenzen</h1>
+                <p>Ich unterstütze Sie bei der Konzeption, Entwicklung und Skalierung digitaler Produkte. Maßgeschneiderter Code, durchdachte User Experience und performante Architekturen.</p>
+                <div class="hero-actions">
+                    <a href="#projekte" class="btn btn-primary">Projekte ansehen</a>
+                    <a href="#kontakt" class="btn btn-secondary">Projekt anfragen</a>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="leistungen" class="services-section">
+        <div class="section-header">
+            <h2>Dienstleistungen</h2>
+            <div class="accent-line"></div>
+        </div>
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-icon">💻</div>
+                <h3>Webentwicklung</h3>
+                <p>Moderne, responsive Webseiten und Webapplikationen, kompromisslos optimiert auf Performance, SEO und Benutzerführung.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">📱</div>
                 <h3>App-Entwicklung</h3>
-                <p>Mobile &amp; Desktop Apps für Android und Windows – nativ und performant, entwickelt mit Kotlin, Java und C#.</p>
+                <p>Konzeption und native sowie plattformübergreifende Umsetzung von Applikationen für mobile Endgeräte.</p>
             </div>
             <div class="card">
-                <div class="card-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
-                    </svg>
-                </div>
-                <h3>Softwareentwicklung</h3>
-                <p>Individuelle Softwarelösungen und Automatisierungen – maßgeschneidert für deine spezifischen Anforderungen.</p>
-            </div>
-            <div class="card">
-                <div class="card-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-                    </svg>
-                </div>
-                <h3>Minecraft Paper Plugins</h3>
-                <p>Individuelle Paper-Plugins für Minecraft-Server – von Gameplay-Mechaniken bis hin zu Admin-Tools, entwickelt in Java.</p>
-            </div>
-            <div class="card">
-                <div class="card-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="2" y="3" width="20" height="14" rx="2"/>
-                        <polyline points="8 21 12 17 16 21"/>
-                    </svg>
-                </div>
-                <h3>Webdesign &amp; Webentwicklung</h3>
-                <p>Moderne, responsive Websites – sauber gecoded in HTML &amp; CSS, optimiert für alle Geräte und schnelles Laden.</p>
-            </div>
-            <div class="card">
-                <div class="card-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                    </svg>
-                </div>
-                <h3>IT-Dienstleistungen</h3>
-                <p>Technische Beratung, Systemeinrichtung und IT-Support – zuverlässig und praxisnah für Privat und Unternehmen.</p>
-            </div>
-            <div class="card">
-                <div class="card-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                        <polygon points="23 7 16 12 23 17 23 7"/>
-                        <rect x="1" y="5" width="15" height="14" rx="2"/>
-                    </svg>
-                </div>
-                <h3>Content Creation &amp; Streaming</h3>
-                <p>Livestreams auf Twitch, Video-Content und Social-Media-Präsenz – technisch sauber und wachstumsorientiert.</p>
+                <div class="card-icon">🎨</div>
+                <h3>Medien & Design</h3>
+                <p>Kreative Mediengestaltung, Digital Branding und maßgeschneiderte UI/UX-Konzepte, die im Gedächtnis bleiben.</p>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<!-- ═══ TECH-STACK ═══ -->
-<section id="tech" class="section section-alt">
-    <div class="section-inner">
-        <p class="section-eyebrow">Womit ich arbeite</p>
-        <h2>Tech-Stack</h2>
-        <p class="section-desc">Fundierte Kenntnisse in diesen Sprachen und Technologien – eingesetzt für eigene Projekte und Kundenlösungen.</p>
+    <section id="projekte" class="projects-section">
+        <div class="section-header">
+            <h2>Ausgewählte Projekte</h2>
+            <div class="accent-line"></div>
+        </div>
+        
+        <div class="projects-container">
+            <div class="project-card">
+                <div class="project-info">
+                    <span class="project-tag">Web & Mobile Platform</span>
+                    <h3>Community App</h3>
+                    <p>Eine interaktive Plattform zur digitalen Vernetzung von Communities. Ermöglicht nahtlose Echtzeit-Kommunikation, dynamisches Event-Management und sicheren Cloud-basierten Datenaustausch.</p>
+                </div>
+            </div>
+
+            <div class="project-card highlight-new">
+                <div class="project-info">
+                    <span class="project-tag">Software-Architektur / Retail</span>
+                    <h3>Buchhandlungs-App</h3>
+                    <p>Eine intuitive, performante Applikation zur digitalen Strukturierung, Präsentation und Abwicklung von Literaturbeständen. Entwickelt mit Fokus auf agile Datensynchronisation, komplexe Filtersysteme und eine barrierefreie UX.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="techstack" class="tech-section">
+        <div class="section-header">
+            <h2>Tech Stack & Kompetenzen</h2>
+            <div class="accent-line"></div>
+        </div>
         <div class="tech-grid">
-            <div class="tech-badge"><span class="tech-icon">⬛</span><span class="tech-name">C#</span><span class="tech-sub">Desktop &amp; Software</span></div>
-            <div class="tech-badge"><span class="tech-icon">🟢</span><span class="tech-name">Kotlin</span><span class="tech-sub">Android Apps</span></div>
-            <div class="tech-badge"><span class="tech-icon">🟠</span><span class="tech-name">Java</span><span class="tech-sub">Minecraft Plugins</span></div>
-            <div class="tech-badge"><span class="tech-icon">🌐</span><span class="tech-name">HTML &amp; CSS</span><span class="tech-sub">Webentwicklung</span></div>
-            <div class="tech-badge"><span class="tech-icon">🐍</span><span class="tech-name">Python</span><span class="tech-sub">Automatisierung</span></div>
-            <div class="tech-badge"><span class="tech-icon">🔥</span><span class="tech-name">Firebase</span><span class="tech-sub">Hosting &amp; Datenbank</span></div>
-            <div class="tech-badge"><span class="tech-icon">📦</span><span class="tech-name">Paper API</span><span class="tech-sub">MC Server Plugins</span></div>
+            <div class="tech-box">
+                <h4>Frontend</h4>
+                <p>HTML5, CSS3, Modern JavaScript (ES6+), Responsive UI-Frameworks</p>
+            </div>
+            <div class="tech-box">
+                <h4>Backend & Cloud</h4>
+                <p>Firebase Hosting, Cloud Functions, Serverless Infrastrukturen, NoSQL-Datenbanken</p>
+            </div>
+            <div class="tech-box special-tech">
+                <h4>Mobile & Native Ecosystems</h4>
+                <div class="tech-item-swift">
+                    <h5>Swift</h5>
+                    <span class="badge-learning">In aktiver Vertiefung</span>
+                    <p>Kontinuierlicher Ausbau nativer iOS-Kompetenzen zur zukunftssicheren Realisierung von High-Performance-Apps im Apple-Ökosystem.</p>
+                </div>
+            </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<!-- ═══ PROJEKTE ═══ -->
-<section id="projekte" class="section">
-    <div class="section-inner">
-        <p class="section-eyebrow">Meine Arbeit</p>
-        <h2>Projekte</h2>
-        <div class="grid">
-            <div class="card">
-                <div class="proj-badge">App</div>
-                <h3>Minecraft Community App</h3>
-                <p>Native Android-App für einen Minecraft-Server – mit Spielerstatistiken, Server-Status, Events und Community-Features, powered by Firebase.</p>
-                <div class="proj-tags"><span>Kotlin</span><span>Firebase</span><span>Android</span><span>Minecraft</span></div>
-            </div>
-            <div class="card">
-                <div class="proj-badge">Plugin</div>
-                <h3>Minecraft Paper Plugins</h3>
-                <p>Eigenentwickelte Paper-Plugins für Minecraft-Server – individuelle Gameplay-Mechaniken, Rangsysteme und Admin-Tools in Java.</p>
-                <div class="proj-tags"><span>Java</span><span>Paper API</span><span>Minecraft</span></div>
-            </div>
-            <div class="card">
-                <div class="proj-badge">Web</div>
-                <h3>Diese Homepage</h3>
-                <p>Eigenständig entwickelte Business-Homepage – statisches HTML/CSS mit Firebase Hosting und GitHub Actions für automatisches Deployment.</p>
-                <div class="proj-tags"><span>HTML</span><span>CSS</span><span>Firebase</span></div>
-            </div>
-            <div class="card">
-                <div class="proj-badge">Stream</div>
-                <h3>RicoDessau auf Twitch</h3>
-                <p>Aktiver Streaming-Kanal mit Tech- und Coding-Content – aufgebaut mit professionellem Setup und wachsender Community.</p>
-                <div class="proj-tags"><span>Twitch</span><span>Content</span><span>Live</span></div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ═══ BEWERTUNGEN ═══ -->
-<section id="bewertungen" class="section section-alt">
-    <div class="section-inner">
-        <p class="section-eyebrow">Was Kunden sagen</p>
-        <h2>Bewertungen</h2>
-        <p class="section-desc">Echte Erfahrungen von Kunden und Kooperationspartnern. Alle Bewertungen werden vor Veröffentlichung geprüft.</p>
-        <div class="reviews-grid" id="reviewsGrid">
-            <div class="reviews-loading" id="reviewsLoading">
-                <div class="loading-dots"><span></span><span></span><span></span></div>
-                <p>Bewertungen werden geladen…</p>
-            </div>
-            <div class="reviews-empty" id="reviewsEmpty" style="display:none;">
-                <p>Noch keine Bewertungen vorhanden. Sei der Erste!</p>
-            </div>
-        </div>
-        <div class="review-submit-wrap">
-            <button class="btn secondary" id="toggleReviewForm">+ Bewertung hinterlassen</button>
-            <form class="review-form" id="reviewForm" style="display:none;" onsubmit="submitReview(event)">
+    <section id="kontakt" class="contact-section">
+        <div class="contact-card">
+            <h2>Gemeinsam Großes bauen</h2>
+            <p>Haben Sie eine Idee oder ein konkretes Vorhaben? Lassen Sie uns Ihre digitale Präsenz realisieren.</p>
+            <form class="contact-form" onsubmit="return false;">
                 <div class="form-group">
-                    <label for="rName">Dein Name *</label>
-                    <input type="text" id="rName" placeholder="Wie soll dein Name angezeigt werden?" required maxlength="60">
+                    <input type="text" placeholder="Ihr Name" required>
                 </div>
                 <div class="form-group">
-                    <label>Bewertung *</label>
-                    <div class="star-input" id="starInput">
-                        <button type="button" class="star-btn" data-val="1">★</button>
-                        <button type="button" class="star-btn" data-val="2">★</button>
-                        <button type="button" class="star-btn" data-val="3">★</button>
-                        <button type="button" class="star-btn" data-val="4">★</button>
-                        <button type="button" class="star-btn" data-val="5">★</button>
-                    </div>
-                    <input type="hidden" id="rRating" value="0">
+                    <input type="email" placeholder="Ihre E-Mail-Adresse" required>
                 </div>
                 <div class="form-group">
-                    <label for="rText">Deine Erfahrung *</label>
-                    <textarea id="rText" rows="4" placeholder="Beschreibe deine Erfahrung mit RicoDessau…" required maxlength="500"></textarea>
-                    <span class="char-count" id="charCount">0 / 500</span>
+                    <textarea placeholder="Beschreiben Sie kurz Ihr Vorhaben..." rows="5" required></textarea>
                 </div>
                 <div class="form-row-btns">
-                    <button type="submit" class="btn primary" id="submitReviewBtn">Absenden</button>
-                    <button type="button" class="btn secondary" id="cancelReviewBtn">Abbrechen</button>
+                    <button type="submit" class="btn btn-primary">Nachricht senden</button>
                 </div>
-                <p class="review-hint">* Bewertungen werden vor der Veröffentlichung geprüft.</p>
-                <p class="form-success" id="reviewSuccess">✓ Danke! Deine Bewertung wird bald geprüft und veröffentlicht.</p>
-                <p class="form-error" id="reviewError"></p>
             </form>
         </div>
-    </div>
-</section>
+    </section>
 
-<!-- ═══ KONTAKT ═══ -->
-<section id="kontakt" class="section">
-    <div class="section-inner">
-        <p class="section-eyebrow">Lass uns reden</p>
-        <h2>Kontakt</h2>
-        <p class="section-desc">Du hast ein Projekt, eine Idee oder eine Frage? Schreib mir – ich melde mich innerhalb von 24 Stunden.</p>
-        <div class="contact-grid">
-            <div>
-                <ul class="contact-list">
-                    <li>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                        <a href="mailto:kontakt@ricodessau.de">kontakt@ricodessau.de</a>
-                    </li>
-                    <li>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                        Dessau-Roßlau, Sachsen-Anhalt
-                    </li>
-                    <li>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2H3v16h5l3 3 3-3h7V2z"/></svg>
-                        <a href="https://twitch.tv/ricodessau" target="_blank" rel="noopener">twitch.tv/ricodessau</a>
-                    </li>
-                </ul>
+    <footer class="footer">
+        <div class="footer-inner">
+            <p>&copy; 2026 RicoDessau. Alle Rechte vorbehalten.</p>
+            <div class="footer-links">
+                <a href="datenschutz.html">Datenschutz</a>
+                <a href="#">Impressum</a>
             </div>
-            <form class="contact-form" onsubmit="handleContactSubmit(event)">
-                <div class="form-group">
-                    <label for="cName">Name</label>
-                    <input type="text" id="cName" placeholder="Dein Name" required>
-                </div>
-                <div class="form-group">
-                    <label for="cEmail">E-Mail</label>
-                    <input type="email" id="cEmail" placeholder="deine@email.de" required>
-                </div>
-                <div class="form-group">
-                    <label for="cMsg">Nachricht</label>
-                    <textarea id="cMsg" rows="4" placeholder="Beschreibe dein Anliegen…" required></textarea>
-                </div>
-                <button type="submit" class="btn primary" style="width:100%;">Nachricht senden →</button>
-                <p class="form-success" id="contactSuccess">✓ Danke! Ich melde mich bald.</p>
-            </form>
         </div>
-    </div>
-</section>
+    </footer>
 
-<!-- ═══ FOOTER ═══ -->
-<footer class="footer">
-    <div class="footer-inner">
-        <div class="footer-logo">
-            <img src="assets/logo.png" class="footer-logo-img" alt="RicoDessau Logo" onerror="this.style.display='none'">
-            <span>© <span id="year"></span> RicoDessau – Medien &amp; IT-Dienstleistungen · Ricardo Renitzsch</span>
-        </div>
-        <div class="footer-links">
-            <a href="impressum.html">Impressum</a>
-            <a href="datenschutz.html">Datenschutz</a>
-        </div>
-    </div>
-</footer>
+    <script>
+        const navToggle = document.getElementById('navToggle');
+        const navMenu = document.getElementById('navMenu');
 
-<script>
-/* ════════════════════════════════════════
-   FIREBASE CONFIG
-   ════════════════════════════════════════ */
-const firebaseConfig = {
-    apiKey:            "AIzaSyAOveNB-jjzS2mILQ9lgzGJnV8u_Gu9Evw",
-    authDomain:        "ricodessau-homepage.firebaseapp.com",
-    projectId:         "ricodessau-homepage",
-    storageBucket:     "ricodessau-homepage.firebasestorage.app",
-    messagingSenderId: "543666160695",
-    appId:             "1:543666160695:web:4115d2da62681e7cab6bb2"
-};
-firebase.initializeApp(firebaseConfig);
-const db = firebase.firestore();
-
-/* ── Jahr ── */
-document.getElementById('year').textContent = new Date().getFullYear();
-
-/* ── Navbar scroll ── */
-window.addEventListener('scroll', () => {
-    document.getElementById('pageHeader').classList.toggle('scrolled', window.scrollY > 40);
-});
-
-/* ── Mobile Nav ── */
-const navToggleBtn = document.getElementById('navToggle');
-const navMenu      = document.getElementById('navMenu');
-navToggleBtn.addEventListener('click', () => {
-    navMenu.classList.toggle('open');
-    navToggleBtn.classList.toggle('is-open');
-});
-navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    navMenu.classList.remove('open');
-    navToggleBtn.classList.remove('is-open');
-}));
-
-/* ── Kontaktformular ── */
-function handleContactSubmit(e) {
-    e.preventDefault();
-    document.getElementById('contactSuccess').classList.add('visible');
-    e.target.reset();
-}
-
-/* ════════════════════════════════════════
-   BEWERTUNGEN – Hilfsfunktionen
-   ════════════════════════════════════════ */
-function escapeHtml(str) {
-    return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
-}
-
-function starsHTML(rating) {
-    let s = '';
-    for (let i = 1; i <= 5; i++) {
-        s += `<span class="star ${i <= rating ? 'filled' : ''}" aria-hidden="true">★</span>`;
-    }
-    return s;
-}
-
-function formatDate(ts) {
-    if (!ts) return '';
-    const d = ts.toDate ? ts.toDate() : new Date(ts);
-    return d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
-}
-
-/* ── Bewertungen laden ── */
-async function loadReviews() {
-    const grid    = document.getElementById('reviewsGrid');
-    const loading = document.getElementById('reviewsLoading');
-    const empty   = document.getElementById('reviewsEmpty');
-    try {
-        const snap = await db.collection('reviews')
-            .where('status', '==', 'approved')
-            .orderBy('timestamp', 'desc')
-            .limit(12)
-            .get();
-
-        loading.style.display = 'none';
-
-        if (snap.empty) {
-            empty.style.display = 'block';
-            return;
-        }
-
-        snap.forEach(doc => {
-            const r    = doc.data();
-            const card = document.createElement('div');
-            card.className = 'review-card';
-            card.innerHTML = `
-                <div class="review-stars">${starsHTML(r.rating)}</div>
-                <p class="review-text">${escapeHtml(r.text)}</p>
-                <div class="review-author">
-                    <span class="review-avatar">${escapeHtml(r.name.charAt(0).toUpperCase())}</span>
-                    <div>
-                        <strong>${escapeHtml(r.name)}</strong>
-                        <span class="review-date">${formatDate(r.timestamp)}</span>
-                    </div>
-                </div>`;
-            grid.appendChild(card);
+        navToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('open');
+            navToggle.classList.toggle('active');
         });
-    } catch (err) {
-        loading.innerHTML = '<p style="color:var(--text-soft);font-size:0.88rem;">Bewertungen konnten nicht geladen werden.</p>';
-        console.error('loadReviews error:', err);
-    }
-}
-loadReviews();
-
-/* ── Formular Toggle ── */
-const toggleReviewBtn = document.getElementById('toggleReviewForm');
-const reviewForm      = document.getElementById('reviewForm');
-const cancelReviewBtn = document.getElementById('cancelReviewBtn');
-
-toggleReviewBtn.addEventListener('click', () => {
-    const isHidden = reviewForm.style.display === 'none';
-    reviewForm.style.display = isHidden ? 'flex' : 'none';
-    toggleReviewBtn.textContent = isHidden ? '✕ Abbrechen' : '+ Bewertung hinterlassen';
-});
-cancelReviewBtn.addEventListener('click', () => {
-    reviewForm.style.display = 'none';
-    toggleReviewBtn.textContent = '+ Bewertung hinterlassen';
-});
-
-/* ── Stern-Auswahl ── */
-const starBtns = document.querySelectorAll('.star-btn');
-const rRating  = document.getElementById('rRating');
-
-starBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-        const val = parseInt(btn.dataset.val);
-        rRating.value = val;
-        starBtns.forEach(b => {
-            b.classList.toggle('active', parseInt(b.dataset.val) <= val);
-        });
-    });
-    btn.addEventListener('mouseenter', () => {
-        const val = parseInt(btn.dataset.val);
-        starBtns.forEach(b => {
-            b.classList.toggle('hover', parseInt(b.dataset.val) <= val);
-        });
-    });
-});
-document.getElementById('starInput').addEventListener('mouseleave', () => {
-    starBtns.forEach(b => b.classList.remove('hover'));
-});
-
-/* ── Zeichenzähler ── */
-document.getElementById('rText').addEventListener('input', function () {
-    document.getElementById('charCount').textContent = `${this.value.length} / 500`;
-});
-
-/* ── Bewertung absenden ── */
-async function submitReview(e) {
-    e.preventDefault();
-    const btn     = document.getElementById('submitReviewBtn');
-    const success = document.getElementById('reviewSuccess');
-    const error   = document.getElementById('reviewError');
-    const name    = document.getElementById('rName').value.trim();
-    const rating  = parseInt(rRating.value);
-    const text    = document.getElementById('rText').value.trim();
-
-    error.textContent = '';
-    success.classList.remove('visible');
-
-    if (rating < 1) {
-        error.textContent = 'Bitte wähle eine Sternbewertung aus.';
-        return;
-    }
-
-    btn.disabled    = true;
-    btn.textContent = 'Wird gesendet…';
-
-    try {
-        await db.collection('reviews').add({
-            name,
-            rating,
-            text,
-            status:    'pending',
-            timestamp: firebase.firestore.FieldValue.serverTimestamp()
-        });
-        success.classList.add('visible');
-        e.target.reset();
-        rRating.value = 0;
-        starBtns.forEach(b => b.classList.remove('active'));
-        document.getElementById('charCount').textContent = '0 / 500';
-    } catch (err) {
-        error.textContent = 'Fehler beim Senden. Bitte versuche es erneut.';
-        console.error('submitReview error:', err);
-    } finally {
-        btn.disabled    = false;
-        btn.textContent = 'Absenden';
-    }
-}
-</script>
+    </script>
 </body>
 </html>
