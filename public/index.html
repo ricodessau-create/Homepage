@@ -15,7 +15,7 @@
 <header class="header" id="pageHeader">
     <div class="header-inner">
         <a href="#home" class="logo-wrap">
-            <img src="assets/logo.png" class="logo" alt="RicoDessau Logo"
+            <img src="logo.png" class="logo" alt="RicoDessau Logo"
                  onerror="this.style.display='none';document.getElementById('lFb').style.display='flex';">
             <span class="logo-fallback" id="lFb">RD</span>
         </a>
@@ -196,7 +196,6 @@
             <h2>Projekte</h2>
         </div>
         <div class="grid">
-
             <div class="card">
                 <div class="proj-badge">App</div>
                 <h3>Minecraft Community App</h3>
@@ -205,7 +204,6 @@
                     <span>Kotlin</span><span>Firebase</span><span>Android</span><span>Minecraft</span>
                 </div>
             </div>
-
             <div class="card">
                 <div class="proj-badge">Plugin</div>
                 <h3>Minecraft Paper Plugins</h3>
@@ -214,7 +212,6 @@
                     <span>Java</span><span>Paper API</span><span>Minecraft</span>
                 </div>
             </div>
-
             <div class="card">
                 <div class="proj-badge">Web</div>
                 <h3>Diese Homepage</h3>
@@ -223,7 +220,6 @@
                     <span>HTML</span><span>CSS</span><span>Firebase</span>
                 </div>
             </div>
-
             <div class="card">
                 <div class="proj-badge">Stream</div>
                 <h3>RicoDessau auf Twitch</h3>
@@ -232,7 +228,6 @@
                     <span>Twitch</span><span>Content</span><span>Live</span>
                 </div>
             </div>
-
         </div>
     </div>
 </section>
@@ -265,7 +260,7 @@
                 </div>
                 <div class="form-group">
                     <label>Bewertung *</label>
-                    <div class="star-input" id="starInput">
+                    <div class="star-input">
                         <button type="button" class="star-btn" data-val="1">★</button>
                         <button type="button" class="star-btn" data-val="2">★</button>
                         <button type="button" class="star-btn" data-val="3">★</button>
@@ -276,7 +271,7 @@
                 </div>
                 <div class="form-group">
                     <label for="rText">Deine Erfahrung *</label>
-                    <textarea id="rText" rows="4" placeholder="Beschreibe deine Erfahrung mit RicoDessau…" required maxlength="500"></textarea>
+                    <textarea id="rText" rows="4" placeholder="Beschreibe deine Erfahrung…" required maxlength="500"></textarea>
                     <span class="char-count" id="charCount">0 / 500</span>
                 </div>
                 <div class="form-row-btns">
@@ -284,7 +279,7 @@
                     <button type="button" class="btn secondary" id="cancelReviewBtn">Abbrechen</button>
                 </div>
                 <p class="review-hint">* Bewertungen werden vor der Veröffentlichung geprüft.</p>
-                <p class="form-success" id="reviewSuccess">✓ Danke! Deine Bewertung wird bald geprüft und veröffentlicht.</p>
+                <p class="form-success" id="reviewSuccess">✓ Danke! Deine Bewertung wird bald geprüft.</p>
                 <p class="form-error" id="reviewError"></p>
             </form>
         </div>
@@ -300,7 +295,7 @@
         </div>
         <p class="section-desc">Du hast ein Projekt, eine Idee oder eine Frage? Schreib mir – ich melde mich innerhalb von 24 Stunden.</p>
         <div class="contact-grid">
-            <div>
+            <div class="contact-info">
                 <ul class="contact-list">
                     <li>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -337,7 +332,7 @@
                     <label for="cMsg">Nachricht</label>
                     <textarea id="cMsg" rows="4" placeholder="Beschreibe dein Anliegen…" required></textarea>
                 </div>
-                <button type="submit" class="btn primary" style="width:100%;">Nachricht senden →</button>
+                <button type="submit" class="btn primary btn-full">Nachricht senden →</button>
                 <p class="form-success" id="contactSuccess">✓ Danke! Ich melde mich bald.</p>
             </form>
         </div>
@@ -348,7 +343,7 @@
 <footer class="footer">
     <div class="footer-inner">
         <div class="footer-logo">
-            <img src="assets/logo.png" class="footer-logo-img" alt="RicoDessau"
+            <img src="logo.png" class="footer-logo-img" alt="RicoDessau"
                  onerror="this.style.display='none';">
             <span>© <span id="year"></span> RicoDessau – Medien &amp; IT-Dienstleistungen · Ricardo Renitzsch</span>
         </div>
@@ -361,10 +356,10 @@
 </footer>
 
 <script>
-/* ════════════════════════════════════════
-   FIREBASE CONFIG – hier deine Daten eintragen!
+/* ════════════════════════════
+   FIREBASE CONFIG – hier eintragen!
    Firebase Console → Projekteinstellungen → Deine Apps
-   ════════════════════════════════════════ */
+   ════════════════════════════ */
 const firebaseConfig = {
     apiKey:            "DEIN_API_KEY",
     authDomain:        "DEIN_PROJECT.firebaseapp.com",
@@ -376,15 +371,12 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
 
-/* ── Jahr ── */
 document.getElementById('year').textContent = new Date().getFullYear();
 
-/* ── Navbar Scroll ── */
 window.addEventListener('scroll', () => {
     document.getElementById('pageHeader').classList.toggle('scrolled', window.scrollY > 40);
 });
 
-/* ── Mobile Nav ── */
 const toggle = document.getElementById('navToggle');
 const nav    = document.getElementById('navMenu');
 toggle.addEventListener('click', () => {
@@ -396,16 +388,12 @@ nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
     toggle.classList.remove('is-open');
 }));
 
-/* ── Kontaktformular ── */
 function handleContactSubmit(e) {
     e.preventDefault();
     document.getElementById('contactSuccess').classList.add('visible');
     e.target.reset();
 }
 
-/* ════════════════════════════════════════
-   BEWERTUNGEN
-   ════════════════════════════════════════ */
 function starsHTML(rating) {
     let s = '';
     for (let i = 1; i <= 5; i++)
@@ -415,7 +403,7 @@ function starsHTML(rating) {
 function formatDate(ts) {
     if (!ts) return '';
     const d = ts.toDate ? ts.toDate() : new Date(ts);
-    return d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    return d.toLocaleDateString('de-DE', { day:'2-digit', month:'2-digit', year:'numeric' });
 }
 function escapeHtml(str) {
     return String(str)
@@ -431,10 +419,15 @@ async function loadReviews() {
         const snap = await db.collection('reviews')
             .where('status', '==', 'approved')
             .orderBy('timestamp', 'desc')
-            .limit(12)
-            .get();
+            .limit(12).get();
         loading.style.display = 'none';
         if (snap.empty) { empty.style.display = 'block'; return; }
         snap.forEach(doc => {
             const r    = doc.data();
-  
+            const card = document.createElement('div');
+            card.className = 'review-card';
+            card.innerHTML = `
+                <div class="review-stars">${starsHTML(r.rating)}</div>
+                <p class="review-text">${escapeHtml(r.text)}</p>
+                <div class="review-author">
+ 
