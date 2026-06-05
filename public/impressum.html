@@ -4,26 +4,29 @@
     <meta charset="UTF-8">
     <title>Impressum – RicoDessau – Medien & IT-Dienstleistungen</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header class="header">
+
+<header class="header scrolled">
     <div class="header-inner">
         <a href="index.html" class="logo-wrap">
             <img src="assets/logo.png" class="logo" alt="RicoDessau Logo"
-                onerror="this.style.display='none';document.getElementById('logoFallback').style.display='flex';">
-            <span class="logo-fallback" id="logoFallback">RD</span>
+                 onerror="this.style.display='none';document.getElementById('lFb').style.display='flex';">
+            <span class="logo-fallback" id="lFb">RD</span>
         </a>
-        <div class="nav-toggle" id="navToggle">
+        <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen">
             <span></span><span></span><span></span>
-        </div>
+        </button>
         <nav class="nav" id="navMenu">
             <a href="index.html#leistungen">Leistungen</a>
-            <a href="index.html#tech">Tech-Stack</a>
+            <a href="index.html#tech">Stack</a>
             <a href="index.html#projekte">Projekte</a>
-            <a href="index.html#kontakt">Kontakt</a>
+            <a href="agb.html">AGB</a>
             <a href="impressum.html">Impressum</a>
             <a href="datenschutz.html">Datenschutz</a>
+            <a href="index.html#kontakt">Kontakt</a>
         </nav>
     </div>
 </header>
@@ -31,39 +34,114 @@
 <main>
     <section class="section">
         <div class="section-inner">
-            <h1>Impressum</h1>
-            <p>Angaben gemäß § 5 TMG</p>
+            <div class="subpage-content">
 
-            <p><strong>RicoDessau – Medien & IT-Dienstleistungen</strong></p>
-            <p><strong>Inhaber:</strong> Ricardo Renitzsch</p>
-            <p>Bernsdorfer Str. 18<br>06862 Dessau-Roßlau</p>
-            <p>E-Mail: kontakt@ricodessau.de</p>
+                <h1>Impressum</h1>
+                <p class="subpage-meta">Angaben gemäß § 5 TMG</p>
 
-            <h2 style="margin-top:18px;">Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV</h2>
-            <p>Ricardo Renitzsch<br>Bernsdorfer Str. 18<br>06862 Dessau-Roßlau</p>
+                <h2>Anbieter</h2>
+                <p>
+                    <strong>Ricardo Renitzsch</strong><br>
+                    handelnd unter: RicoDessau – Medien &amp; IT-Dienstleistungen<br>
+                    06862 Dessau-Roßlau<br>
+                    Sachsen-Anhalt, Deutschland
+                </p>
 
-            <h2 style="margin-top:18px;">Haftung für Inhalte</h2>
-            <p>Die Inhalte dieser Website wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte kann jedoch keine Gewähr übernommen werden.</p>
+                <h2>Kontakt</h2>
+                <p>
+                    E-Mail: <a href="mailto:kontakt@ricodessau.de">kontakt@ricodessau.de</a><br>
+                    Website: <a href="https://ricodessau.de">ricodessau.de</a>
+                </p>
 
-            <h2 style="margin-top:18px;">Haftung für Links</h2>
-            <p>Diese Website kann Links zu externen Websites Dritter enthalten, auf deren Inhalte kein Einfluss besteht. Für diese fremden Inhalte wird keine Gewähr übernommen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber verantwortlich.</p>
+                <h2>Steuerliche Angaben</h2>
+                <p>
+                    Ricardo Renitzsch ist Kleinunternehmer im Sinne von § 19 Abs. 1 UStG.
+                    Es wird daher keine Umsatzsteuer berechnet und ausgewiesen.
+                </p>
+                <p>
+                    <strong>Steuernummer:</strong> beim zuständigen Finanzamt Dessau-Roßlau geführt.<br>
+                    (Umsatzsteuer-Identifikationsnummer liegt aufgrund der Kleinunternehmerregelung nicht vor.)
+                </p>
 
-            <h2 style="margin-top:18px;">Urheberrecht</h2>
-            <p>Die auf dieser Website erstellten Inhalte und Werke unterliegen dem deutschen Urheberrecht. Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechts bedürfen der Zustimmung des jeweiligen Autors.</p>
+                <h2>Berufsbezeichnung und berufsrechtliche Regelungen</h2>
+                <p>
+                    Selbstständige Tätigkeit in den Bereichen Softwareentwicklung,
+                    Webdesign, IT-Dienstleistungen und Content Creation.
+                    Berufsrechtliche Regelungen im Sinne einer reglementierten Berufsausübung
+                    sind auf diese Tätigkeiten nicht anwendbar.
+                </p>
+
+                <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+                <p>
+                    Ricardo Renitzsch<br>
+                    06862 Dessau-Roßlau
+                </p>
+
+                <h2>EU-Streitschlichtung</h2>
+                <p>
+                    Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit:
+                    <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener noreferrer">
+                        https://ec.europa.eu/consumers/odr/
+                    </a>
+                </p>
+                <p>
+                    Unsere E-Mail-Adresse finden Sie oben im Impressum. Wir sind nicht bereit oder verpflichtet,
+                    an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
+                </p>
+
+                <h2>Haftung für Inhalte</h2>
+                <p>
+                    Als Diensteanbieter sind wir gemäß § 7 Abs. 1 TMG für eigene Inhalte auf diesen Seiten
+                    nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als
+                    Diensteanbieter jedoch nicht unter der Verpflichtung, übermittelte oder gespeicherte
+                    fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine
+                    rechtswidrige Tätigkeit hinweisen.
+                </p>
+                <p>
+                    Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den
+                    allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist jedoch
+                    erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei
+                    Bekanntwerden von entsprechenden Rechtsverletzungen werden wir diese Inhalte umgehend entfernen.
+                </p>
+
+                <h2>Haftung für Links</h2>
+                <p>
+                    Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen
+                    Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen.
+                    Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber
+                    der Seiten verantwortlich.
+                </p>
+
+                <h2>Urheberrecht</h2>
+                <p>
+                    Die durch den Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen
+                    dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art
+                    der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen
+                    Zustimmung des jeweiligen Autors bzw. Erstellers.
+                </p>
+
+            </div>
         </div>
     </section>
 </main>
 
 <footer class="footer">
     <div class="footer-inner">
-        <span>© <span id="year"></span> RicoDessau – Medien & IT-Dienstleistungen · Ricardo Renitzsch</span>
+        <span>© <span id="year"></span> RicoDessau – Medien &amp; IT-Dienstleistungen · Ricardo Renitzsch</span>
         <div class="footer-links">
+            <a href="agb.html">AGB</a>
             <a href="impressum.html">Impressum</a>
             <a href="datenschutz.html">Datenschutz</a>
         </div>
     </div>
 </footer>
 
-<script src="script.js"></script>
+<script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const toggle = document.getElementById('navToggle');
+    const nav    = document.getElementById('navMenu');
+    toggle.addEventListener('click', () => { nav.classList.toggle('open'); toggle.classList.toggle('is-open'); });
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); toggle.classList.remove('is-open'); }));
+</script>
 </body>
 </html>
