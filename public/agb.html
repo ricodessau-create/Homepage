@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
     <meta charset="UTF-8">
@@ -8,10 +8,19 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
+<div class="site-banner">
+    <a href="index.html">
+        <img src="logo.png" class="banner-img" alt="RicoDessau – Medien & IT-Dienstleistungen"
+             onerror="this.style.display='none';document.getElementById('sBnFb').style.display='block';">
+        <div class="banner-fallback" id="sBnFb">RicoDessau – Medien &amp; IT-Dienstleistungen</div>
+    </a>
+</div>
+
 <header class="header scrolled">
     <div class="header-inner">
         <a href="index.html" class="logo-wrap">
-            <img src="logo.png" class="logo" alt="RicoDessau Logo"
+            <img src="logo.png" class="logo" alt="RicoDessau"
                  onerror="this.style.display='none';document.getElementById('lFb').style.display='flex';">
             <span class="logo-fallback" id="lFb">RD</span>
         </a>
@@ -29,6 +38,7 @@
         </nav>
     </div>
 </header>
+
 <main>
     <section class="section">
         <div class="section-inner">
@@ -38,13 +48,17 @@
                 <div class="subpage-notice">
                     <strong>Hinweis:</strong> Gemäß <strong>§ 19 UStG (Kleinunternehmerregelung)</strong> wird keine Umsatzsteuer berechnet und ausgewiesen.
                 </div>
+
                 <h2>§ 1 Geltungsbereich und Vertragspartner</h2>
-                <p>Diese AGB gelten für alle Verträge zwischen:<br><br>
-                <strong>Ricardo Renitzsch</strong><br>
-                handelnd unter: RicoDessau – Medien &amp; IT-Dienstleistungen<br>
-                06862 Dessau-Roßlau<br>
-                E-Mail: <a href="mailto:kontakt@ricodessau.de">kontakt@ricodessau.de</a><br>
-                – nachfolgend <em>„Auftragnehmer"</em> –</p>
+                <p>Diese AGB gelten für alle Verträge zwischen:</p>
+                <p>
+                    <strong>RicoDessau – Medien &amp; IT-Dienstleistungen</strong><br>
+                    Ricardo Renitzsch<br>
+                    Bernsdorfer Str. 18<br>
+                    06862 Dessau-Roßlau<br>
+                    E-Mail: <a href="mailto:kontakt@ricodessau.de">kontakt@ricodessau.de</a><br>
+                    – nachfolgend <em>„Auftragnehmer"</em> –
+                </p>
                 <p>und dem jeweiligen Auftraggeber – nachfolgend <em>„Auftraggeber"</em>.</p>
                 <p>Abweichende AGB des Auftraggebers werden nicht anerkannt, es sei denn, der Auftragnehmer hat ausdrücklich schriftlich zugestimmt.</p>
 
@@ -91,7 +105,7 @@
                 <div class="subpage-box">
                     <strong>Widerrufsbelehrung</strong><br><br>
                     Sie haben das Recht, binnen 14 Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen. Die Widerrufsfrist beträgt 14 Tage ab Vertragsschluss.<br><br>
-                    Widerruf an: Ricardo Renitzsch, 06862 Dessau-Roßlau, <a href="mailto:kontakt@ricodessau.de">kontakt@ricodessau.de</a><br><br>
+                    Widerruf an: RicoDessau – Medien &amp; IT-Dienstleistungen, Ricardo Renitzsch, Bernsdorfer Str. 18, 06862 Dessau-Roßlau, <a href="mailto:kontakt@ricodessau.de">kontakt@ricodessau.de</a><br><br>
                     <strong>Erlöschen:</strong> Das Widerrufsrecht erlischt, wenn der Auftragnehmer die Dienstleistung vollständig erbracht hat und der Verbraucher dem Beginn ausdrücklich zugestimmt hat.
                 </div>
 
@@ -107,6 +121,7 @@
         </div>
     </section>
 </main>
+
 <footer class="footer">
     <div class="footer-inner">
         <span>© <span id="year"></span> RicoDessau – Medien &amp; IT-Dienstleistungen · Ricardo Renitzsch</span>
@@ -117,6 +132,7 @@
         </div>
     </div>
 </footer>
+
 <script>
     document.getElementById('year').textContent = new Date().getFullYear();
     const t = document.getElementById('navToggle'), n = document.getElementById('navMenu');
