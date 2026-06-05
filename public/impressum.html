@@ -8,10 +8,19 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
+<div class="site-banner">
+    <a href="index.html">
+        <img src="logo.png" class="banner-img" alt="RicoDessau – Medien & IT-Dienstleistungen"
+             onerror="this.style.display='none';document.getElementById('sBnFb').style.display='block';">
+        <div class="banner-fallback" id="sBnFb">RicoDessau – Medien &amp; IT-Dienstleistungen</div>
+    </a>
+</div>
+
 <header class="header scrolled">
     <div class="header-inner">
         <a href="index.html" class="logo-wrap">
-            <img src="logo.png" class="logo" alt="RicoDessau Logo"
+            <img src="logo.png" class="logo" alt="RicoDessau"
                  onerror="this.style.display='none';document.getElementById('lFb').style.display='flex';">
             <span class="logo-fallback" id="lFb">RD</span>
         </a>
@@ -29,6 +38,7 @@
         </nav>
     </div>
 </header>
+
 <main>
     <section class="section">
         <div class="section-inner">
@@ -38,8 +48,9 @@
 
                 <h2>Anbieter</h2>
                 <p>
-                    <strong>Ricardo Renitzsch</strong><br>
-                    handelnd unter: RicoDessau – Medien &amp; IT-Dienstleistungen<br>
+                    <strong>RicoDessau – Medien &amp; IT-Dienstleistungen</strong><br>
+                    Ricardo Renitzsch<br>
+                    Bernsdorfer Str. 18<br>
                     06862 Dessau-Roßlau<br>
                     Sachsen-Anhalt, Deutschland
                 </p>
@@ -54,7 +65,11 @@
                 <p>Ricardo Renitzsch ist Kleinunternehmer im Sinne von § 19 Abs. 1 UStG. Es wird daher keine Umsatzsteuer berechnet und ausgewiesen.</p>
 
                 <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
-                <p>Ricardo Renitzsch, 06862 Dessau-Roßlau</p>
+                <p>
+                    RicoDessau – Medien &amp; IT-Dienstleistungen<br>
+                    Ricardo Renitzsch<br>
+                    Bernsdorfer Str. 18, 06862 Dessau-Roßlau
+                </p>
 
                 <h2>EU-Streitschlichtung</h2>
                 <p>Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit: <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener noreferrer">https://ec.europa.eu/consumers/odr/</a></p>
@@ -69,6 +84,7 @@
         </div>
     </section>
 </main>
+
 <footer class="footer">
     <div class="footer-inner">
         <span>© <span id="year"></span> RicoDessau – Medien &amp; IT-Dienstleistungen · Ricardo Renitzsch</span>
@@ -79,6 +95,7 @@
         </div>
     </div>
 </footer>
+
 <script>
     document.getElementById('year').textContent = new Date().getFullYear();
     const t = document.getElementById('navToggle'), n = document.getElementById('navMenu');
