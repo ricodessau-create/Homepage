@@ -7,11 +7,11 @@
     <meta name="description" content="RicoDessau – App-Entwicklung, Minecraft Plugins, Webdesign und IT-Dienstleistungen aus Dessau-Roßlau von Ricardo Renitzsch.">
     <link rel="stylesheet" href="css/style.css">
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-analytics-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 </head>
 <body>
 
-<!-- ═══ FULL-WIDTH BANNER ═══ -->
 <div class="site-banner">
     <a href="#home">
         <img src="logo.png" class="banner-img" alt="RicoDessau – Medien & IT-Dienstleistungen"
@@ -20,7 +20,6 @@
     </a>
 </div>
 
-<!-- ═══ STICKY NAV ═══ -->
 <header class="header" id="pageHeader">
     <div class="header-inner">
         <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen">
@@ -39,7 +38,6 @@
     </div>
 </header>
 
-<!-- ═══ HERO ═══ -->
 <section class="hero" id="home">
     <div class="hero-bg">
         <div class="hero-glow hero-glow--purple"></div>
@@ -61,7 +59,6 @@
     </div>
 </section>
 
-<!-- ═══ LEISTUNGEN ═══ -->
 <section id="leistungen" class="section">
     <div class="section-inner">
         <div class="section-header">
@@ -115,14 +112,13 @@
     </div>
 </section>
 
-<!-- ═══ TECH-STACK ═══ -->
 <section id="tech" class="section section-alt">
     <div class="section-inner">
         <div class="section-header">
             <p class="section-eyebrow">Womit ich arbeite</p>
             <h2>Tech-Stack</h2>
         </div>
-        <p class="section-desc">Fundierte Kenntnisse in diesen Sprachen und Technologien.</p>
+        <p class="section-desc">Fundierte Kenntnisse in diesen Sprachen und Technologien – eingesetzt für eigene Projekte und Kundenlösungen.</p>
         <div class="tech-grid">
             <div class="tech-badge"><span class="tech-icon">⬛</span><span class="tech-name">C#</span><span class="tech-sub">Desktop &amp; Software</span></div>
             <div class="tech-badge"><span class="tech-icon">🟢</span><span class="tech-name">Kotlin</span><span class="tech-sub">Android Apps</span></div>
@@ -136,7 +132,6 @@
     </div>
 </section>
 
-<!-- ═══ PROJEKTE ═══ -->
 <section id="projekte" class="section">
     <div class="section-inner">
         <div class="section-header">
@@ -172,7 +167,6 @@
     </div>
 </section>
 
-<!-- ═══ BEWERTUNGEN ═══ -->
 <section id="bewertungen" class="section section-alt">
     <div class="section-inner">
         <div class="section-header">
@@ -191,7 +185,7 @@
             </div>
         </div>
 
-        <div class="review-submit-wrap" id="reviewSubmitWrap">
+        <div class="review-submit-wrap">
             <button class="btn secondary" id="toggleReviewForm">+ Bewertung hinterlassen</button>
             <form class="review-form" id="reviewForm" style="display:none;" onsubmit="submitReview(event)">
                 <div class="form-group">
@@ -226,7 +220,6 @@
     </div>
 </section>
 
-<!-- ═══ KONTAKT ═══ -->
 <section id="kontakt" class="section">
     <div class="section-inner">
         <div class="section-header">
@@ -271,7 +264,6 @@
     </div>
 </section>
 
-<!-- ═══ FOOTER ═══ -->
 <footer class="footer">
     <div class="footer-inner">
         <div class="footer-logo">
@@ -287,7 +279,6 @@
 </footer>
 
 <script>
-/* ══ FIREBASE CONFIG ══ */
 const firebaseConfig = {
     apiKey:            "AIzaSyAOveNB-jjzS2mILQ9lgzGJnV8u_Gu9Evw",
     authDomain:        "ricodessau-homepage.firebaseapp.com",
@@ -298,98 +289,101 @@ const firebaseConfig = {
     measurementId:     "G-BJFK0W0TKC"
 };
 
-/* ══ INIT ══ */
-document.getElementById('year').textContent = new Date().getFullYear();
-
 firebase.initializeApp(firebaseConfig);
+firebase.analytics();
 const db = firebase.firestore();
 
-/* ══ NAV ══ */
-window.addEventListener('scroll', function() {
+document.getElementById('year').textContent = new Date().getFullYear();
+
+window.addEventListener('scroll', () => {
     document.getElementById('pageHeader').classList.toggle('scrolled', window.scrollY > 40);
 });
 
-var navToggleBtn = document.getElementById('navToggle');
-var navMenuEl    = document.getElementById('navMenu');
-
-navToggleBtn.addEventListener('click', function() {
-    navMenuEl.classList.toggle('open');
-    navToggleBtn.classList.toggle('is-open');
+const toggle = document.getElementById('navToggle');
+const nav    = document.getElementById('navMenu');
+toggle.addEventListener('click', () => {
+    nav.classList.toggle('open');
+    toggle.classList.toggle('is-open');
 });
-navMenuEl.querySelectorAll('a').forEach(function(a) {
-    a.addEventListener('click', function() {
-        navMenuEl.classList.remove('open');
-        navToggleBtn.classList.remove('is-open');
+nav.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+        nav.classList.remove('open');
+        toggle.classList.remove('is-open');
     });
 });
 
-/* ══ KONTAKT ══ */
 function handleContactSubmit(e) {
     e.preventDefault();
     document.getElementById('contactSuccess').classList.add('visible');
     e.target.reset();
 }
 
-/* ══ HILFSFUNKTIONEN ══ */
 function starsHTML(r) {
-    var s = '';
-    for (var i = 1; i <= 5; i++) {
-        s += '<span class="star ' + (i <= r ? 'filled' : '') + '">★</span>';
-    }
+    let s = '';
+    for (let i = 1; i <= 5; i++) s += `<span class="star ${i <= r ? 'filled' : ''}">★</span>`;
     return s;
 }
+
 function formatDate(ts) {
     if (!ts) return '';
-    var d = ts.toDate ? ts.toDate() : new Date(ts);
-    return d.toLocaleDateString('de-DE', {day:'2-digit', month:'2-digit', year:'numeric'});
+    const d = ts.toDate ? ts.toDate() : new Date(ts);
+    return d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
 }
+
 function escapeHtml(str) {
     return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
 }
 
-/* ══ BEWERTUNGEN LADEN ══ */
-function loadReviews() {
-    var loading = document.getElementById('reviewsLoading');
-    var empty   = document.getElementById('reviewsEmpty');
-    var grid    = document.getElementById('reviewsGrid');
+async function loadReviews() {
+    const grid    = document.getElementById('reviewsGrid');
+    const loading = document.getElementById('reviewsLoading');
+    const empty   = document.getElementById('reviewsEmpty');
+    try {
+        const snap = await db.collection('reviews').where('status', '==', 'approved').get();
+        loading.style.display = 'none';
 
-    db.collection('reviews')
-        .where('status', '==', 'approved')
-        .get()
-        .then(function(snap) {
-            loading.style.display = 'none';
-            if (snap.empty) {
-                empty.style.display = 'block';
-                return;
-            }
-            var docs = [];
-            snap.forEach(function(doc) {
-                docs.push(Object.assign({ id: doc.id }, doc.data()));
-            });
-            docs.sort(function(a, b) {
-                return ((b.timestamp && b.timestamp.seconds) || 0) -
-                       ((a.timestamp && a.timestamp.seconds) || 0);
-            });
-            docs.slice(0, 12).forEach(function(r) {
-                var card = document.createElement('div');
-                card.className = 'review-card';
-                card.innerHTML =
-                    '<div class="review-stars">' + starsHTML(r.rating) + '</div>' +
-                    '<p class="review-text">' + escapeHtml(r.text) + '</p>' +
-                    '<div class="review-author">' +
-                        '<span class="review-avatar">' + escapeHtml(r.name.charAt(0).toUpperCase()) + '</span>' +
-                        '<div>' +
-                            '<strong>' + escapeHtml(r.name) + '</strong>' +
-                            '<span class="review-date">' + formatDate(r.timestamp) + '</span>' +
-                        '</div>' +
-                    '</div>';
-                grid.appendChild(card);
-            });
-        })
-        .catch(function() {
-            loading.innerHTML = '<p style="color:var(--text-soft);font-size:0.85rem;">⚠️ Bewertungen konnten nicht geladen werden.
+        if (snap.empty) {
+            empty.style.display = 'block';
+            return;
+        }
+
+        const docs = [];
+        snap.forEach(doc => docs.push({ id: doc.id, ...doc.data() }));
+        docs.sort((a, b) => (b.timestamp?.seconds || 0) - (a.timestamp?.seconds || 0));
+
+        docs.slice(0, 12).forEach(r => {
+            const card = document.createElement('div');
+            card.className = 'review-card';
+            card.innerHTML = `
+                <div class="review-stars">${starsHTML(r.rating)}</div>
+                <p class="review-text">${escapeHtml(r.text)}</p>
+                <div class="review-author">
+                    <span class="review-avatar">${escapeHtml(r.name.charAt(0).toUpperCase())}</span>
+                    <div>
+                        <strong>${escapeHtml(r.name)}</strong>
+                        <span class="review-date">${formatDate(r.timestamp)}</span>
+                    </div>
+                </div>`;
+            grid.appendChild(card);
+        });
+    } catch (err) {
+        loading.innerHTML = '<p style="color:var(--text-soft);font-size:0.88rem;">Bewertungen konnten nicht geladen werden.</p>';
+        console.error(err);
+    }
+}
+loadReviews();
+
+document.getElementById('toggleReviewForm').addEventListener('click', () => {
+    document.getElementById('reviewForm').style.display = 'flex';
+    document.getElementById('toggleReviewForm').style.display = 'none';
+});
+
+document.getElementById('cancelReviewBtn').addEventListener('click', () => {
+    document.getElementById('reviewForm').style.display = 'none';
+    document.getElementById('toggleReviewForm').style.display = 'flex';
+    document.getElementById('reviewForm').reset();
+    setStars(0);
+    document.getElementById('charCount').textContent = '0 / 500';
+    document.getElementById('reviewSuccess
