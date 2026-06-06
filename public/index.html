@@ -287,6 +287,7 @@
 </footer>
 
 <script>
+/* ══ FIREBASE CONFIG ══ */
 const firebaseConfig = {
     apiKey:            "AIzaSyAOveNB-jjzS2mILQ9lgzGJnV8u_Gu9Evw",
     authDomain:        "ricodessau-homepage.firebaseapp.com",
@@ -297,101 +298,98 @@ const firebaseConfig = {
     measurementId:     "G-BJFK0W0TKC"
 };
 
-/* ── Basis-Init ── */
+/* ══ INIT ══ */
 document.getElementById('year').textContent = new Date().getFullYear();
 
-window.addEventListener('scroll', () => {
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+/* ══ NAV ══ */
+window.addEventListener('scroll', function() {
     document.getElementById('pageHeader').classList.toggle('scrolled', window.scrollY > 40);
 });
 
-const toggle = document.getElementById('navToggle');
-const nav    = document.getElementById('navMenu');
-toggle.addEventListener('click', () => {
-    nav.classList.toggle('open');
-    toggle.classList.toggle('is-open');
+var navToggleBtn = document.getElementById('navToggle');
+var navMenuEl    = document.getElementById('navMenu');
+
+navToggleBtn.addEventListener('click', function() {
+    navMenuEl.classList.toggle('open');
+    navToggleBtn.classList.toggle('is-open');
 });
-nav.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', () => {
-        nav.classList.remove('open');
-        toggle.classList.remove('is-open');
+navMenuEl.querySelectorAll('a').forEach(function(a) {
+    a.addEventListener('click', function() {
+        navMenuEl.classList.remove('open');
+        navToggleBtn.classList.remove('is-open');
     });
 });
 
+/* ══ KONTAKT ══ */
 function handleContactSubmit(e) {
     e.preventDefault();
     document.getElementById('contactSuccess').classList.add('visible');
     e.target.reset();
 }
 
-/* ── Firebase & Bewertungen ── */
-firebase.initializeApp(firebaseConfig);
-const db = firebase.firestore();
-
+/* ══ HILFSFUNKTIONEN ══ */
 function starsHTML(r) {
-    let s = '';
-    for (let i = 1; i <= 5; i++) s += `<span class="star ${i<=r?'filled':''}">★</span>`;
+    var s = '';
+    for (var i = 1; i <= 5; i++) {
+        s += '<span class="star ' + (i <= r ? 'filled' : '') + '">★</span>';
+    }
     return s;
 }
 function formatDate(ts) {
     if (!ts) return '';
-    const d = ts.toDate ? ts.toDate() : new Date(ts);
-    return d.toLocaleDateString('de-DE', {day:'2-digit',month:'2-digit',year:'numeric'});
+    var d = ts.toDate ? ts.toDate() : new Date(ts);
+    return d.toLocaleDateString('de-DE', {day:'2-digit', month:'2-digit', year:'numeric'});
 }
 function escapeHtml(str) {
-    return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;')
-        .replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
 }
 
-async function loadReviews() {
-    const loading = document.getElementById('reviewsLoading');
-    const empty   = document.getElementById('reviewsEmpty');
-    const grid    = document.getElementById('reviewsGrid');
-    try {
-        const snap = await db.collection('reviews')
-            .where('status', '==', 'approved')
-            .get();
+/* ══ BEWERTUNGEN LADEN ══ */
+function loadReviews() {
+    var loading = document.getElementById('reviewsLoading');
+    var empty   = document.getElementById('reviewsEmpty');
+    var grid    = document.getElementById('reviewsGrid');
 
-        loading.style.display = 'none';
-
-        if (snap.empty) { empty.style.display = 'block'; return; }
-
-        const docs = [];
-        snap.forEach(doc => docs.push({ id: doc.id, ...doc.data() }));
-        docs.sort((a, b) => (b.timestamp?.seconds || 0) - (a.timestamp?.seconds || 0));
-
-        docs.slice(0, 12).forEach(r => {
-            const card = document.createElement('div');
-            card.className = 'review-card';
-            card.innerHTML = `
-                <div class="review-stars">${starsHTML(r.rating)}</div>
-                <p class="review-text">${escapeHtml(r.text)}</p>
-                <div class="review-author">
-                    <span class="review-avatar">${escapeHtml(r.name.charAt(0).toUpperCase())}</span>
-                    <div>
-                        <strong>${escapeHtml(r.name)}</strong>
-                        <span class="review-date">${formatDate(r.timestamp)}</span>
-                    </div>
-                </div>`;
-            grid.appendChild(card);
-        });
-    } catch (err) {
-        loading.innerHTML = '<p style="color:var(--text-soft);font-size:0.85rem;">⚠️ Bewertungen konnten nicht geladen werden.</p>';
-    }
-}
-
-loadReviews();
-
-/* ── Star-Rating UI ── */
-let selectedRating = 0;
-const starBtns = document.querySelectorAll('.star-btn');
-starBtns.forEach(btn => {
-    btn.addEventListener('mouseenter', () => {
-        const v = +btn.dataset.val;
-        starBtns.forEach(b => b.classList.toggle('hover', +b.dataset.val <= v));
-    });
-    btn.addEventListener('mouseleave', () => {
-        starBtns.forEach(b => b.classList.remove('hover'));
-    });
-    btn.addEventListener('click', () => {
-        selectedRating = +btn.dataset.val;
-        docu
+    db.collection('reviews')
+        .where('status', '==', 'approved')
+        .get()
+        .then(function(snap) {
+            loading.style.display = 'none';
+            if (snap.empty) {
+                empty.style.display = 'block';
+                return;
+            }
+            var docs = [];
+            snap.forEach(function(doc) {
+                docs.push(Object.assign({ id: doc.id }, doc.data()));
+            });
+            docs.sort(function(a, b) {
+                return ((b.timestamp && b.timestamp.seconds) || 0) -
+                       ((a.timestamp && a.timestamp.seconds) || 0);
+            });
+            docs.slice(0, 12).forEach(function(r) {
+                var card = document.createElement('div');
+                card.className = 'review-card';
+                card.innerHTML =
+                    '<div class="review-stars">' + starsHTML(r.rating) + '</div>' +
+                    '<p class="review-text">' + escapeHtml(r.text) + '</p>' +
+                    '<div class="review-author">' +
+                        '<span class="review-avatar">' + escapeHtml(r.name.charAt(0).toUpperCase()) + '</span>' +
+                        '<div>' +
+                            '<strong>' + escapeHtml(r.name) + '</strong>' +
+                            '<span class="review-date">' + formatDate(r.timestamp) + '</span>' +
+                        '</div>' +
+                    '</div>';
+                grid.appendChild(card);
+            });
+        })
+        .catch(function() {
+            loading.innerHTML = '<p style="color:var(--text-soft);font-size:0.85rem;">⚠️ Bewertungen konnten nicht geladen werden.
