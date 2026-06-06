@@ -279,6 +279,7 @@
     </div>
 </footer>
 
+<script src="script.js"></script>
 <script>
 const firebaseConfig = {
     apiKey:            "AIzaSyAOveNB-jjzS2mILQ9lgzGJnV8u_Gu9Evw",
@@ -297,19 +298,6 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 window.addEventListener('scroll', () => {
     document.getElementById('pageHeader').classList.toggle('scrolled', window.scrollY > 40);
-});
-
-const toggle = document.getElementById('navToggle');
-const nav    = document.getElementById('navMenu');
-toggle.addEventListener('click', () => {
-    nav.classList.toggle('open');
-    toggle.classList.toggle('is-open');
-});
-nav.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', () => {
-        nav.classList.remove('open');
-        toggle.classList.remove('is-open');
-    });
 });
 
 async function handleContactSubmit(e) {
@@ -380,4 +368,19 @@ async function loadReviews() {
                     <span class="review-avatar">${escapeHtml(r.name.charAt(0).toUpperCase())}</span>
                     <div>
                         <strong>${escapeHtml(r.name)}</strong>
-                        <span class="review-date">${formatDate(r.timestamp)}<
+                        <span class="review-date">${formatDate(r.timestamp)}</span>
+                    </div>
+                </div>`;
+            grid.appendChild(card);
+        });
+    } catch (err) {
+        loading.innerHTML = '<p style="color:var(--text-soft);font-size:0.88rem;">Bewertungen konnten nicht geladen werden.</p>';
+        console.error(err);
+    }
+}
+loadReviews();
+
+let selectedRating = 0;
+
+function setStars(val) {
+    se
