@@ -324,62 +324,74 @@ function handleContactSubmit(e) {
 }
 
 /* ── Firebase & Bewertungen ── */
-const firebaseNotConfigured = firebaseConfig.apiKey === "DEIN_API_KEY";
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
 
-if (firebaseNotConfigured) {
-    document.getElementById('reviewsLoading').innerHTML =
-        '<p style="color:var(--text-soft);font-size:0.85rem;">⚙️ Firebase nicht konfiguriert – Bewertungen nicht aktiv.</p>';
-    document.getElementById('reviewSubmitWrap').style.display = 'none';
-} else {
-    firebase.initializeApp(firebaseConfig);
-    const db = firebase.firestore();
+function starsHTML(r) {
+    let s = '';
+    for (let i = 1; i <= 5; i++) s += `<span class="star ${i<=r?'filled':''}">★</span>`;
+    return s;
+}
+function formatDate(ts) {
+    if (!ts) return '';
+    const d = ts.toDate ? ts.toDate() : new Date(ts);
+    return d.toLocaleDateString('de-DE', {day:'2-digit',month:'2-digit',year:'numeric'});
+}
+function escapeHtml(str) {
+    return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+        .replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
+}
 
-    function starsHTML(r) {
-        let s = '';
-        for (let i = 1; i <= 5; i++) s += `<span class="star ${i<=r?'filled':''}">★</span>`;
-        return s;
+async function loadReviews() {
+    const loading = document.getElementById('reviewsLoading');
+    const empty   = document.getElementById('reviewsEmpty');
+    const grid    = document.getElementById('reviewsGrid');
+    try {
+        const snap = await db.collection('reviews')
+            .where('status', '==', 'approved')
+            .get();
+
+        loading.style.display = 'none';
+
+        if (snap.empty) { empty.style.display = 'block'; return; }
+
+        const docs = [];
+        snap.forEach(doc => docs.push({ id: doc.id, ...doc.data() }));
+        docs.sort((a, b) => (b.timestamp?.seconds || 0) - (a.timestamp?.seconds || 0));
+
+        docs.slice(0, 12).forEach(r => {
+            const card = document.createElement('div');
+            card.className = 'review-card';
+            card.innerHTML = `
+                <div class="review-stars">${starsHTML(r.rating)}</div>
+                <p class="review-text">${escapeHtml(r.text)}</p>
+                <div class="review-author">
+                    <span class="review-avatar">${escapeHtml(r.name.charAt(0).toUpperCase())}</span>
+                    <div>
+                        <strong>${escapeHtml(r.name)}</strong>
+                        <span class="review-date">${formatDate(r.timestamp)}</span>
+                    </div>
+                </div>`;
+            grid.appendChild(card);
+        });
+    } catch (err) {
+        loading.innerHTML = '<p style="color:var(--text-soft);font-size:0.85rem;">⚠️ Bewertungen konnten nicht geladen werden.</p>';
     }
-    function formatDate(ts) {
-        if (!ts) return '';
-        const d = ts.toDate ? ts.toDate() : new Date(ts);
-        return d.toLocaleDateString('de-DE', {day:'2-digit',month:'2-digit',year:'numeric'});
-    }
-    function escapeHtml(str) {
-        return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;')
-            .replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
-    }
+}
 
-    async function loadReviews() {
-        const grid    = document.getElementById('reviewsGrid');
-        const loading = document.getElementById('reviewsLoading');
-        const empty   = document.getElementById('reviewsEmpty');
-        try {
-            const snap = await db.collection('reviews')
-                .where('status', '==', 'approved')
-                .get();
+loadReviews();
 
-            loading.style.display = 'none';
-
-            if (snap.empty) { empty.style.display = 'block'; return; }
-
-            const docs = [];
-            snap.forEach(doc => docs.push({ id: doc.id, ...doc.data() }));
-            docs.sort((a, b) => (b.timestamp?.seconds || 0) - (a.timestamp?.seconds || 0));
-
-            docs.slice(0, 12).forEach(r => {
-                const card = document.createElement('div');
-                card.className = 'review-card';
-                card.innerHTML = `
-                    <div class="review-stars">${starsHTML(r.rating)}</div>
-                    <p class="review-text">${escapeHtml(r.text)}</p>
-                    <div class="review-author">
-                        <span class="review-avatar">${escapeHtml(r.name.charAt(0).toUpperCase())}</span>
-                        <div>
-                            <strong>${escapeHtml(r.name)}</strong>
-                            <span class="review-date">${formatDate(r.timestamp)}</span>
-                        </div>
-                    </div>`;
-                grid.appendChild(card);
-            });
-        } catch (err) {
-            loading.innerHTML = '<p style="color:var(--text-soft);font-size:0.85rem;">⚠️ Bewertungen konnten nicht geladen werden
+/* ── Star-Rating UI ── */
+let selectedRating = 0;
+const starBtns = document.querySelectorAll('.star-btn');
+starBtns.forEach(btn => {
+    btn.addEventListener('mouseenter', () => {
+        const v = +btn.dataset.val;
+        starBtns.forEach(b => b.classList.toggle('hover', +b.dataset.val <= v));
+    });
+    btn.addEventListener('mouseleave', () => {
+        starBtns.forEach(b => b.classList.remove('hover'));
+    });
+    btn.addEventListener('click', () => {
+        selectedRating = +btn.dataset.val;
+        docu
