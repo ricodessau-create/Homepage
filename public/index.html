@@ -287,17 +287,14 @@
 </footer>
 
 <script>
-/* ══════════════════════════════════════════
-   FIREBASE CONFIG – hier deine Werte eintragen!
-   Firebase Console → Projekteinstellungen → Web-App
-   ══════════════════════════════════════════ */
 const firebaseConfig = {
-    apiKey:            "DEIN_API_KEY",
-    authDomain:        "DEIN_PROJECT.firebaseapp.com",
-    projectId:         "DEIN_PROJECT_ID",
-    storageBucket:     "DEIN_PROJECT.appspot.com",
-    messagingSenderId: "DEINE_SENDER_ID",
-    appId:             "DEINE_APP_ID"
+    apiKey:            "AIzaSyAOveNB-jjzS2mILQ9lgzGJnV8u_Gu9Evw",
+    authDomain:        "ricodessau-homepage.firebaseapp.com",
+    projectId:         "ricodessau-homepage",
+    storageBucket:     "ricodessau-homepage.firebasestorage.app",
+    messagingSenderId: "543666160695",
+    appId:             "1:543666160695:web:4115d2da62681e7cab6bb2",
+    measurementId:     "G-BJFK0W0TKC"
 };
 
 /* ── Basis-Init ── */
@@ -330,7 +327,6 @@ function handleContactSubmit(e) {
 const firebaseNotConfigured = firebaseConfig.apiKey === "DEIN_API_KEY";
 
 if (firebaseNotConfigured) {
-    /* Firebase noch nicht konfiguriert */
     document.getElementById('reviewsLoading').innerHTML =
         '<p style="color:var(--text-soft);font-size:0.85rem;">⚙️ Firebase nicht konfiguriert – Bewertungen nicht aktiv.</p>';
     document.getElementById('reviewSubmitWrap').style.display = 'none';
@@ -338,7 +334,6 @@ if (firebaseNotConfigured) {
     firebase.initializeApp(firebaseConfig);
     const db = firebase.firestore();
 
-    /* Hilfsfunktionen */
     function starsHTML(r) {
         let s = '';
         for (let i = 1; i <= 5; i++) s += `<span class="star ${i<=r?'filled':''}">★</span>`;
@@ -354,7 +349,6 @@ if (firebaseNotConfigured) {
             .replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
     }
 
-    /* Bewertungen laden – KEIN orderBy (kein Index nötig), client-seitig sortieren */
     async function loadReviews() {
         const grid    = document.getElementById('reviewsGrid');
         const loading = document.getElementById('reviewsLoading');
@@ -368,7 +362,6 @@ if (firebaseNotConfigured) {
 
             if (snap.empty) { empty.style.display = 'block'; return; }
 
-            /* Client-seitig nach Datum sortieren */
             const docs = [];
             snap.forEach(doc => docs.push({ id: doc.id, ...doc.data() }));
             docs.sort((a, b) => (b.timestamp?.seconds || 0) - (a.timestamp?.seconds || 0));
@@ -383,4 +376,10 @@ if (firebaseNotConfigured) {
                         <span class="review-avatar">${escapeHtml(r.name.charAt(0).toUpperCase())}</span>
                         <div>
                             <strong>${escapeHtml(r.name)}</strong>
-                            <span class="review-date">${formatDate(r.
+                            <span class="review-date">${formatDate(r.timestamp)}</span>
+                        </div>
+                    </div>`;
+                grid.appendChild(card);
+            });
+        } catch (err) {
+            loading.innerHTML = '<p style="color:var(--text-soft);font-size:0.85rem;">⚠️ Bewertungen konnten nicht geladen werden
