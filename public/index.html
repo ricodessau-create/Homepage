@@ -247,18 +247,19 @@
             <form class="contact-form" onsubmit="handleContactSubmit(event)">
                 <div class="form-group">
                     <label for="cName">Name</label>
-                    <input type="text" id="cName" placeholder="Dein Name" required>
+                    <input type="text" id="cName" name="name" placeholder="Dein Name" required>
                 </div>
                 <div class="form-group">
                     <label for="cEmail">E-Mail</label>
-                    <input type="email" id="cEmail" placeholder="deine@email.de" required>
+                    <input type="email" id="cEmail" name="email" placeholder="deine@email.de" required>
                 </div>
                 <div class="form-group">
                     <label for="cMsg">Nachricht</label>
-                    <textarea id="cMsg" rows="4" placeholder="Beschreibe dein Anliegen…" required></textarea>
+                    <textarea id="cMsg" name="message" rows="4" placeholder="Beschreibe dein Anliegen…" required></textarea>
                 </div>
-                <button type="submit" class="btn primary btn-full">Nachricht senden →</button>
+                <button type="submit" class="btn primary btn-full" id="contactSubmitBtn">Nachricht senden →</button>
                 <p class="form-success" id="contactSuccess">✓ Danke! Ich melde mich bald.</p>
+                <p class="form-error" id="contactError"></p>
             </form>
         </div>
     </div>
@@ -288,7 +289,6 @@ const firebaseConfig = {
     appId:             "1:543666160695:web:4115d2da62681e7cab6bb2",
     measurementId:     "G-BJFK0W0TKC"
 };
-
 firebase.initializeApp(firebaseConfig);
 firebase.analytics();
 const db = firebase.firestore();
@@ -312,10 +312,33 @@ nav.querySelectorAll('a').forEach(a => {
     });
 });
 
-function handleContactSubmit(e) {
+async function handleContactSubmit(e) {
     e.preventDefault();
-    document.getElementById('contactSuccess').classList.add('visible');
-    e.target.reset();
+    const btn   = document.getElementById('contactSubmitBtn');
+    const errEl = document.getElementById('contactError');
+    const sucEl = document.getElementById('contactSuccess');
+
+    errEl.textContent = '';
+    btn.disabled    = true;
+    btn.textContent = 'Wird gesendet…';
+
+    try {
+        const res = await fetch('https://formspree.io/f/mykakrwa', {
+            method:  'POST',
+            headers: { 'Accept': 'application/json' },
+            body:    new FormData(e.target)
+        });
+        if (res.ok) {
+            sucEl.classList.add('visible');
+            e.target.reset();
+        } else {
+            errEl.textContent = 'Fehler beim Senden. Bitte schreibe direkt an kontakt@ricodessau.de';
+        }
+    } catch (err) {
+        errEl.textContent = 'Fehler beim Senden. Bitte schreibe direkt an kontakt@ricodessau.de';
+    }
+    btn.disabled    = false;
+    btn.textContent = 'Nachricht senden →';
 }
 
 function starsHTML(r) {
@@ -343,16 +366,10 @@ async function loadReviews() {
     try {
         const snap = await db.collection('reviews').where('status', '==', 'approved').get();
         loading.style.display = 'none';
-
-        if (snap.empty) {
-            empty.style.display = 'block';
-            return;
-        }
-
+        if (snap.empty) { empty.style.display = 'block'; return; }
         const docs = [];
         snap.forEach(doc => docs.push({ id: doc.id, ...doc.data() }));
         docs.sort((a, b) => (b.timestamp?.seconds || 0) - (a.timestamp?.seconds || 0));
-
         docs.slice(0, 12).forEach(r => {
             const card = document.createElement('div');
             card.className = 'review-card';
@@ -363,27 +380,4 @@ async function loadReviews() {
                     <span class="review-avatar">${escapeHtml(r.name.charAt(0).toUpperCase())}</span>
                     <div>
                         <strong>${escapeHtml(r.name)}</strong>
-                        <span class="review-date">${formatDate(r.timestamp)}</span>
-                    </div>
-                </div>`;
-            grid.appendChild(card);
-        });
-    } catch (err) {
-        loading.innerHTML = '<p style="color:var(--text-soft);font-size:0.88rem;">Bewertungen konnten nicht geladen werden.</p>';
-        console.error(err);
-    }
-}
-loadReviews();
-
-document.getElementById('toggleReviewForm').addEventListener('click', () => {
-    document.getElementById('reviewForm').style.display = 'flex';
-    document.getElementById('toggleReviewForm').style.display = 'none';
-});
-
-document.getElementById('cancelReviewBtn').addEventListener('click', () => {
-    document.getElementById('reviewForm').style.display = 'none';
-    document.getElementById('toggleReviewForm').style.display = 'flex';
-    document.getElementById('reviewForm').reset();
-    setStars(0);
-    document.getElementById('charCount').textContent = '0 / 500';
-    document.getElementById('reviewSuccess
+                        <span class="review-date">${formatDate(r.timestamp)}<
