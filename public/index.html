@@ -254,15 +254,15 @@
             <form class="contact-form" action="https://formspree.io/f/mykakrwa" method="POST">
                 <div class="form-group">
                     <label for="cName">Name</label>
-                    <input type="text" id="cName" placeholder="Dein Name" required>
+                    <input type="text" id="cName" name="name" placeholder="Dein Name" required>
                 </div>
                 <div class="form-group">
                     <label for="cEmail">E-Mail</label>
-                    <input type="email" id="cEmail" placeholder="deine@email.de" required>
+                    <input type="email" id="cEmail" name="email" placeholder="deine@email.de" required>
                 </div>
                 <div class="form-group">
                     <label for="cMsg">Nachricht</label>
-                    <textarea id="cMsg" rows="4" placeholder="Beschreibe dein Anliegen…" required></textarea>
+                    <textarea id="cMsg" name="message" rows="4" placeholder="Beschreibe dein Anliegen…" required></textarea>
                 </div>
                 <button type="submit" class="btn primary btn-full">Nachricht senden →</button>
             </form>
