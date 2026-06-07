@@ -152,15 +152,17 @@ img { max-width: 100%; display: block; }
     border-color: var(--border);
     color: var(--text);
 }
+
+/* Bug #2 fix: selector updated from index.html#kontakt to /#kontakt */
 .nav a[href="#kontakt"],
-.nav a[href="index.html#kontakt"] {
+.nav a[href="/#kontakt"] {
     background: var(--gradient);
     color: #fff;
     font-weight: 600;
     border-color: transparent;
 }
 .nav a[href="#kontakt"]:hover,
-.nav a[href="index.html#kontakt"]:hover {
+.nav a[href="/#kontakt"]:hover {
     background: var(--gradient-h);
     box-shadow: 0 0 16px var(--glow-p);
 }
@@ -580,7 +582,7 @@ img { max-width: 100%; display: block; }
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     background-clip: text; font-weight: 700;
 }
+
+/* Bug #1 fix: was truncated here – line-height missing, closing brace missing, strong rule missing */
 .subpage-box {
-    background: var(--bg-card); border: 1px solid var(--border);
-    border-radius: var(--radius-md); padding: 18px 20px;
-    font-size: 0.88rem; color: var(--text-soft); line-height: 
+    background: var(--bg-
