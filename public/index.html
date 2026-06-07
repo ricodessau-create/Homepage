@@ -279,108 +279,98 @@
     </div>
 </footer>
 
-<script src="script.js"></script>
 <script>
-const firebaseConfig = {
-    apiKey:            "AIzaSyAOveNB-jjzS2mILQ9lgzGJnV8u_Gu9Evw",
-    authDomain:        "ricodessau-homepage.firebaseapp.com",
-    projectId:         "ricodessau-homepage",
-    storageBucket:     "ricodessau-homepage.firebasestorage.app",
-    messagingSenderId: "543666160695",
-    appId:             "1:543666160695:web:4115d2da62681e7cab6bb2",
-    measurementId:     "G-BJFK0W0TKC"
-};
-firebase.initializeApp(firebaseConfig);
-firebase.analytics();
-const db = firebase.firestore();
+(function () {
+    var firebaseConfig = {
+        apiKey:            "AIzaSyAOveNB-jjzS2mILQ9lgzGJnV8u_Gu9Evw",
+        authDomain:        "ricodessau-homepage.firebaseapp.com",
+        projectId:         "ricodessau-homepage",
+        storageBucket:     "ricodessau-homepage.firebasestorage.app",
+        messagingSenderId: "543666160695",
+        appId:             "1:543666160695:web:4115d2da62681e7cab6bb2",
+        measurementId:     "G-BJFK0W0TKC"
+    };
+    firebase.initializeApp(firebaseConfig);
+    firebase.analytics();
+    var db = firebase.firestore();
 
-document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('year').textContent = new Date().getFullYear();
 
-window.addEventListener('scroll', () => {
-    document.getElementById('pageHeader').classList.toggle('scrolled', window.scrollY > 40);
-});
+    window.addEventListener('scroll', function () {
+        document.getElementById('pageHeader').classList.toggle('scrolled', window.scrollY > 40);
+    });
 
-async function handleContactSubmit(e) {
-    e.preventDefault();
-    const btn   = document.getElementById('contactSubmitBtn');
-    const errEl = document.getElementById('contactError');
-    const sucEl = document.getElementById('contactSuccess');
+    var navToggle = document.getElementById('navToggle');
+    var navMenu   = document.getElementById('navMenu');
+    navToggle.addEventListener('click', function () {
+        navMenu.classList.toggle('open');
+        navToggle.classList.toggle('is-open');
+    });
+    navMenu.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () {
+            navMenu.classList.remove('open');
+            navToggle.classList.remove('is-open');
+        });
+    });
 
-    errEl.textContent = '';
-    btn.disabled    = true;
-    btn.textContent = 'Wird gesendet…';
+    window.handleContactSubmit = function (e) {
+        e.preventDefault();
+        var btn   = document.getElementById('contactSubmitBtn');
+        var errEl = document.getElementById('contactError');
+        var sucEl = document.getElementById('contactSuccess');
 
-    try {
-        const res = await fetch('https://formspree.io/f/mykakrwa', {
+        errEl.textContent = '';
+        btn.disabled    = true;
+        btn.textContent = 'Wird gesendet…';
+
+        fetch('https://formspree.io/f/mykakrwa', {
             method:  'POST',
             headers: { 'Accept': 'application/json' },
             body:    new FormData(e.target)
-        });
-        if (res.ok) {
-            sucEl.classList.add('visible');
-            e.target.reset();
-        } else {
+        }).then(function (res) {
+            if (res.ok) {
+                sucEl.classList.add('visible');
+                e.target.reset();
+            } else {
+                errEl.textContent = 'Fehler beim Senden. Bitte schreibe direkt an kontakt@ricodessau.de';
+            }
+            btn.disabled    = false;
+            btn.textContent = 'Nachricht senden →';
+        }).catch(function () {
             errEl.textContent = 'Fehler beim Senden. Bitte schreibe direkt an kontakt@ricodessau.de';
-        }
-    } catch (err) {
-        errEl.textContent = 'Fehler beim Senden. Bitte schreibe direkt an kontakt@ricodessau.de';
+            btn.disabled    = false;
+            btn.textContent = 'Nachricht senden →';
+        });
+    };
+
+    function starsHTML(r) {
+        var s = '';
+        for (var i = 1; i <= 5; i++) s += '<span class="star ' + (i <= r ? 'filled' : '') + '">★</span>';
+        return s;
     }
-    btn.disabled    = false;
-    btn.textContent = 'Nachricht senden →';
-}
 
-function starsHTML(r) {
-    let s = '';
-    for (let i = 1; i <= 5; i++) s += `<span class="star ${i <= r ? 'filled' : ''}">★</span>`;
-    return s;
-}
+    function formatDate(ts) {
+        if (!ts) return '';
+        var d = ts.toDate ? ts.toDate() : new Date(ts);
+        return d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    }
 
-function formatDate(ts) {
-    if (!ts) return '';
-    const d = ts.toDate ? ts.toDate() : new Date(ts);
-    return d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
-}
+    function escapeHtml(str) {
+        return String(str)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    }
 
-function escapeHtml(str) {
-    return String(str)
-        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
-}
-
-async function loadReviews() {
-    const grid    = document.getElementById('reviewsGrid');
-    const loading = document.getElementById('reviewsLoading');
-    const empty   = document.getElementById('reviewsEmpty');
-    try {
-        const snap = await db.collection('reviews').where('status', '==', 'approved').get();
+    db.collection('reviews').where('status', '==', 'approved').get().then(function (snap) {
+        var loading = document.getElementById('reviewsLoading');
+        var empty   = document.getElementById('reviewsEmpty');
+        var grid    = document.getElementById('reviewsGrid');
         loading.style.display = 'none';
         if (snap.empty) { empty.style.display = 'block'; return; }
-        const docs = [];
-        snap.forEach(doc => docs.push({ id: doc.id, ...doc.data() }));
-        docs.sort((a, b) => (b.timestamp?.seconds || 0) - (a.timestamp?.seconds || 0));
-        docs.slice(0, 12).forEach(r => {
-            const card = document.createElement('div');
+        var docs = [];
+        snap.forEach(function (doc) { docs.push(Object.assign({ id: doc.id }, doc.data())); });
+        docs.sort(function (a, b) { return (b.timestamp ? b.timestamp.seconds : 0) - (a.timestamp ? a.timestamp.seconds : 0); });
+        docs.slice(0, 12).forEach(function (r) {
+            var card = document.createElement('div');
             card.className = 'review-card';
-            card.innerHTML = `
-                <div class="review-stars">${starsHTML(r.rating)}</div>
-                <p class="review-text">${escapeHtml(r.text)}</p>
-                <div class="review-author">
-                    <span class="review-avatar">${escapeHtml(r.name.charAt(0).toUpperCase())}</span>
-                    <div>
-                        <strong>${escapeHtml(r.name)}</strong>
-                        <span class="review-date">${formatDate(r.timestamp)}</span>
-                    </div>
-                </div>`;
-            grid.appendChild(card);
-        });
-    } catch (err) {
-        loading.innerHTML = '<p style="color:var(--text-soft);font-size:0.88rem;">Bewertungen konnten nicht geladen werden.</p>';
-        console.error(err);
-    }
-}
-loadReviews();
-
-let selectedRating = 0;
-
-function setStars(val) {
-    se
+            card.innerHTML =
