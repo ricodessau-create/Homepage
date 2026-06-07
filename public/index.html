@@ -187,7 +187,7 @@
 
         <div class="review-submit-wrap">
             <button class="btn secondary" id="toggleReviewForm">+ Bewertung hinterlassen</button>
-            <form class="review-form" id="reviewForm" style="display:none;" onsubmit="submitReview(event)">
+            <form class="review-form" id="reviewForm" style="display:none;">
                 <div class="form-group">
                     <label for="rName">Dein Name *</label>
                     <input type="text" id="rName" placeholder="Wie soll dein Name angezeigt werden?" required maxlength="60">
@@ -209,7 +209,7 @@
                     <span class="char-count" id="charCount">0 / 500</span>
                 </div>
                 <div class="form-row-btns">
-                    <button type="submit" class="btn primary" id="submitReviewBtn">Absenden</button>
+                    <button type="button" class="btn primary" id="submitReviewBtn">Absenden</button>
                     <button type="button" class="btn secondary" id="cancelReviewBtn">Abbrechen</button>
                 </div>
                 <p class="review-hint">* Bewertungen werden vor der Veröffentlichung geprüft.</p>
@@ -244,7 +244,7 @@
                     </li>
                 </ul>
             </div>
-            <form class="contact-form" onsubmit="handleContactSubmit(event)">
+            <form class="contact-form" id="contactForm">
                 <div class="form-group">
                     <label for="cName">Name</label>
                     <input type="text" id="cName" name="name" placeholder="Dein Name" required>
@@ -257,7 +257,7 @@
                     <label for="cMsg">Nachricht</label>
                     <textarea id="cMsg" name="message" rows="4" placeholder="Beschreibe dein Anliegen…" required></textarea>
                 </div>
-                <button type="submit" class="btn primary btn-full" id="contactSubmitBtn">Nachricht senden →</button>
+                <button type="button" class="btn primary btn-full" id="contactSubmitBtn">Nachricht senden →</button>
                 <p class="form-success" id="contactSuccess">✓ Danke! Ich melde mich bald.</p>
                 <p class="form-error" id="contactError"></p>
             </form>
@@ -280,97 +280,114 @@
 </footer>
 
 <script>
-(function () {
-    var firebaseConfig = {
-        apiKey:            "AIzaSyAOveNB-jjzS2mILQ9lgzGJnV8u_Gu9Evw",
-        authDomain:        "ricodessau-homepage.firebaseapp.com",
-        projectId:         "ricodessau-homepage",
-        storageBucket:     "ricodessau-homepage.firebasestorage.app",
-        messagingSenderId: "543666160695",
-        appId:             "1:543666160695:web:4115d2da62681e7cab6bb2",
-        measurementId:     "G-BJFK0W0TKC"
-    };
-    firebase.initializeApp(firebaseConfig);
-    firebase.analytics();
-    var db = firebase.firestore();
+var firebaseConfig = {
+    apiKey:            "AIzaSyAOveNB-jjzS2mILQ9lgzGJnV8u_Gu9Evw",
+    authDomain:        "ricodessau-homepage.firebaseapp.com",
+    projectId:         "ricodessau-homepage",
+    storageBucket:     "ricodessau-homepage.firebasestorage.app",
+    messagingSenderId: "543666160695",
+    appId:             "1:543666160695:web:4115d2da62681e7cab6bb2",
+    measurementId:     "G-BJFK0W0TKC"
+};
+firebase.initializeApp(firebaseConfig);
+firebase.analytics();
+var db = firebase.firestore();
 
-    document.getElementById('year').textContent = new Date().getFullYear();
+document.getElementById('year').textContent = new Date().getFullYear();
 
-    window.addEventListener('scroll', function () {
-        document.getElementById('pageHeader').classList.toggle('scrolled', window.scrollY > 40);
+window.addEventListener('scroll', function () {
+    document.getElementById('pageHeader').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+var navToggle = document.getElementById('navToggle');
+var navMenu   = document.getElementById('navMenu');
+navToggle.addEventListener('click', function () {
+    navMenu.classList.toggle('open');
+    navToggle.classList.toggle('is-open');
+});
+navMenu.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () {
+        navMenu.classList.remove('open');
+        navToggle.classList.remove('is-open');
     });
+});
 
-    var navToggle = document.getElementById('navToggle');
-    var navMenu   = document.getElementById('navMenu');
-    navToggle.addEventListener('click', function () {
-        navMenu.classList.toggle('open');
-        navToggle.classList.toggle('is-open');
-    });
-    navMenu.querySelectorAll('a').forEach(function (a) {
-        a.addEventListener('click', function () {
-            navMenu.classList.remove('open');
-            navToggle.classList.remove('is-open');
-        });
-    });
+document.getElementById('contactSubmitBtn').addEventListener('click', function () {
+    var btn   = document.getElementById('contactSubmitBtn');
+    var errEl = document.getElementById('contactError');
+    var sucEl = document.getElementById('contactSuccess');
+    var form  = document.getElementById('contactForm');
+    var name  = document.getElementById('cName').value.trim();
+    var email = document.getElementById('cEmail').value.trim();
+    var msg   = document.getElementById('cMsg').value.trim();
 
-    window.handleContactSubmit = function (e) {
-        e.preventDefault();
-        var btn   = document.getElementById('contactSubmitBtn');
-        var errEl = document.getElementById('contactError');
-        var sucEl = document.getElementById('contactSuccess');
+    errEl.textContent = '';
+    if (!name || !email || !msg) {
+        errEl.textContent = 'Bitte alle Felder ausfüllen.';
+        return;
+    }
 
-        errEl.textContent = '';
-        btn.disabled    = true;
-        btn.textContent = 'Wird gesendet…';
+    btn.disabled    = true;
+    btn.textContent = 'Wird gesendet…';
 
-        fetch('https://formspree.io/f/mykakrwa', {
-            method:  'POST',
-            headers: { 'Accept': 'application/json' },
-            body:    new FormData(e.target)
-        }).then(function (res) {
-            if (res.ok) {
-                sucEl.classList.add('visible');
-                e.target.reset();
-            } else {
-                errEl.textContent = 'Fehler beim Senden. Bitte schreibe direkt an kontakt@ricodessau.de';
-            }
-            btn.disabled    = false;
-            btn.textContent = 'Nachricht senden →';
-        }).catch(function () {
+    var data = new FormData();
+    data.append('name', name);
+    data.append('email', email);
+    data.append('message', msg);
+
+    fetch('https://formspree.io/f/mykakrwa', {
+        method:  'POST',
+        headers: { 'Accept': 'application/json' },
+        body:    data
+    }).then(function (res) {
+        if (res.ok) {
+            sucEl.classList.add('visible');
+            form.reset();
+        } else {
             errEl.textContent = 'Fehler beim Senden. Bitte schreibe direkt an kontakt@ricodessau.de';
-            btn.disabled    = false;
-            btn.textContent = 'Nachricht senden →';
-        });
-    };
+        }
+        btn.disabled    = false;
+        btn.textContent = 'Nachricht senden →';
+    }).catch(function () {
+        errEl.textContent = 'Fehler beim Senden. Bitte schreibe direkt an kontakt@ricodessau.de';
+        btn.disabled    = false;
+        btn.textContent = 'Nachricht senden →';
+    });
+});
 
-    function starsHTML(r) {
-        var s = '';
-        for (var i = 1; i <= 5; i++) s += '<span class="star ' + (i <= r ? 'filled' : '') + '">★</span>';
-        return s;
+function starsHTML(r) {
+    var s = '';
+    for (var i = 1; i <= 5; i++) {
+        s += '<span class="star ' + (i <= r ? 'filled' : '') + '">★</span>';
     }
+    return s;
+}
 
-    function formatDate(ts) {
-        if (!ts) return '';
-        var d = ts.toDate ? ts.toDate() : new Date(ts);
-        return d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
-    }
+function formatDate(ts) {
+    if (!ts) return '';
+    var d = ts.toDate ? ts.toDate() : new Date(ts);
+    return d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+}
 
-    function escapeHtml(str) {
-        return String(str)
-            .replace(/&/g, '&amp;').replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
-    }
+function escapeHtml(str) {
+    return String(str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+}
 
-    db.collection('reviews').where('status', '==', 'approved').get().then(function (snap) {
-        var loading = document.getElementById('reviewsLoading');
-        var empty   = document.getElementById('reviewsEmpty');
-        var grid    = document.getElementById('reviewsGrid');
-        loading.style.display = 'none';
-        if (snap.empty) { empty.style.display = 'block'; return; }
-        var docs = [];
-        snap.forEach(function (doc) { docs.push(Object.assign({ id: doc.id }, doc.data())); });
-        docs.sort(function (a, b) { return (b.timestamp ? b.timestamp.seconds : 0) - (a.timestamp ? a.timestamp.seconds : 0); });
-        docs.slice(0, 12).forEach(function (r) {
-            var card = document.createElement('div');
-            card.className = 'review-card';
-            card.innerHTML =
+db.collection('reviews').where('status', '==', 'approved').get().then(function (snap) {
+    var loading = document.getElementById('reviewsLoading');
+    var empty   = document.getElementById('reviewsEmpty');
+    var grid    = document.getElementById('reviewsGrid');
+    loading.style.display = 'none';
+    if (snap.empty) { empty.style.display = 'block'; return; }
+    var docs = [];
+    snap.forEach(function (doc) {
+        var d = doc.data();
+        d.id  = doc.id;
+        docs.push(d);
+    });
+    docs.sort(function (a, b) {
+        return (b.timestamp ? b.timestamp.seconds : 0) - (a.timestamp ? a.timestamp.seconds : 0);
+    });
+    docs.slice(0, 1
