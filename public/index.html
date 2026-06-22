@@ -5,8 +5,19 @@
     <title>RicoDessau – Medien & IT-Dienstleistungen</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="RicoDessau – App-Entwicklung, Minecraft Plugins, Webdesign und IT-Dienstleistungen aus Dessau-Roßlau von Ricardo Renitzsch.">
+
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/favicon.png">
+
+    <meta property="og:type"        content="website">
+    <meta property="og:url"         content="https://ricodessau.de">
+    <meta property="og:title"       content="RicoDessau – Medien & IT-Dienstleistungen">
+    <meta property="og:description" content="App-Entwicklung, Minecraft Plugins, Webdesign und IT-Dienstleistungen aus Dessau-Roßlau.">
+    <meta property="og:image"       content="https://ricodessau.de/logo.png">
+
     <link rel="stylesheet" href="css/style.css">
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-analytics-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 </head>
 <body>
@@ -30,9 +41,9 @@
             <a href="#projekte">Projekte</a>
             <a href="#bewertungen">Bewertungen</a>
             <a href="#kontakt">Kontakt</a>
-            <a href="agb.html">AGB</a>
-            <a href="impressum.html">Impressum</a>
-            <a href="datenschutz.html">Datenschutz</a>
+            <a href="/agb">AGB</a>
+            <a href="/impressum">Impressum</a>
+            <a href="/datenschutz">Datenschutz</a>
         </nav>
     </div>
 </header>
@@ -44,7 +55,7 @@
         <div class="hero-grid"></div>
     </div>
     <div class="hero-inner">
-        <p class="hero-eyebrow">&lt;/&gt;&nbsp;&nbsp;Software &middot; Content &middot; Lösungen</p>
+        <p class="hero-eyebrow">&lt;/&gt;&nbsp;&nbsp;Software · Content · Lösungen</p>
         <h1 class="hero-title">
             <span class="h1-white">Dein Partner für</span>
             <span class="h1-gradient">App-Entwicklung</span>
@@ -117,16 +128,16 @@
             <p class="section-eyebrow">Womit ich arbeite</p>
             <h2>Tech-Stack</h2>
         </div>
-        <p class="section-desc">Fundierte Kenntnisse in diesen Sprachen und Technologien.</p>
+        <p class="section-desc">Fundierte Kenntnisse in diesen Sprachen und Technologien – eingesetzt für eigene Projekte und Kundenlösungen.</p>
         <div class="tech-grid">
-            <div class="tech-badge"><span class="tech-icon">&#11035;</span><span class="tech-name">C#</span><span class="tech-sub">Desktop &amp; Software</span></div>
-            <div class="tech-badge"><span class="tech-icon">&#128994;</span><span class="tech-name">Kotlin</span><span class="tech-sub">Android Apps</span></div>
-            <div class="tech-badge"><span class="tech-icon">&#127822;</span><span class="tech-name">Swift</span><span class="tech-sub">iOS Apps</span></div>
-            <div class="tech-badge"><span class="tech-icon">&#128992;</span><span class="tech-name">Java</span><span class="tech-sub">Minecraft Plugins</span></div>
-            <div class="tech-badge"><span class="tech-icon">&#127760;</span><span class="tech-name">HTML &amp; CSS</span><span class="tech-sub">Webentwicklung</span></div>
-            <div class="tech-badge"><span class="tech-icon">&#128013;</span><span class="tech-name">Python</span><span class="tech-sub">Automatisierung</span></div>
-            <div class="tech-badge"><span class="tech-icon">&#128293;</span><span class="tech-name">Firebase</span><span class="tech-sub">Hosting &amp; Datenbank</span></div>
-            <div class="tech-badge"><span class="tech-icon">&#128230;</span><span class="tech-name">Paper API</span><span class="tech-sub">MC Server Plugins</span></div>
+            <div class="tech-badge"><span class="tech-icon">⬛</span><span class="tech-name">C#</span><span class="tech-sub">Desktop &amp; Software</span></div>
+            <div class="tech-badge"><span class="tech-icon">🟢</span><span class="tech-name">Kotlin</span><span class="tech-sub">Android Apps</span></div>
+            <div class="tech-badge"><span class="tech-icon">🍎</span><span class="tech-name">Swift</span><span class="tech-sub">iOS Apps</span></div>
+            <div class="tech-badge"><span class="tech-icon">🟠</span><span class="tech-name">Java</span><span class="tech-sub">Minecraft Plugins</span></div>
+            <div class="tech-badge"><span class="tech-icon">🌐</span><span class="tech-name">HTML &amp; CSS</span><span class="tech-sub">Webentwicklung</span></div>
+            <div class="tech-badge"><span class="tech-icon">🐍</span><span class="tech-name">Python</span><span class="tech-sub">Automatisierung</span></div>
+            <div class="tech-badge"><span class="tech-icon">🔥</span><span class="tech-name">Firebase</span><span class="tech-sub">Hosting &amp; Datenbank</span></div>
+            <div class="tech-badge"><span class="tech-icon">📦</span><span class="tech-name">Paper API</span><span class="tech-sub">MC Server Plugins</span></div>
         </div>
     </div>
 </section>
@@ -173,7 +184,6 @@
             <h2>Bewertungen</h2>
         </div>
         <p class="section-desc">Echte Erfahrungen von Kunden und Kooperationspartnern. Alle Bewertungen werden vor Veröffentlichung geprüft.</p>
-
         <div class="reviews-grid" id="reviewsGrid">
             <div class="reviews-loading" id="reviewsLoading">
                 <div class="loading-dots"><span></span><span></span><span></span></div>
@@ -183,8 +193,7 @@
                 <p>Noch keine Bewertungen vorhanden. Sei der Erste!</p>
             </div>
         </div>
-
-        <div class="review-submit-wrap" id="reviewSubmitWrap">
+        <div class="review-submit-wrap">
             <button class="btn secondary" id="toggleReviewForm">+ Bewertung hinterlassen</button>
             <form class="review-form" id="reviewForm" style="display:none;" onsubmit="submitReview(event)">
                 <div class="form-group">
@@ -194,11 +203,11 @@
                 <div class="form-group">
                     <label>Bewertung *</label>
                     <div class="star-input">
-                        <button type="button" class="star-btn" data-val="1">&#9733;</button>
-                        <button type="button" class="star-btn" data-val="2">&#9733;</button>
-                        <button type="button" class="star-btn" data-val="3">&#9733;</button>
-                        <button type="button" class="star-btn" data-val="4">&#9733;</button>
-                        <button type="button" class="star-btn" data-val="5">&#9733;</button>
+                        <button type="button" class="star-btn" data-val="1">★</button>
+                        <button type="button" class="star-btn" data-val="2">★</button>
+                        <button type="button" class="star-btn" data-val="3">★</button>
+                        <button type="button" class="star-btn" data-val="4">★</button>
+                        <button type="button" class="star-btn" data-val="5">★</button>
                     </div>
                     <input type="hidden" id="rRating" value="0">
                 </div>
@@ -212,7 +221,7 @@
                     <button type="button" class="btn secondary" id="cancelReviewBtn">Abbrechen</button>
                 </div>
                 <p class="review-hint">* Bewertungen werden vor der Veröffentlichung geprüft.</p>
-                <p class="form-success" id="reviewSuccess">&#10003; Danke! Deine Bewertung wird bald geprüft.</p>
+                <p class="form-success" id="reviewSuccess">✓ Danke! Deine Bewertung wird bald geprüft.</p>
                 <p class="form-error" id="reviewError"></p>
             </form>
         </div>
@@ -225,7 +234,7 @@
             <p class="section-eyebrow">Lass uns reden</p>
             <h2>Kontakt</h2>
         </div>
-        <p class="section-desc">Du hast ein Projekt, eine Idee oder eine Frage? Schreib mir – ich melde mich innerhalb von 24 Stunden.</p>
+        <p class="section-desc">Du hast ein Projekt, eine Idee oder eine Frage? Fülle das Formular aus – dein E-Mail-Client öffnet sich automatisch mit deiner Nachricht.</p>
         <div class="contact-grid">
             <div class="contact-info">
                 <ul class="contact-list">
@@ -243,18 +252,18 @@
                     </li>
                 </ul>
             </div>
-            <form class="contact-form" action="https://formspree.io/f/mykakrwa" method="POST">
+            <form class="contact-form" onsubmit="handleContactSubmit(event)">
                 <div class="form-group">
                     <label for="cName">Name</label>
-                    <input type="text" id="cName" name="name" placeholder="Dein Name" required>
+                    <input type="text" id="cName" placeholder="Dein Name" required>
                 </div>
                 <div class="form-group">
                     <label for="cEmail">E-Mail</label>
-                    <input type="email" id="cEmail" name="email" placeholder="deine@email.de" required>
+                    <input type="email" id="cEmail" placeholder="deine@email.de" required>
                 </div>
                 <div class="form-group">
                     <label for="cMsg">Nachricht</label>
-                    <textarea id="cMsg" name="message" rows="4" placeholder="Beschreibe dein Anliegen…" required></textarea>
+                    <textarea id="cMsg" rows="4" placeholder="Beschreibe dein Anliegen…" required></textarea>
                 </div>
                 <button type="submit" class="btn primary btn-full">Nachricht senden →</button>
             </form>
@@ -266,18 +275,18 @@
     <div class="footer-inner">
         <div class="footer-logo">
             <img src="logo.png" class="footer-logo-img" alt="RicoDessau" onerror="this.style.display='none';">
-            <span>&copy; <span id="year"></span> RicoDessau &ndash; Medien &amp; IT-Dienstleistungen &middot; Ricardo Renitzsch</span>
+            <span>© <span id="year"></span> RicoDessau – Medien &amp; IT-Dienstleistungen · Ricardo Renitzsch</span>
         </div>
         <div class="footer-links">
-            <a href="agb.html">AGB</a>
-            <a href="impressum.html">Impressum</a>
-            <a href="datenschutz.html">Datenschutz</a>
+            <a href="/agb">AGB</a>
+            <a href="/impressum">Impressum</a>
+            <a href="/datenschutz">Datenschutz</a>
         </div>
     </div>
 </footer>
 
 <script>
-var firebaseConfig = {
+const firebaseConfig = {
     apiKey:            "AIzaSyAOveNB-jjzS2mILQ9lgzGJnV8u_Gu9Evw",
     authDomain:        "ricodessau-homepage.firebaseapp.com",
     projectId:         "ricodessau-homepage",
@@ -287,127 +296,100 @@ var firebaseConfig = {
     measurementId:     "G-BJFK0W0TKC"
 };
 
-document.getElementById('year').textContent = new Date().getFullYear();
 firebase.initializeApp(firebaseConfig);
-var db = firebase.firestore();
+firebase.analytics();
+const db = firebase.firestore();
 
-window.addEventListener('scroll', function() {
+document.getElementById('year').textContent = new Date().getFullYear();
+
+window.addEventListener('scroll', () => {
     document.getElementById('pageHeader').classList.toggle('scrolled', window.scrollY > 40);
 });
 
-var navToggleBtn = document.getElementById('navToggle');
-var navMenuEl    = document.getElementById('navMenu');
-
-navToggleBtn.addEventListener('click', function() {
-    navMenuEl.classList.toggle('open');
-    navToggleBtn.classList.toggle('is-open');
+const toggle = document.getElementById('navToggle');
+const nav    = document.getElementById('navMenu');
+toggle.addEventListener('click', () => {
+    nav.classList.toggle('open');
+    toggle.classList.toggle('is-open');
 });
-navMenuEl.querySelectorAll('a').forEach(function(a) {
-    a.addEventListener('click', function() {
-        navMenuEl.classList.remove('open');
-        navToggleBtn.classList.remove('is-open');
+nav.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+        nav.classList.remove('open');
+        toggle.classList.remove('is-open');
     });
 });
 
+function handleContactSubmit(e) {
+    e.preventDefault();
+    const name    = document.getElementById('cName').value.trim();
+    const email   = document.getElementById('cEmail').value.trim();
+    const message = document.getElementById('cMsg').value.trim();
+    const subject = encodeURIComponent('Kontaktanfrage über ricodessau.de');
+    const body    = encodeURIComponent(`Name: ${name}\nE-Mail: ${email}\n\n${message}`);
+    window.location.href = `mailto:kontakt@ricodessau.de?subject=${subject}&body=${body}`;
+}
+
 function starsHTML(r) {
-    var s = '';
-    for (var i = 1; i <= 5; i++) {
-        s += '<span class="star ' + (i <= r ? 'filled' : '') + '">&#9733;</span>';
-    }
+    let s = '';
+    for (let i = 1; i <= 5; i++) s += `<span class="star ${i <= r ? 'filled' : ''}">★</span>`;
     return s;
 }
+
 function formatDate(ts) {
     if (!ts) return '';
-    var d = ts.toDate ? ts.toDate() : new Date(ts);
-    return d.toLocaleDateString('de-DE', {day:'2-digit', month:'2-digit', year:'numeric'});
+    const d = ts.toDate ? ts.toDate() : new Date(ts);
+    return d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
 }
+
 function escapeHtml(str) {
     return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
 }
 
-function loadReviews() {
-    var loading = document.getElementById('reviewsLoading');
-    var empty   = document.getElementById('reviewsEmpty');
-    var grid    = document.getElementById('reviewsGrid');
+async function loadReviews() {
+    const grid    = document.getElementById('reviewsGrid');
+    const loading = document.getElementById('reviewsLoading');
+    const empty   = document.getElementById('reviewsEmpty');
+    try {
+        const snap = await db.collection('reviews').where('status', '==', 'approved').get();
+        loading.style.display = 'none';
+        if (snap.empty) { empty.style.display = 'block'; return; }
 
-    db.collection('reviews')
-        .where('status', '==', 'approved')
-        .get()
-        .then(function(snap) {
-            loading.style.display = 'none';
-            if (snap.empty) {
-                empty.style.display = 'block';
-                return;
-            }
-            var docs = [];
-            snap.forEach(function(doc) {
-                var d = doc.data();
-                d.id = doc.id;
-                docs.push(d);
-            });
-            docs.sort(function(a, b) {
-                return ((b.timestamp && b.timestamp.seconds) || 0) -
-                       ((a.timestamp && a.timestamp.seconds) || 0);
-            });
-            docs.slice(0, 12).forEach(function(r) {
-                var card = document.createElement('div');
-                card.className = 'review-card';
-                card.innerHTML =
-                    '<div class="review-stars">' + starsHTML(r.rating) + '</div>' +
-                    '<p class="review-text">'    + escapeHtml(r.text)   + '</p>'   +
-                    '<div class="review-author">' +
-                        '<span class="review-avatar">' + escapeHtml(r.name.charAt(0).toUpperCase()) + '</span>' +
-                        '<div><strong>' + escapeHtml(r.name) + '</strong>' +
-                        '<span class="review-date">' + formatDate(r.timestamp) + '</span></div>' +
-                    '</div>';
-                grid.appendChild(card);
-            });
-        })
-        .catch(function(err) {
-            loading.innerHTML = '<p style="color:var(--text-soft);font-size:0.88rem;">Bewertungen konnten nicht geladen werden.</p>';
-            console.error(err);
+        const docs = [];
+        snap.forEach(doc => docs.push({ id: doc.id, ...doc.data() }));
+        docs.sort((a, b) => (b.timestamp?.seconds || 0) - (a.timestamp?.seconds || 0));
+
+        docs.slice(0, 12).forEach(r => {
+            const card = document.createElement('div');
+            card.className = 'review-card';
+            card.innerHTML = `
+                <div class="review-stars">${starsHTML(r.rating)}</div>
+                <p class="review-text">${escapeHtml(r.text)}</p>
+                <div class="review-author">
+                    <span class="review-avatar">${escapeHtml(r.name.charAt(0).toUpperCase())}</span>
+                    <div>
+                        <strong>${escapeHtml(r.name)}</strong>
+                        <span class="review-date">${formatDate(r.timestamp)}</span>
+                    </div>
+                </div>`;
+            grid.appendChild(card);
         });
+    } catch (err) {
+        loading.innerHTML = '<p style="color:var(--text-soft);font-size:0.88rem;">Bewertungen konnten nicht geladen werden.</p>';
+        console.error(err);
+    }
 }
 loadReviews();
 
-var selectedRating = 0;
-function setStars(val) {
-    selectedRating = val;
-    document.getElementById('rRating').value = val;
-    document.querySelectorAll('.star-btn').forEach(function(b) {
-        b.classList.toggle('active', parseInt(b.dataset.val) <= val);
-    });
-}
-
-document.querySelectorAll('.star-btn').forEach(function(btn) {
-    btn.addEventListener('click', function() { setStars(parseInt(btn.dataset.val)); });
-    btn.addEventListener('mouseenter', function() {
-        document.querySelectorAll('.star-btn').forEach(function(b) {
-            b.classList.toggle('hover', parseInt(b.dataset.val) <= parseInt(btn.dataset.val));
-        });
-    });
-    btn.addEventListener('mouseleave', function() {
-        document.querySelectorAll('.star-btn').forEach(function(b) { b.classList.remove('hover'); });
-    });
-});
-
-document.getElementById('rText').addEventListener('input', function() {
-    document.getElementById('charCount').textContent = this.value.length + ' / 500';
-});
-
-document.getElementById('toggleReviewForm').addEventListener('click', function() {
+document.getElementById('toggleReviewForm').addEventListener('click', () => {
     document.getElementById('reviewForm').style.display = 'flex';
     document.getElementById('toggleReviewForm').style.display = 'none';
 });
 
-document.getElementById('cancelReviewBtn').addEventListener('click', function() {
+document.getElementById('cancelReviewBtn').addEventListener('click', () => {
     document.getElementById('reviewForm').style.display = 'none';
-    document.getElementById('toggleReviewForm').style.display = '';
+    document.getElementById('toggleReviewForm').style.display = 'flex';
     document.getElementById('reviewForm').reset();
     setStars(0);
     document.getElementById('charCount').textContent = '0 / 500';
@@ -415,43 +397,58 @@ document.getElementById('cancelReviewBtn').addEventListener('click', function() 
     document.getElementById('reviewError').textContent = '';
 });
 
-function submitReview(e) {
+function setStars(val) {
+    document.getElementById('rRating').value = val;
+    document.querySelectorAll('.star-btn').forEach(b =>
+        b.classList.toggle('active', parseInt(b.dataset.val) <= val));
+}
+
+document.querySelectorAll('.star-btn').forEach(btn => {
+    btn.addEventListener('click',      () => setStars(parseInt(btn.dataset.val)));
+    btn.addEventListener('mouseenter', () =>
+        document.querySelectorAll('.star-btn').forEach(b =>
+            b.classList.toggle('hover', parseInt(b.dataset.val) <= parseInt(btn.dataset.val))));
+    btn.addEventListener('mouseleave', () =>
+        document.querySelectorAll('.star-btn').forEach(b => b.classList.remove('hover')));
+});
+
+document.getElementById('rText').addEventListener('input', function () {
+    document.getElementById('charCount').textContent = `${this.value.length} / 500`;
+});
+
+async function submitReview(e) {
     e.preventDefault();
-    var name   = document.getElementById('rName').value.trim();
-    var rating = parseInt(document.getElementById('rRating').value);
-    var text   = document.getElementById('rText').value.trim();
-    var btn    = document.getElementById('submitReviewBtn');
-    var errEl  = document.getElementById('reviewError');
-    var sucEl  = document.getElementById('reviewSuccess');
+    const name   = document.getElementById('rName').value.trim();
+    const text   = document.getElementById('rText').value.trim();
+    const rating = parseInt(document.getElementById('rRating').value);
+    const btn    = document.getElementById('submitReviewBtn');
+    const errEl  = document.getElementById('reviewError');
 
     errEl.textContent = '';
-    if (!name)      { errEl.textContent = 'Bitte gib deinen Namen ein.'; return; }
     if (rating < 1) { errEl.textContent = 'Bitte wähle eine Sternebewertung.'; return; }
-    if (!text)      { errEl.textContent = 'Bitte schreibe eine Bewertung.'; return; }
 
     btn.disabled    = true;
     btn.textContent = 'Wird gesendet…';
 
-    db.collection('reviews').add({
-        name:      name,
-        rating:    rating,
-        text:      text,
-        status:    'pending',
-        timestamp: firebase.firestore.FieldValue.serverTimestamp()
-    }).then(function() {
-        sucEl.classList.add('visible');
+    try {
+        await db.collection('reviews').add({
+            name, text, rating,
+            status:    'pending',
+            timestamp: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        document.getElementById('reviewSuccess').classList.add('visible');
         document.getElementById('reviewForm').reset();
         setStars(0);
         document.getElementById('charCount').textContent = '0 / 500';
+        btn.textContent = 'Abgesendet ✓';
+    } catch (err) {
+        errEl.textContent = 'Fehler beim Absenden. Bitte versuche es später erneut.';
         btn.disabled    = false;
         btn.textContent = 'Absenden';
-    }).catch(function(err) {
         console.error(err);
-        errEl.textContent = 'Fehler beim Senden. Bitte versuche es später erneut.';
-        btn.disabled    = false;
-        btn.textContent = 'Absenden';
-    });
+    }
 }
 </script>
+
 </body>
 </html>
