@@ -246,6 +246,10 @@
                         <a href="mailto:kontakt@ricodessau.de">kontakt@ricodessau.de</a>
                     </li>
                     <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.72 12 19.79 19.79 0 0 1 1.64 3.38 2 2 0 0 1 3.62 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.82a16 16 0 0 0 6.27 6.27l.97-.97a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        <a href="tel:+4917681357772">0176 / 81357772</a>
+                    </li>
+                    <li>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                         Bernsdorfer Str. 18, 06862 Dessau-Roßlau
                     </li>
@@ -397,61 +401,71 @@ document.getElementById('cancelReviewBtn').addEventListener('click', () => {
     setStars(0);
     document.getElementById('charCount').textContent = '0 / 500';
     document.getElementById('reviewSuccess').classList.remove('visible');
-    document.getElementById('reviewError').textContent = '';
 });
 
+let selectedRating = 0;
 function setStars(val) {
+    selectedRating = val;
     document.getElementById('rRating').value = val;
-    document.querySelectorAll('.star-btn').forEach(b =>
-        b.classList.toggle('active', parseInt(b.dataset.val) <= val));
+    document.querySelectorAll('.star-btn').forEach(b => {
+        b.classList.toggle('active', parseInt(b.dataset.val) <= val);
+    });
 }
-
-document.querySelectorAll('.star-btn').forEach(btn => {
-    btn.addEventListener('click',      () => setStars(parseInt(btn.dataset.val)));
-    btn.addEventListener('mouseenter', () =>
-        document.querySelectorAll('.star-btn').forEach(b =>
-            b.classList.toggle('hover', parseInt(b.dataset.val) <= parseInt(btn.dataset.val))));
-    btn.addEventListener('mouseleave', () =>
-        document.querySelectorAll('.star-btn').forEach(b => b.classList.remove('hover')));
+document.querySelectorAll('.star-btn').forEach(b => {
+    b.addEventListener('click', () => setStars(parseInt(b.dataset.val)));
+    b.addEventListener('mouseenter', () => {
+        document.querySelectorAll('.star-btn').forEach(s => {
+            s.classList.toggle('hover', parseInt(s.dataset.val) <= parseInt(b.dataset.val));
+        });
+    });
+    b.addEventListener('mouseleave', () => {
+        document.querySelectorAll('.star-btn').forEach(s => s.classList.remove('hover'));
+    });
 });
 
-document.getElementById('rText').addEventListener('input', function () {
+document.getElementById('rText').addEventListener('input', function() {
     document.getElementById('charCount').textContent = `${this.value.length} / 500`;
 });
 
 async function submitReview(e) {
     e.preventDefault();
-    const name   = document.getElementById('rName').value.trim();
-    const text   = document.getElementById('rText').value.trim();
-    const rating = parseInt(document.getElementById('rRating').value);
-    const btn    = document.getElementById('submitReviewBtn');
-    const errEl  = document.getElementById('reviewError');
+    const btn     = document.getElementById('submitReviewBtn');
+    const errEl   = document.getElementById('reviewError');
+    const succEl  = document.getElementById('reviewSuccess');
+    const name    = document.getElementById('rName').value.trim();
+    const text    = document.getElementById('rText').value.trim();
+    const rating  = parseInt(document.getElementById('rRating').value);
 
     errEl.textContent = '';
-    if (rating < 1) { errEl.textContent = 'Bitte wähle eine Sternebewertung.'; return; }
+    if (!name || !text) { errEl.textContent = 'Bitte fülle alle Felder aus.'; return; }
+    if (rating < 1 || rating > 5) { errEl.textContent = 'Bitte wähle eine Bewertung (1–5 Sterne).'; return; }
+    if (text.length < 10) { errEl.textContent = 'Deine Bewertung ist zu kurz (min. 10 Zeichen).'; return; }
 
-    btn.disabled    = true;
+    btn.disabled = true;
     btn.textContent = 'Wird gesendet…';
-
     try {
         await db.collection('reviews').add({
             name, text, rating,
-            status:    'pending',
+            status: 'pending',
             timestamp: firebase.firestore.FieldValue.serverTimestamp()
         });
-        document.getElementById('reviewSuccess').classList.add('visible');
+        succEl.classList.add('visible');
         document.getElementById('reviewForm').reset();
         setStars(0);
         document.getElementById('charCount').textContent = '0 / 500';
-        btn.textContent = 'Abgesendet ✓';
+        setTimeout(() => {
+            document.getElementById('reviewForm').style.display = 'none';
+            document.getElementById('toggleReviewForm').style.display = 'flex';
+            succEl.classList.remove('visible');
+        }, 3000);
     } catch (err) {
-        errEl.textContent = 'Fehler beim Absenden. Bitte versuche es später erneut.';
-        btn.disabled    = false;
-        btn.textContent = 'Absenden';
+        errEl.textContent = 'Fehler beim Senden. Bitte versuche es erneut.';
         console.error(err);
+    } finally {
+        btn.disabled = false;
+        btn.textContent = 'Absenden';
     }
 }
 </script>
-
 </body>
 </html>
