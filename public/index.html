@@ -237,7 +237,7 @@
             <p class="section-eyebrow">Lass uns reden</p>
             <h2>Kontakt</h2>
         </div>
-        <p class="section-desc">Du hast ein Projekt, eine Idee oder eine Frage? Fülle das Formular aus – dein E-Mail-Client öffnet sich automatisch mit deiner Nachricht.</p>
+        <p class="section-desc">Du hast ein Projekt, eine Idee oder eine Frage? Schreib mir direkt – ich melde mich so schnell wie möglich.</p>
         <div class="contact-grid">
             <div class="contact-info">
                 <ul class="contact-list">
@@ -259,7 +259,7 @@
                     </li>
                 </ul>
             </div>
-            <form class="contact-form" onsubmit="handleContactSubmit(event)">
+            <div class="contact-form-wrap">
                 <div class="form-group">
                     <label for="cName">Name</label>
                     <input type="text" id="cName" placeholder="Dein Name" required>
@@ -272,8 +272,10 @@
                     <label for="cMsg">Nachricht</label>
                     <textarea id="cMsg" rows="4" placeholder="Beschreibe dein Anliegen…" required></textarea>
                 </div>
-                <button type="submit" class="btn primary btn-full">Nachricht senden →</button>
-            </form>
+                <button type="button" class="btn primary btn-full" id="contactSubmitBtn" onclick="handleContactSubmit()">Nachricht senden →</button>
+                <p class="form-success" id="contactSuccess">✓ Nachricht gesendet! Ich melde mich bald.</p>
+                <p class="form-error" id="contactError"></p>
+            </div>
         </div>
     </div>
 </section>
@@ -326,16 +328,51 @@ nav.querySelectorAll('a').forEach(a => {
     });
 });
 
-function handleContactSubmit(e) {
-    e.preventDefault();
+// ── Kontaktformular via Formspree ──────────────────────────────────────────
+async function handleContactSubmit() {
+    const btn     = document.getElementById('contactSubmitBtn');
+    const succEl  = document.getElementById('contactSuccess');
+    const errEl   = document.getElementById('contactError');
     const name    = document.getElementById('cName').value.trim();
     const email   = document.getElementById('cEmail').value.trim();
     const message = document.getElementById('cMsg').value.trim();
-    const subject = encodeURIComponent('Kontaktanfrage über ricodessau.de');
-    const body    = encodeURIComponent(`Name: ${name}\nE-Mail: ${email}\n\n${message}`);
-    window.location.href = `mailto:kontakt@ricodessau.de?subject=${subject}&body=${body}`;
+
+    errEl.textContent = '';
+    succEl.classList.remove('visible');
+
+    if (!name || !email || !message) {
+        errEl.textContent = 'Bitte fülle alle Felder aus.';
+        return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Wird gesendet…';
+
+    try {
+        const res = await fetch('https://formspree.io/f/mykakrwa', {
+            method: 'POST',
+            headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, email, message })
+        });
+
+        if (res.ok) {
+            succEl.classList.add('visible');
+            document.getElementById('cName').value    = '';
+            document.getElementById('cEmail').value   = '';
+            document.getElementById('cMsg').value     = '';
+        } else {
+            const data = await res.json();
+            errEl.textContent = data?.errors?.[0]?.message || 'Fehler beim Senden. Bitte versuche es erneut.';
+        }
+    } catch (e) {
+        errEl.textContent = 'Netzwerkfehler. Bitte prüfe deine Verbindung.';
+    } finally {
+        btn.disabled = false;
+        btn.textContent = 'Nachricht senden →';
+    }
 }
 
+// ── Bewertungen ────────────────────────────────────────────────────────────
 function starsHTML(r) {
     let s = '';
     for (let i = 1; i <= 5; i++) s += `<span class="star ${i <= r ? 'filled' : ''}">★</span>`;
