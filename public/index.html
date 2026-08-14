@@ -159,6 +159,12 @@
                 <div class="proj-tags"><span>Kotlin</span><span>Firebase</span><span>Android</span><span>Minecraft</span></div>
             </div>
             <div class="card">
+                <div class="proj-badge">App</div>
+                <h3>Novus Ledger</h3>
+                <p>Android-Buchhaltungs-App für deutsche Kleinunternehmer – mit Belegerfassung, CSV-Bankimport, wiederkehrenden Buchungen, Mahnwesen und Backup/Export.</p>
+                <div class="proj-tags"><span>Kotlin</span><span>Android</span><span>Room</span></div>
+            </div>
+            <div class="card">
                 <div class="proj-badge">Plugin</div>
                 <h3>Minecraft Paper Plugins</h3>
                 <p>Eigenentwickelte Paper-Plugins für Minecraft-Server – individuelle Gameplay-Mechaniken, Rangsysteme und Admin-Tools in Java.</p>
@@ -353,156 +359,4 @@ async function handleContactSubmit() {
             method: 'POST',
             headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
             body: JSON.stringify({ name, email, message })
-        });
-
-        if (res.ok) {
-            succEl.classList.add('visible');
-            document.getElementById('cName').value    = '';
-            document.getElementById('cEmail').value   = '';
-            document.getElementById('cMsg').value     = '';
-        } else {
-            const data = await res.json();
-            errEl.textContent = data?.errors?.[0]?.message || 'Fehler beim Senden. Bitte versuche es erneut.';
         }
-    } catch (e) {
-        errEl.textContent = 'Netzwerkfehler. Bitte prüfe deine Verbindung.';
-    } finally {
-        btn.disabled = false;
-        btn.textContent = 'Nachricht senden →';
-    }
-}
-
-// ── Bewertungen ────────────────────────────────────────────────────────────
-function starsHTML(r) {
-    let s = '';
-    for (let i = 1; i <= 5; i++) s += `<span class="star ${i <= r ? 'filled' : ''}">★</span>`;
-    return s;
-}
-
-function formatDate(ts) {
-    if (!ts) return '';
-    const d = ts.toDate ? ts.toDate() : new Date(ts);
-    return d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
-}
-
-function escapeHtml(str) {
-    return String(str)
-        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
-}
-
-async function loadReviews() {
-    const grid    = document.getElementById('reviewsGrid');
-    const loading = document.getElementById('reviewsLoading');
-    const empty   = document.getElementById('reviewsEmpty');
-    try {
-        const snap = await db.collection('reviews').where('status', '==', 'approved').get();
-        loading.style.display = 'none';
-        if (snap.empty) { empty.style.display = 'block'; return; }
-
-        const docs = [];
-        snap.forEach(doc => docs.push({ id: doc.id, ...doc.data() }));
-        docs.sort((a, b) => (b.timestamp?.seconds || 0) - (a.timestamp?.seconds || 0));
-
-        docs.slice(0, 12).forEach(r => {
-            const card = document.createElement('div');
-            card.className = 'review-card';
-            card.innerHTML = `
-                <div class="review-stars">${starsHTML(r.rating)}</div>
-                <p class="review-text">${escapeHtml(r.text)}</p>
-                <div class="review-author">
-                    <span class="review-avatar">${escapeHtml(r.name.charAt(0).toUpperCase())}</span>
-                    <div>
-                        <strong>${escapeHtml(r.name)}</strong>
-                        <span class="review-date">${formatDate(r.timestamp)}</span>
-                    </div>
-                </div>`;
-            grid.appendChild(card);
-        });
-    } catch (err) {
-        loading.innerHTML = '<p style="color:var(--text-soft);font-size:0.88rem;">Bewertungen konnten nicht geladen werden.</p>';
-        console.error(err);
-    }
-}
-loadReviews();
-
-document.getElementById('toggleReviewForm').addEventListener('click', () => {
-    document.getElementById('reviewForm').style.display = 'flex';
-    document.getElementById('toggleReviewForm').style.display = 'none';
-});
-
-document.getElementById('cancelReviewBtn').addEventListener('click', () => {
-    document.getElementById('reviewForm').style.display = 'none';
-    document.getElementById('toggleReviewForm').style.display = 'flex';
-    document.getElementById('reviewForm').reset();
-    setStars(0);
-    document.getElementById('charCount').textContent = '0 / 500';
-    document.getElementById('reviewSuccess').classList.remove('visible');
-});
-
-let selectedRating = 0;
-function setStars(val) {
-    selectedRating = val;
-    document.getElementById('rRating').value = val;
-    document.querySelectorAll('.star-btn').forEach(b => {
-        b.classList.toggle('active', parseInt(b.dataset.val) <= val);
-    });
-}
-document.querySelectorAll('.star-btn').forEach(b => {
-    b.addEventListener('click', () => setStars(parseInt(b.dataset.val)));
-    b.addEventListener('mouseenter', () => {
-        document.querySelectorAll('.star-btn').forEach(s => {
-            s.classList.toggle('hover', parseInt(s.dataset.val) <= parseInt(b.dataset.val));
-        });
-    });
-    b.addEventListener('mouseleave', () => {
-        document.querySelectorAll('.star-btn').forEach(s => s.classList.remove('hover'));
-    });
-});
-
-document.getElementById('rText').addEventListener('input', function() {
-    document.getElementById('charCount').textContent = `${this.value.length} / 500`;
-});
-
-async function submitReview(e) {
-    e.preventDefault();
-    const btn     = document.getElementById('submitReviewBtn');
-    const errEl   = document.getElementById('reviewError');
-    const succEl  = document.getElementById('reviewSuccess');
-    const name    = document.getElementById('rName').value.trim();
-    const text    = document.getElementById('rText').value.trim();
-    const rating  = parseInt(document.getElementById('rRating').value);
-
-    errEl.textContent = '';
-    if (!name || !text) { errEl.textContent = 'Bitte fülle alle Felder aus.'; return; }
-    if (rating < 1 || rating > 5) { errEl.textContent = 'Bitte wähle eine Bewertung (1–5 Sterne).'; return; }
-    if (text.length < 10) { errEl.textContent = 'Deine Bewertung ist zu kurz (min. 10 Zeichen).'; return; }
-
-    btn.disabled = true;
-    btn.textContent = 'Wird gesendet…';
-    try {
-        await db.collection('reviews').add({
-            name, text, rating,
-            status: 'pending',
-            timestamp: firebase.firestore.FieldValue.serverTimestamp()
-        });
-        succEl.classList.add('visible');
-        document.getElementById('reviewForm').reset();
-        setStars(0);
-        document.getElementById('charCount').textContent = '0 / 500';
-        setTimeout(() => {
-            document.getElementById('reviewForm').style.display = 'none';
-            document.getElementById('toggleReviewForm').style.display = 'flex';
-            succEl.classList.remove('visible');
-        }, 3000);
-    } catch (err) {
-        errEl.textContent = 'Fehler beim Senden. Bitte versuche es erneut.';
-        console.error(err);
-    } finally {
-        btn.disabled = false;
-        btn.textContent = 'Absenden';
-    }
-}
-</script>
-</body>
-</html>
