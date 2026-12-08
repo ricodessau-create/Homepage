@@ -1,6 +1,155 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Erfahrungen und Kundenbewertungen zu RicoDessau."><title>Bewertungen – RicoDessau</title><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/css/style.css"></head>
-<body><div class="site-banner"><a href="/"><img src="/logo.png" class="banner-img" alt="RicoDessau – Medien & IT-Dienstleistungen" onerror="this.style.display='none';document.getElementById('sBnFb').style.display='block';"><div class="banner-fallback" id="sBnFb">RicoDessau – Medien &amp; IT-Dienstleistungen</div></a></div>
-<header class="header scrolled"><div class="header-inner"><button class="nav-toggle" id="navToggle" aria-label="Menü öffnen"><span></span><span></span><span></span></button><nav class="nav" id="navMenu"><a href="/">Startseite</a><a href="/leistungen">Leistungen</a><a href="/stack">Stack</a><a href="/projekte">Projekte</a><a href="/bewertungen">Bewertungen</a><a href="/kontakt">Kontakt</a></nav></div></header>
-<main><section class="section"><div class="section-inner"><div class="subpage-content"><p class="section-eyebrow">Rückmeldungen</p><h1>Bewertungen</h1><p class="section-desc">Transparenz und ehrliches Feedback sind mir wichtig. Bewertungen werden vor einer Veröffentlichung geprüft.</p><div class="subpage-notice"><strong>Bewertungen</strong><br>Das Bewertungssystem wird derzeit überarbeitet. Bereits abgegebene Rückmeldungen sollen dabei erhalten bleiben.</div><p>Du möchtest deine Erfahrung teilen? Schreib mir bitte über das <a href="/kontakt">Kontaktformular</a>.</p></div></div></section></main>
-<footer class="footer"><div class="footer-inner"><div class="footer-logo"><img src="/logo.png" class="footer-logo-img" alt="RicoDessau"><span>© <span id="year"></span> RicoDessau – Medien &amp; IT-Dienstleistungen · Ricardo Renitzsch</span></div><div class="footer-links"><a href="/agb">AGB</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></div></div></footer><script src="/script.js"></script></body></html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Erfahrungen und Kundenbewertungen zu RicoDessau.">
+<title>Bewertungen – RicoDessau</title>
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/css/style.css">
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+<div class="site-banner"><a href="/"><img src="/logo.png" class="banner-img" alt="RicoDessau – Medien & IT-Dienstleistungen" onerror="this.style.display='none';document.getElementById('sBnFb').style.display='block';"><div class="banner-fallback" id="sBnFb">RicoDessau – Medien &amp; IT-Dienstleistungen</div></a></div>
+<header class="header scrolled"><div class="header-inner"><button class="nav-toggle" id="navToggle" aria-label="Menü öffnen" aria-expanded="false"><span></span><span></span><span></span></button><nav class="nav" id="navMenu"><a href="/">Startseite</a><a href="/leistungen">Leistungen</a><a href="/stack">Stack</a><a href="/projekte">Projekte</a><a href="/bewertungen" aria-current="page">Bewertungen</a><a href="/kontakt">Kontakt</a></nav></div></header>
+<main><section class="section section-alt"><div class="section-inner"><div class="subpage-content">
+<p class="section-eyebrow">Was Kunden sagen</p><h1>Bewertungen</h1>
+<p class="section-desc">Echte Erfahrungen von Kunden und Kooperationspartnern. Alle Bewertungen werden vor Veröffentlichung geprüft.</p>
+<div class="reviews-grid" id="reviewsGrid">
+<div class="reviews-loading" id="reviewsLoading"><div class="loading-dots"><span></span><span></span><span></span></div><p>Bewertungen werden geladen…</p></div>
+<div class="reviews-empty" id="reviewsEmpty" style="display:none"><p>Noch keine veröffentlichten Bewertungen vorhanden. Sei der Erste!</p></div>
+</div>
+<div class="review-submit-wrap">
+<button class="btn secondary" id="toggleReviewForm" type="button">+ Bewertung hinterlassen</button>
+<form class="review-form" id="reviewForm" style="display:none">
+<div class="form-group"><label for="rName">Dein Name *</label><input type="text" id="rName" placeholder="Wie soll dein Name angezeigt werden?" required maxlength="60" autocomplete="name"></div>
+<div class="form-group"><label>Bewertung *</label><div class="star-input" role="group" aria-label="Sternebewertung">
+<button type="button" class="star-btn" data-val="1" aria-label="1 Stern">★</button><button type="button" class="star-btn" data-val="2" aria-label="2 Sterne">★</button><button type="button" class="star-btn" data-val="3" aria-label="3 Sterne">★</button><button type="button" class="star-btn" data-val="4" aria-label="4 Sterne">★</button><button type="button" class="star-btn" data-val="5" aria-label="5 Sterne">★</button></div><input type="hidden" id="rRating" value="0"></div>
+<div class="form-group"><label for="rText">Deine Erfahrung *</label><textarea id="rText" rows="4" placeholder="Beschreibe deine Erfahrung…" required maxlength="500"></textarea><span class="char-count" id="charCount">0 / 500</span></div>
+<div class="form-row-btns"><button type="submit" class="btn primary" id="submitReviewBtn">Absenden</button><button type="button" class="btn secondary" id="cancelReviewBtn">Abbrechen</button></div>
+<p class="review-hint">* Bewertungen werden vor der Veröffentlichung geprüft. Bitte keine sensiblen persönlichen Daten angeben.</p>
+<p class="form-success" id="reviewSuccess" role="status">✓ Danke! Deine Bewertung wurde übermittelt und wird vor Veröffentlichung geprüft.</p><p class="form-error" id="reviewError" role="alert"></p>
+</form></div>
+</div></div></section></main>
+<footer class="footer"><div class="footer-inner"><div class="footer-logo"><img src="/logo.png" class="footer-logo-img" alt="RicoDessau"><span>© <span id="year"></span> RicoDessau – Medien &amp; IT-Dienstleistungen · Ricardo Renitzsch</span></div><div class="footer-links"><a href="/agb">AGB</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></div></div></footer>
+<script src="/script.js"></script>
+<script>
+(function () {
+  const firebaseConfig = {
+    apiKey: "AIzaSyAOveNB-jjzS2mILQ9lgzGJnV8u_Gu9Evw",
+    authDomain: "ricodessau-homepage.firebaseapp.com",
+    projectId: "ricodessau-homepage",
+    storageBucket: "ricodessau-homepage.firebasestorage.app",
+    messagingSenderId: "543666160695",
+    appId: "1:543666160695:web:4115d2da62681e7cab6bb2"
+  };
+  const grid = document.getElementById('reviewsGrid');
+  const loading = document.getElementById('reviewsLoading');
+  const empty = document.getElementById('reviewsEmpty');
+  const form = document.getElementById('reviewForm');
+  const toggle = document.getElementById('toggleReviewForm');
+  const error = document.getElementById('reviewError');
+  const success = document.getElementById('reviewSuccess');
+  let db = null;
+  let selectedRating = 0;
+
+  function safeText(value) { return String(value == null ? '' : value); }
+  function starsHTML(rating) {
+    return Array.from({length:5}, (_, i) => '<span class="star' + (i < Number(rating) ? ' filled' : '') + '">★</span>').join('');
+  }
+  function formatDate(ts) {
+    if (!ts) return '';
+    const date = ts.toDate ? ts.toDate() : new Date(ts);
+    return Number.isNaN(date.getTime()) ? '' : date.toLocaleDateString('de-DE', {day:'2-digit', month:'2-digit', year:'numeric'});
+  }
+  function addReviewCard(review) {
+    const card = document.createElement('article');
+    card.className = 'review-card';
+    const stars = document.createElement('div');
+    stars.className = 'review-stars';
+    stars.innerHTML = starsHTML(review.rating);
+    const text = document.createElement('p');
+    text.className = 'review-text';
+    text.textContent = safeText(review.text);
+    const author = document.createElement('div');
+    author.className = 'review-author';
+    const avatar = document.createElement('span');
+    avatar.className = 'review-avatar';
+    avatar.textContent = safeText(review.name).trim().charAt(0).toUpperCase() || '?';
+    const details = document.createElement('div');
+    const name = document.createElement('strong');
+    name.textContent = safeText(review.name);
+    const date = document.createElement('span');
+    date.className = 'review-date';
+    date.textContent = formatDate(review.timestamp);
+    details.append(name, date);
+    author.append(avatar, details);
+    card.append(stars, text, author);
+    grid.appendChild(card);
+  }
+  function setStars(value) {
+    selectedRating = value;
+    document.getElementById('rRating').value = String(value);
+    document.querySelectorAll('.star-btn').forEach(button => {
+      button.classList.toggle('active', Number(button.dataset.val) <= value);
+      button.setAttribute('aria-pressed', String(Number(button.dataset.val) === value));
+    });
+  }
+
+  try {
+    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    db = firebase.firestore();
+    db.collection('reviews').where('status', '==', 'approved').get().then(snapshot => {
+      loading.style.display = 'none';
+      if (snapshot.empty) { empty.style.display = 'block'; return; }
+      const reviews = [];
+      snapshot.forEach(doc => reviews.push(doc.data()));
+      reviews.sort((a,b) => ((b.timestamp && b.timestamp.seconds) || 0) - ((a.timestamp && a.timestamp.seconds) || 0));
+      reviews.slice(0,12).forEach(addReviewCard);
+    }).catch(err => {
+      console.error('Reviews load error:', err);
+      loading.textContent = 'Bewertungen konnten gerade nicht geladen werden. Bitte versuche es später erneut.';
+    });
+  } catch (err) {
+    console.error('Firebase initialization error:', err);
+    loading.textContent = 'Das Bewertungssystem ist momentan nicht erreichbar.';
+  }
+
+  toggle.addEventListener('click', () => { form.style.display = 'flex'; toggle.style.display = 'none'; document.getElementById('rName').focus(); });
+  document.getElementById('cancelReviewBtn').addEventListener('click', () => {
+    form.reset(); form.style.display = 'none'; toggle.style.display = 'inline-flex';
+    setStars(0); document.getElementById('charCount').textContent = '0 / 500';
+    success.classList.remove('visible'); error.textContent = '';
+  });
+  document.querySelectorAll('.star-btn').forEach(button => {
+    button.addEventListener('click', () => setStars(Number(button.dataset.val)));
+    button.addEventListener('mouseenter', () => document.querySelectorAll('.star-btn').forEach(star => star.classList.toggle('hover', Number(star.dataset.val) <= Number(button.dataset.val))));
+    button.addEventListener('mouseleave', () => document.querySelectorAll('.star-btn').forEach(star => star.classList.remove('hover')));
+  });
+  document.getElementById('rText').addEventListener('input', event => { document.getElementById('charCount').textContent = event.target.value.length + ' / 500'; });
+  form.addEventListener('submit', async event => {
+    event.preventDefault(); error.textContent = ''; success.classList.remove('visible');
+    const name = document.getElementById('rName').value.trim();
+    const reviewText = document.getElementById('rText').value.trim();
+    if (!name || !reviewText) { error.textContent = 'Bitte fülle alle Felder aus.'; return; }
+    if (selectedRating < 1 || selectedRating > 5) { error.textContent = 'Bitte wähle eine Bewertung von 1 bis 5 Sternen.'; return; }
+    if (reviewText.length < 10) { error.textContent = 'Deine Bewertung ist zu kurz (mindestens 10 Zeichen).'; return; }
+    if (!db) { error.textContent = 'Das Bewertungssystem ist momentan nicht erreichbar. Bitte versuche es später erneut.'; return; }
+    const button = document.getElementById('submitReviewBtn');
+    button.disabled = true; button.textContent = 'Wird gesendet…';
+    try {
+      await db.collection('reviews').add({
+        name: name, text: reviewText, rating: selectedRating, status: 'pending',
+        timestamp: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      form.reset(); setStars(0); document.getElementById('charCount').textContent = '0 / 500';
+      success.classList.add('visible');
+    } catch (err) {
+      console.error('Review submit error:', err);
+      error.textContent = 'Deine Bewertung konnte nicht gespeichert werden. Bitte prüfe die Firestore-Berechtigungen oder versuche es später erneut.';
+    } finally {
+      button.disabled = false; button.textContent = 'Absenden';
+    }
+  });
+})();
+</script>
+</body></html>
