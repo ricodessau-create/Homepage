@@ -1,16 +1,49 @@
 document.addEventListener('DOMContentLoaded', function () {
-    var navToggle = document.getElementById('navToggle');
-    var navMenu   = document.getElementById('navMenu');
-    var yearSpan  = document.getElementById('year');
-
-    if (navToggle && navMenu) {
-        navToggle.addEventListener('click', function () {
-            navMenu.classList.toggle('open');
-            navToggle.classList.toggle('is-open');
+    const toggle = document.getElementById('navToggle');
+    const nav = document.getElementById('navMenu');
+    const year = document.getElementById('year');
+    if (year) year.textContent = new Date().getFullYear();
+    if (toggle && nav) {
+        toggle.addEventListener('click', function () {
+            const open = nav.classList.toggle('open');
+            toggle.classList.toggle('is-open', open);
+            toggle.setAttribute('aria-expanded', String(open));
         });
+        nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+            nav.classList.remove('open');
+            toggle.classList.remove('is-open');
+            toggle.setAttribute('aria-expanded', 'false');
+        }));
     }
-
-    if (yearSpan) {
-        yearSpan.textContent = new Date().getFullYear().toString();
-    }
+    const form = document.getElementById('contactForm');
+    if (form) form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        const button = document.getElementById('contactSubmitBtn');
+        const success = document.getElementById('contactSuccess');
+        const error = document.getElementById('contactError');
+        success.classList.remove('visible');
+        error.textContent = '';
+        if (!form.reportValidity()) return;
+        button.disabled = true;
+        button.textContent = 'Wird gesendet…';
+        try {
+            const response = await fetch('https://formspree.io/f/mykakrwa', {
+                method: 'POST',
+                headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    name: form.elements.name.value.trim(),
+                    email: form.elements.email.value.trim(),
+                    message: form.elements.message.value.trim()
+                })
+            });
+            if (!response.ok) throw new Error('Die Nachricht konnte nicht gesendet werden.');
+            form.reset();
+            success.classList.add('visible');
+        } catch (err) {
+            error.textContent = err.message || 'Beim Senden ist ein Fehler aufgetreten. Bitte versuche es erneut.';
+        } finally {
+            button.disabled = false;
+            button.textContent = 'Nachricht senden →';
+        }
+    });
 });
