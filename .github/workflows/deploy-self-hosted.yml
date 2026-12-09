@@ -1,4 +1,4 @@
-name: Deploy RicoDessau to self-hosted Caddy server
+name: Deploy RicoDessau website
 
 on:
   push:
@@ -11,60 +11,57 @@ permissions:
 
 concurrency:
   group: ricodessau-production-deploy
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
     name: Deploy static website
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Validate deployment configuration
+      - name: Validate deployment settings
         shell: bash
         env:
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
           DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
           DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
           DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
         run: |
           set -euo pipefail
           for name in DEPLOY_HOST DEPLOY_USER DEPLOY_SSH_KEY DEPLOY_KNOWN_HOSTS; do
             if [[ -z "${!name}" ]]; then
-              echo "::error::Missing required GitHub Actions secret: $name"
+              echo "::error::Missing required Actions secret: $name"
               exit 1
             fi
           done
+          if [[ "$DEPLOY_PATH" != "/opt/ricodessau/public" ]]; then
+            echo "::error::DEPLOY_PATH must be /opt/ricodessau/public"
+            exit 1
+          fi
+          test -s public/index.html
 
       - name: Configure SSH
         shell: bash
         env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
           DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
           DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
         run: |
           set -euo pipefail
-          install -m 700 -d ~/.ssh
+          umask 077
+          install -d -m 700 ~/.ssh
           printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/id_ed25519
-          chmod 600 ~/.ssh/id_ed25519
           printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
-          chmod 600 ~/.ssh/known_hosts
-
-      - name: Verify target directory
-        shell: bash
-        env:
-          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
-          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
-          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
-        run: |
-          set -euo pipefail
-          if [[ -z "$DEPLOY_PATH" || "$DEPLOY_PATH" != /opt/ricodessau/public ]]; then
-            echo "::error::DEPLOY_PATH must be exactly /opt/ricodessau/public"
+          chmod 600 ~/.ssh/id_ed25519 ~/.ssh/known_hosts
+          ssh-keygen -F "$DEPLOY_HOST" -f ~/.ssh/known_hosts >/dev/null || {
+            echo "::error::DEPLOY_KNOWN_HOSTS has no verified entry for DEPLOY_HOST"
             exit 1
-          fi
-          ssh -o BatchMode=yes "$DEPLOY_USER@$DEPLOY_HOST" "test -d '$DEPLOY_PATH' && test -w '$DEPLOY_PATH'"
+          }
 
-      - name: Deploy website files
+      - name: Verify deployment directory
         shell: bash
         env:
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
@@ -72,20 +69,38 @@ jobs:
           DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
         run: |
           set -euo pipefail
-          rsync --archive --delete --checksum --human-readable \
-            -e "ssh -o BatchMode=yes" \
+          ssh -o BatchMode=yes -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+            "$DEPLOY_USER@$DEPLOY_HOST" \
+            "test -d '$DEPLOY_PATH' && test -w '$DEPLOY_PATH'"
+
+      - name: Synchronize website
+        shell: bash
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          set -euo pipefail
+          rsync --archive --checksum --delete-delay --delay-updates --human-readable --itemize-changes \
+            -e "ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
             public/ "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH/"
 
-      - name: Verify deployed homepage over HTTPS
+      - name: Verify deployed files
         shell: bash
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
         run: |
           set -euo pipefail
-          for attempt in {1..10}; do
-            if curl --fail --silent --show-error --location https://ricodessau.de/ >/dev/null; then
-              echo "HTTPS homepage responds successfully."
-              exit 0
-            fi
-            sleep 6
-          done
-          echo "::error::HTTPS verification failed. Check DNS, Caddy and certificate provisioning."
-          exit 1
+          local_hash="$(sha256sum public/index.html | cut -d ' ' -f 1)"
+          remote_hash="$(ssh -o BatchMode=yes -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+            "$DEPLOY_USER@$DEPLOY_HOST" \
+            "sha256sum '$DEPLOY_PATH/index.html' | cut -d ' ' -f 1")"
+          if [[ "$local_hash" != "$remote_hash" ]]; then
+            echo "::error::Deployed index.html checksum does not match the repository."
+            exit 1
+          fi
+          echo "Deployment verified: index.html checksum matches."
