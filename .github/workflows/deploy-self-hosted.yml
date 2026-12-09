@@ -1,6 +1,9 @@
 name: Deploy RicoDessau website
 
 on:
+  pull_request:
+    branches:
+      - main
   push:
     branches:
       - main
@@ -14,8 +17,34 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  validate:
+    name: Validate website and Caddy configuration
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Check required website files
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in index.html impressum.html datenschutz.html kontakt.html bewertungen.html; do
+            test -s "public/$file"
+          done
+
+      - name: Validate Caddy configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm \
+            -v "$PWD/deploy:/etc/caddy:ro" \
+            caddy:2 \
+            caddy adapt --config /etc/caddy/Caddyfile.ricodessau --adapter caddyfile --pretty >/dev/null
+
   deploy:
     name: Deploy static website
+    needs: validate
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
