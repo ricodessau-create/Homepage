@@ -1,43 +1,58 @@
 # RicoDessau Homepage
 
-## Self-hosted deployment (Caddy + Let's Encrypt)
+## Betrieb und Deployment
 
-The site is a static HTML/CSS/JavaScript website. GitHub Actions deploys the contents of `public/` via rsync over SSH to `/opt/ricodessau/public`.
+Die Website liegt als statische HTML-, CSS- und JavaScript-Seite im Verzeichnis `public/`. GitHub Actions überträgt dessen Inhalt per SSH und rsync auf den vorhandenen Server nach `/opt/ricodessau/public`.
 
-Caddy serves that directory and automatically obtains and renews HTTPS certificates for `ricodessau.de` and `www.ricodessau.de`. The www hostname redirects permanently to the apex domain.
+Caddy liefert die Website unter `ricodessau.de` aus, leitet `www.ricodessau.de` auf die Hauptdomain um und verwaltet die HTTPS-Zertifikate automatisch.
 
-### Required server preparation
+## Server vorbereiten
 
-1. Create a dedicated deployment account (do not use root).
-2. Create `/opt/ricodessau/public` and grant the deployment account write access to that directory.
-3. Install/configure rsync and SSH access for that account.
-4. Add the site blocks from `deploy/Caddyfile.ricodessau` to the existing Caddyfile. Preserve all existing MTF-22 site blocks.
-5. Validate and reload Caddy. Ensure inbound TCP ports 80 and 443 reach Caddy.
-6. Before switching DNS, test the site locally or through a temporary hostname.
+1. Ein eigenes Deployment-Konto ohne Root-Rechte einrichten.
+2. Das Verzeichnis `/opt/ricodessau/public` anlegen und dem Deployment-Konto Schreibrechte darauf geben.
+3. SSH-Zugang mit einem eigenen Ed25519-Schlüsselpaar einrichten.
+4. Sicherstellen, dass `rsync` auf dem Server installiert ist.
+5. Die beiden Site-Blöcke aus `deploy/Caddyfile.ricodessau` in die vorhandene Caddy-Konfiguration übernehmen. Die bestehenden MTF-22-Site-Blöcke bleiben unverändert.
+6. Caddy-Konfiguration prüfen und neu laden. TCP-Port 80 und 443 müssen den Caddy-Dienst erreichen.
 
-### GitHub Actions secrets
+Das Zielverzeichnis ist ausschließlich für diese Website vorgesehen: Der Deployment-Lauf synchronisiert den Inhalt von `public/` und entfernt dort Dateien, die nicht mehr im Repository liegen.
 
-Configure these repository Actions secrets:
+## GitHub Actions Secrets
 
-- `DEPLOY_HOST`: public hostname or IP of the server
-- `DEPLOY_USER`: dedicated deployment account
-- `DEPLOY_SSH_KEY`: private Ed25519 key for that account
-- `DEPLOY_KNOWN_HOSTS`: verified SSH host-key line for the server
-- `DEPLOY_PATH`: exactly `/opt/ricodessau/public`
+Im Repository unter **Settings → Secrets and variables → Actions** folgende Repository-Secrets hinterlegen:
 
-Never put private keys in the repository. Obtain the SSH host key through a trusted channel and verify its fingerprint before adding it to `DEPLOY_KNOWN_HOSTS`.
+- `DEPLOY_HOST`: öffentliche IP-Adresse oder Hostname des Servers
+- `DEPLOY_USER`: dediziertes Deployment-Konto
+- `DEPLOY_SSH_KEY`: privater Ed25519-Schlüssel dieses Kontos
+- `DEPLOY_KNOWN_HOSTS`: verifizierter Host-Key-Eintrag für den Server
+- `DEPLOY_PATH`: exakt `/opt/ricodessau/public`
 
-### DNS cutover
+Den Host-Key über einen vertrauenswürdigen Weg beziehen und seinen Fingerabdruck unabhängig prüfen, bevor er in `DEPLOY_KNOWN_HOSTS` gespeichert wird. Private Schlüssel gehören weder ins Repository noch in normale Workflow-Ausgaben.
 
-Only after a successful test deployment and Caddy HTTPS readiness:
+Der Workflow prüft nach dem rsync die SHA-256-Prüfsumme der ausgelieferten `index.html` gegen die Version im Repository. Damit wird der tatsächliche Datei-Transfer geprüft und nicht versehentlich noch die alte Firebase-Seite über öffentliches DNS.
 
-- Point the apex domain A record(s) to the server's public IPv4 address.
-- Point the www CNAME to `ricodessau.de` (or configure an equivalent A record).
-- Remove stale AAAA records unless IPv6 is correctly routed to this server.
-- Keep existing mail-related MX/TXT records unchanged.
+## DNS und HTTPS umstellen
 
-Do not remove the Firebase project until the Firestore review feature and any stored reviews have been migrated or intentionally retired. The current review page still reads and writes the Firestore `reviews` collection. The current repository does not contain a replacement reviews API/backend. No Analytics initialization was found in the inspected homepage source; verify Firebase Console usage before deleting any Analytics property/data.
+Die bestehende Live-Seite bleibt online, bis Server, Caddy und Deployment vorbereitet sind.
 
-### Rollback
+Nach einem erfolgreichen Deployment:
 
-Keep the Firebase Hosting project and DNS values available until the new server has passed deployment, HTTPS, page, contact-form and review tests. DNS can then be reverted if required.
+1. Die A-Records der Hauptdomain auf die öffentliche IPv4-Adresse des Servers setzen.
+2. `www` als CNAME auf `ricodessau.de` setzen oder einen passenden A-Record verwenden.
+3. Einen AAAA-Record nur behalten, wenn IPv6 auf dem Server vollständig eingerichtet und erreichbar ist.
+4. MX- und sonstige Mail-TXT-Records unverändert lassen.
+5. Nach DNS-Umstellung prüfen, dass Caddy gültige Zertifikate für beide Hostnamen bezogen hat und beide URLs per HTTPS erreichbar sind.
+
+Caddy benötigt für die automatische Zertifikatsausstellung eine öffentlich erreichbare Domain sowie eingehende Verbindungen auf TCP 80 und 443.
+
+## Funktionsprüfung
+
+Nach dem DNS-Wechsel mindestens Startseite, Unterseiten, CSS/JavaScript, Kontaktformular und Bewertungsseite testen. Das Kontaktformular wird weiterhin über Formspree verarbeitet.
+
+Die Bewertungsseite verwendet weiterhin Firebase Firestore für freigegebene Bewertungen und neue Einreichungen. Dieses Deployment ersetzt weder Firestore noch das Bewertungs-Backend.
+
+## Firebase-Daten und Rückfall
+
+Das Entfernen des Firebase-Hostings beendet nicht automatisch das Firebase-Projekt. Die Firestore-Bewertungsfunktion bleibt vorerst bestehen. Vor einer vollständigen Firebase-Abschaltung müssen die gespeicherten Bewertungen und die Formularfunktion migriert oder bewusst eingestellt werden.
+
+Die bisherige Firebase-Hosting-Konfiguration und die alten DNS-Werte aufbewahren, bis die neue Website einschließlich HTTPS und Formularen erfolgreich geprüft wurde. Bei Problemen kann DNS auf den bisherigen Hosting-Anbieter zurückgestellt werden.
