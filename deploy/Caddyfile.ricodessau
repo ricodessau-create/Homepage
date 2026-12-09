@@ -1,0 +1,19 @@
+# Add these site blocks to the existing Caddyfile.
+# Do not replace the complete Caddyfile: keep the existing MTF-22 sites intact.
+
+www.ricodessau.de {
+    redir https://ricodessau.de{uri} permanent
+}
+
+ricodessau.de {
+    root * /opt/ricodessau/public
+
+    encode zstd gzip
+
+    @staticAssets path *.css *.js *.png *.jpg *.jpeg *.gif *.svg *.ico *.webp *.woff *.woff2
+    header @staticAssets Cache-Control "public, max-age=604800"
+    header *.html Cache-Control "no-cache"
+
+    try_files {path} {path}.html {path}/index.html
+    file_server
+}
