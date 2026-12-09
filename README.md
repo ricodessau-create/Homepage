@@ -1,58 +1,41 @@
 # RicoDessau Homepage
 
-## Betrieb und Deployment
+## Hosting und Veröffentlichung
 
-Die Website liegt als statische HTML-, CSS- und JavaScript-Seite im Verzeichnis `public/`. GitHub Actions überträgt dessen Inhalt per SSH und rsync auf den vorhandenen Server nach `/opt/ricodessau/public`.
+Die statische Website wird direkt aus dem Verzeichnis `public/` über **GitHub Pages** veröffentlicht. Es wird kein eigener Server, kein SSH-Zugang und kein externer Deployment-Host benötigt.
 
-Caddy liefert die Website unter `ricodessau.de` aus, leitet `www.ricodessau.de` auf die Hauptdomain um und verwaltet die HTTPS-Zertifikate automatisch.
+Der Workflow `.github/workflows/deploy-pages.yml` prüft die erforderlichen Seiten und veröffentlicht die Website bei Pushes auf `main`. Pull Requests führen die Prüfung und das Packaging aus, veröffentlichen aber nicht.
 
-## Server vorbereiten
+## Einmalige GitHub-Einrichtung
 
-1. Ein eigenes Deployment-Konto ohne Root-Rechte einrichten.
-2. Das Verzeichnis `/opt/ricodessau/public` anlegen und dem Deployment-Konto Schreibrechte darauf geben.
-3. SSH-Zugang mit einem eigenen Ed25519-Schlüsselpaar einrichten.
-4. Sicherstellen, dass `rsync` auf dem Server installiert ist.
-5. Die beiden Site-Blöcke aus `deploy/Caddyfile.ricodessau` in die vorhandene Caddy-Konfiguration übernehmen. Die bestehenden MTF-22-Site-Blöcke bleiben unverändert.
-6. Caddy-Konfiguration prüfen und neu laden. TCP-Port 80 und 443 müssen den Caddy-Dienst erreichen.
+1. Im Repository **Settings → Pages** öffnen.
+2. Unter **Build and deployment** als Source **GitHub Actions** auswählen.
+3. Unter **Custom domain** `ricodessau.de` eintragen und speichern.
+4. Nach erfolgreicher DNS-Prüfung und Zertifikatsausstellung **Enforce HTTPS** aktivieren.
 
-Das Zielverzeichnis ist ausschließlich für diese Website vorgesehen: Der Deployment-Lauf synchronisiert den Inhalt von `public/` und entfernt dort Dateien, die nicht mehr im Repository liegen.
+Die Datei `public/CNAME` hält die gewünschte Domain im veröffentlichten Website-Artefakt fest.
 
-## GitHub Actions Secrets
+## DNS-Einrichtung
 
-Im Repository unter **Settings → Secrets and variables → Actions** folgende Repository-Secrets hinterlegen:
+Beim DNS-Anbieter müssen die Web-DNS-Einträge auf GitHub Pages zeigen. Für die Apex-Domain `ricodessau.de` werden die vier GitHub-A-Records verwendet:
 
-- `DEPLOY_HOST`: öffentliche IP-Adresse oder Hostname des Servers
-- `DEPLOY_USER`: dediziertes Deployment-Konto
-- `DEPLOY_SSH_KEY`: privater Ed25519-Schlüssel dieses Kontos
-- `DEPLOY_KNOWN_HOSTS`: verifizierter Host-Key-Eintrag für den Server
-- `DEPLOY_PATH`: exakt `/opt/ricodessau/public`
+- `185.199.108.153`
+- `185.199.109.153`
+- `185.199.110.153`
+- `185.199.111.153`
 
-Den Host-Key über einen vertrauenswürdigen Weg beziehen und seinen Fingerabdruck unabhängig prüfen, bevor er in `DEPLOY_KNOWN_HOSTS` gespeichert wird. Private Schlüssel gehören weder ins Repository noch in normale Workflow-Ausgaben.
+Optional können die vier von GitHub dokumentierten AAAA-Records für IPv6 gesetzt werden. Für `www` wird ein CNAME auf `ricodessau-create.github.io` verwendet. Vorhandene MX- und Mail-TXT-Records bleiben unverändert. DNS erst ändern, wenn die Pages-Veröffentlichung eingerichtet ist und die Domain-Einrichtung in GitHub angezeigt wird.
 
-Der Workflow prüft nach dem rsync die SHA-256-Prüfsumme der ausgelieferten `index.html` gegen die Version im Repository. Damit wird der tatsächliche Datei-Transfer geprüft und nicht versehentlich noch die alte Firebase-Seite über öffentliches DNS.
+## HTTPS
 
-## DNS und HTTPS umstellen
+GitHub Pages stellt das Zertifikat für die konfigurierte benutzerdefinierte Domain bereit und verwaltet dessen Erneuerung. Es wird kein eigenes Let's-Encrypt-/Caddy-Setup benötigt. Die HTTPS-Option kann erst aktiviert werden, wenn GitHub die DNS-Konfiguration geprüft und das Zertifikat bereitgestellt hat.
 
-Die bestehende Live-Seite bleibt online, bis Server, Caddy und Deployment vorbereitet sind.
+## Firebase-Dienste
 
-Nach einem erfolgreichen Deployment:
+Diese Änderung ersetzt ausschließlich Firebase Hosting. Die Bewertungsseite `public/bewertungen.html` verwendet weiterhin Firebase Firestore zum Laden freigegebener Bewertungen und zum Speichern neuer Einreichungen. Firestore und die zugehörigen Firebase-Client-Konfigurationen bleiben daher bestehen.
 
-1. Die A-Records der Hauptdomain auf die öffentliche IPv4-Adresse des Servers setzen.
-2. `www` als CNAME auf `ricodessau.de` setzen oder einen passenden A-Record verwenden.
-3. Einen AAAA-Record nur behalten, wenn IPv6 auf dem Server vollständig eingerichtet und erreichbar ist.
-4. MX- und sonstige Mail-TXT-Records unverändert lassen.
-5. Nach DNS-Umstellung prüfen, dass Caddy gültige Zertifikate für beide Hostnamen bezogen hat und beide URLs per HTTPS erreichbar sind.
+Das Kontaktformular verwendet weiterhin Formspree. Beide Funktionen müssen nach der Hosting-Umstellung getestet werden.
 
-Caddy benötigt für die automatische Zertifikatsausstellung eine öffentlich erreichbare Domain sowie eingehende Verbindungen auf TCP 80 und 443.
+## Rückfall
 
-## Funktionsprüfung
-
-Nach dem DNS-Wechsel mindestens Startseite, Unterseiten, CSS/JavaScript, Kontaktformular und Bewertungsseite testen. Das Kontaktformular wird weiterhin über Formspree verarbeitet.
-
-Die Bewertungsseite verwendet weiterhin Firebase Firestore für freigegebene Bewertungen und neue Einreichungen. Dieses Deployment ersetzt weder Firestore noch das Bewertungs-Backend.
-
-## Firebase-Daten und Rückfall
-
-Das Entfernen des Firebase-Hostings beendet nicht automatisch das Firebase-Projekt. Die Firestore-Bewertungsfunktion bleibt vorerst bestehen. Vor einer vollständigen Firebase-Abschaltung müssen die gespeicherten Bewertungen und die Formularfunktion migriert oder bewusst eingestellt werden.
-
-Die bisherige Firebase-Hosting-Konfiguration und die alten DNS-Werte aufbewahren, bis die neue Website einschließlich HTTPS und Formularen erfolgreich geprüft wurde. Bei Problemen kann DNS auf den bisherigen Hosting-Anbieter zurückgestellt werden.
+Bis DNS auf GitHub Pages umgestellt wird, bleibt das bisherige Hosting erreichbar. Für einen Rückfall können die vorherigen DNS-Einträge wiederhergestellt werden. Firebase Hosting und das Firebase-Projekt erst abschalten, wenn alle benötigten Firebase-Daten und Funktionen separat migriert oder bewusst eingestellt wurden.
