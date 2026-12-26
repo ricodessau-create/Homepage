@@ -36,11 +36,12 @@ document.addEventListener('DOMContentLoaded', function () {
                     message: form.elements.message.value.trim()
                 })
             });
-            if (!response.ok) throw new Error('Die Nachricht konnte nicht gesendet werden.');
+            if (!response.ok) throw new Error('HTTP ' + response.status);
             form.reset();
             success.classList.add('visible');
         } catch (err) {
-            error.textContent = err.message || 'Beim Senden ist ein Fehler aufgetreten. Bitte versuche es erneut.';
+            console.error('Contact submit error:', err);
+            error.textContent = 'Die Nachricht konnte nicht gesendet werden. Bitte versuche es erneut oder schreib an kontakt@ricodessau.de.';
         } finally {
             button.disabled = false;
             button.textContent = 'Nachricht senden →';
