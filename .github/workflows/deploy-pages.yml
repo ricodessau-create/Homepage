@@ -28,11 +28,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for file in index.html impressum.html datenschutz.html kontakt.html bewertungen.html; do
+          for file in index.html impressum.html datenschutz.html kontakt.html bewertungen.html downloads/index.html; do
             test -s "public/$file"
           done
           test -s public/CNAME
           grep -Fxq 'ricodessau.de' public/CNAME
+
+      - name: Check downloads and add file sizes
+        run: python3 .github/scripts/downloads.py public/downloads
 
       - name: Upload website artifact
         uses: actions/upload-pages-artifact@v3

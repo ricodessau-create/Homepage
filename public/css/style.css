@@ -596,3 +596,11 @@ img { max-width: 100%; display: block; }
 .subpage-content .card { margin:0; }
 #contactForm { display:flex; flex-direction:column; gap:14px; }
 #contactForm .form-group { margin:0; }
+
+/* DOWNLOADS */
+.downloads-status:empty { display: none; }
+.download-card { display: flex; flex-direction: column; align-items: flex-start; }
+.download-card .download-meta { font-size: 0.78rem; }
+.download-card .btn { margin-top: auto; color: #fff; text-decoration: none; }
+.download-card .btn:hover { color: #fff; }
+.download-card .btn:focus-visible { outline: 2px solid var(--cyan-bright); outline-offset: 3px; }
