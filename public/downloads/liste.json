@@ -19,7 +19,7 @@
     "datum": "2026-12-28",
     "datei": "RicoDessau-Video-Studio-Mac-Apple-Chip.tar.xz",
     "sha256": "c0aeb21e6903517183ceaec6afbb964cee2002f8f22050d998f4fa7debcfedac",
-    "beschreibung": "Für Macs mit M-Chip. Entpacken, nach Programme ziehen, im Terminal: xattr -cr \"/Applications/RicoDessau Video Studio.app\". Erzeugte Inhalte sind als KI-generiert gekennzeichnet."
+    "beschreibung": "Für Macs mit M-Chip. Entpacken und nach Programme ziehen. Beim ersten Start blockiert der Mac die App: Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen“. Erzeugte Inhalte sind als KI-generiert gekennzeichnet."
   },
   {
     "app": "video-studio",
@@ -30,6 +30,6 @@
     "datum": "2026-12-28",
     "datei": "RicoDessau-Video-Studio-Mac-Intel.tar.xz",
     "sha256": "dbadb37ef3279ca2f96751a1e1b230da791c022bd57515b429e42f757c0f7b04",
-    "beschreibung": "Für Macs mit Intel-Prozessor. Entpacken, nach Programme ziehen, im Terminal: xattr -cr \"/Applications/RicoDessau Video Studio.app\". Erzeugte Inhalte sind als KI-generiert gekennzeichnet."
+    "beschreibung": "Für Macs mit Intel-Prozessor. Entpacken und nach Programme ziehen. Beim ersten Start blockiert der Mac die App: Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen“. Erzeugte Inhalte sind als KI-generiert gekennzeichnet."
   }
 ]
