@@ -1,1 +1,35 @@
-[]
+[
+  {
+    "app": "video-studio",
+    "system": "win",
+    "titel": "RicoDessau Video Studio für Windows (Beta)",
+    "kategorie": "Windows 10/11",
+    "version": "0.3.0",
+    "datum": "2026-12-28",
+    "datei": "RicoDessau-Video-Studio-Windows-Setup.exe",
+    "sha256": "fa37feb77ac1be8096cb92458f8b441c33de7ce539ff117436b6ba5483c9ba64",
+    "beschreibung": "Videos schneiden, mit KI erzeugen und Stimmen klonen. Setup starten. Falls Windows warnt: „Weitere Informationen“, dann „Trotzdem ausführen“. Das Erzeugen braucht einen eigenen GPU-Server (24 GB Grafikspeicher, 130 GB frei), Schneiden geht ohne."
+  },
+  {
+    "app": "video-studio",
+    "system": "mac-arm64",
+    "titel": "RicoDessau Video Studio für Mac mit Apple-Chip (Beta)",
+    "kategorie": "macOS",
+    "version": "0.3.0",
+    "datum": "2026-12-28",
+    "datei": "RicoDessau-Video-Studio-Mac-Apple-Chip.tar.xz",
+    "sha256": "c0aeb21e6903517183ceaec6afbb964cee2002f8f22050d998f4fa7debcfedac",
+    "beschreibung": "Für Macs mit M-Chip. Entpacken, nach Programme ziehen, im Terminal: xattr -cr \"/Applications/RicoDessau Video Studio.app\". Erzeugte Inhalte sind als KI-generiert gekennzeichnet."
+  },
+  {
+    "app": "video-studio",
+    "system": "mac-x64",
+    "titel": "RicoDessau Video Studio für Mac mit Intel (Beta)",
+    "kategorie": "macOS",
+    "version": "0.3.0",
+    "datum": "2026-12-28",
+    "datei": "RicoDessau-Video-Studio-Mac-Intel.tar.xz",
+    "sha256": "dbadb37ef3279ca2f96751a1e1b230da791c022bd57515b429e42f757c0f7b04",
+    "beschreibung": "Für Macs mit Intel-Prozessor. Entpacken, nach Programme ziehen, im Terminal: xattr -cr \"/Applications/RicoDessau Video Studio.app\". Erzeugte Inhalte sind als KI-generiert gekennzeichnet."
+  }
+]
