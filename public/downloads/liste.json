@@ -4,32 +4,32 @@
     "system": "win",
     "titel": "RicoDessau Video Studio für Windows (Beta)",
     "kategorie": "Windows 10/11",
-    "version": "0.3.1",
+    "version": "0.3.2",
     "datum": "2026-12-28",
     "datei": "RicoDessau-Video-Studio-Windows-Setup.exe",
-    "sha256": "9d8fb897f44f383bea1d358442d51c35bebf6ea55d77364ad55173714201516f",
-    "beschreibung": "Videos schneiden, mit KI erzeugen und Stimmen klonen. Setup starten. Falls Windows warnt: „Weitere Informationen“, dann „Trotzdem ausführen“. Das Erzeugen braucht einen eigenen GPU-Server (24 GB Grafikspeicher, 130 GB frei), Schneiden geht ohne."
+    "sha256": "238393d2c01076076c620e1d8a53f6b9a50fca423f66b95b973da660cb9396fa",
+    "beschreibung": "Videos schneiden, mit KI erzeugen und Stimmen klonen. Setup starten. Falls Windows warnt: „Weitere Informationen“, dann „Trotzdem ausführen“. Das Erzeugen braucht einen eigenen GPU-Server (24 GB Grafikspeicher, 130 GB frei), Schneiden geht ohne. Kostenlos, nicht quelloffen. Nutzungsbedingungen liegen dem Programm bei."
   },
   {
     "app": "video-studio",
     "system": "mac-arm64",
     "titel": "RicoDessau Video Studio für Mac mit Apple-Chip (Beta)",
     "kategorie": "macOS",
-    "version": "0.3.1",
+    "version": "0.3.2",
     "datum": "2026-12-28",
     "datei": "RicoDessau-Video-Studio-Mac-Apple-Chip.tar.xz",
-    "sha256": "4741cd992b2a6be942d1de4dcd420d5d02b905a8a04170b9e128db3cf9e31982",
-    "beschreibung": "Für Macs mit M-Chip. Entpacken und nach Programme ziehen. Beim ersten Start blockiert der Mac die App: Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen“. Erzeugte Inhalte sind als KI-generiert gekennzeichnet."
+    "sha256": "f32f19c50df4fa7c449bf145287cf16115e2843d9cce130985a4836ce25e27e5",
+    "beschreibung": "Für Macs mit M-Chip. Entpacken und nach Programme ziehen. Beim ersten Start blockiert der Mac die App: Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen“. Erzeugte Inhalte sind als KI-generiert gekennzeichnet. Kostenlos, nicht quelloffen. Nutzungsbedingungen liegen dem Programm bei."
   },
   {
     "app": "video-studio",
     "system": "mac-x64",
     "titel": "RicoDessau Video Studio für Mac mit Intel (Beta)",
     "kategorie": "macOS",
-    "version": "0.3.1",
+    "version": "0.3.2",
     "datum": "2026-12-28",
     "datei": "RicoDessau-Video-Studio-Mac-Intel.tar.xz",
-    "sha256": "2bacbf19a70011a1b4973d8404fcf78ff8772768722b21581b3c4edbe48b618c",
-    "beschreibung": "Für Macs mit Intel-Prozessor. Entpacken und nach Programme ziehen. Beim ersten Start blockiert der Mac die App: Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen“. Erzeugte Inhalte sind als KI-generiert gekennzeichnet."
+    "sha256": "3300a7e59af3cdc267fc64c0c6f6916506956423d99e9aee9743ed4b04264f31",
+    "beschreibung": "Für Macs mit Intel-Prozessor. Entpacken und nach Programme ziehen. Beim ersten Start blockiert der Mac die App: Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen“. Erzeugte Inhalte sind als KI-generiert gekennzeichnet. Kostenlos, nicht quelloffen. Nutzungsbedingungen liegen dem Programm bei."
   }
 ]
