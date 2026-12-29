@@ -1,5 +1,16 @@
 [
   {
+    "app": "smart-repair",
+    "system": "win",
+    "titel": "RicoDessau Smart Repair für Windows (Beta)",
+    "kategorie": "Windows 10/11",
+    "version": "0.3.0",
+    "datum": "2026-12-29",
+    "datei": "RicoDessau-Smart-Repair-Windows-Setup.exe",
+    "sha256": "9cd2f9bd1d320837c01c7da2888257a758e1b94d24002eb6f4d02da5b43af9de",
+    "beschreibung": "Rettet Bilder, Videos und Kontakte von Android-Handys (Nothing, Samsung, Honor und weitere), hilft beim Werksreset und bei der Neuinstallation. Setup starten. Falls Windows warnt: „Weitere Informationen“, dann „Trotzdem ausführen“. Beim ersten Start lädt das Programm Googles Platform-Tools nach. Kostenlos, nicht quelloffen."
+  },
+  {
     "app": "video-studio",
     "system": "win",
     "titel": "RicoDessau Video Studio für Windows (Beta)",
