@@ -71,12 +71,12 @@ img { max-width: 100%; display: block; }
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(2, 6, 23, 0.92);
+    background: var(--bg);
     border-bottom: 1px solid transparent;
     transition: border-color var(--t), background var(--t), box-shadow var(--t);
 }
 .header.scrolled {
-    background: rgba(2, 6, 23, 0.99);
+    background: var(--bg);
     border-bottom-color: var(--border);
     box-shadow: 0 4px 24px rgba(2, 6, 23, 0.8);
 }
@@ -270,7 +270,8 @@ img { max-width: 100%; display: block; }
     color: var(--cyan);
     font-weight: 500;
     margin-bottom: 16px;
-    display: inline-flex;
+    display: flex;
+    width: fit-content;
     align-items: center;
     gap: 8px;
     padding: 5px 14px;
