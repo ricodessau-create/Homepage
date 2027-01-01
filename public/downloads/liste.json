@@ -4,10 +4,10 @@
     "system": "win",
     "titel": "RicoDessau Smart Repair für Windows (Beta)",
     "kategorie": "Windows 10/11",
-    "version": "0.3.0",
-    "datum": "2026-12-29",
+    "version": "0.3.1",
+    "datum": "2027-01-01",
     "datei": "RicoDessau-Smart-Repair-Windows-Setup.exe",
-    "sha256": "9cd2f9bd1d320837c01c7da2888257a758e1b94d24002eb6f4d02da5b43af9de",
+    "sha256": "5b58c1e9718bd34151afc26d5212d1b7b35c76a1c7c2c2e335f82bb681279691",
     "beschreibung": "Rettet Bilder, Videos und Kontakte von Android-Handys (Nothing, Samsung, Honor und weitere), hilft beim Werksreset und bei der Neuinstallation. Setup starten. Falls Windows warnt: „Weitere Informationen“, dann „Trotzdem ausführen“. Beim ersten Start lädt das Programm Googles Platform-Tools nach. Kostenlos, nicht quelloffen."
   },
   {
@@ -26,21 +26,21 @@
     "system": "mac-arm64",
     "titel": "RicoDessau Video Studio für Mac mit Apple-Chip (Beta)",
     "kategorie": "macOS",
-    "version": "0.3.2",
-    "datum": "2026-12-28",
+    "version": "0.4.1",
+    "datum": "2027-01-01",
     "datei": "RicoDessau-Video-Studio-Mac-Apple-Chip.tar.xz",
-    "sha256": "f32f19c50df4fa7c449bf145287cf16115e2843d9cce130985a4836ce25e27e5",
-    "beschreibung": "Für Macs mit M-Chip. Entpacken und nach Programme ziehen. Beim ersten Start blockiert der Mac die App: Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen“. Erzeugte Inhalte sind als KI-generiert gekennzeichnet. Kostenlos, nicht quelloffen. Nutzungsbedingungen liegen dem Programm bei."
+    "sha256": "421877823b5e24d57f730faf4736acc61243869b59d40d2f538ce7f70b4f1525",
+    "beschreibung": "Für Macs mit M-Chip. Mit Rico reden, Videos schneiden und die eigene Stimme klonen geht ohne Server, das Erzeugen von Videos braucht einen GPU-Server. Rico lädt beim ersten Start einmal rund 6 GB. Entpacken und nach Programme ziehen. Beim ersten Start blockiert der Mac die App: Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen“. Erzeugte Inhalte sind als KI-generiert gekennzeichnet. Kostenlos, nicht quelloffen. Nutzungsbedingungen liegen dem Programm bei."
   },
   {
     "app": "video-studio",
     "system": "mac-x64",
     "titel": "RicoDessau Video Studio für Mac mit Intel (Beta)",
     "kategorie": "macOS",
-    "version": "0.3.2",
-    "datum": "2026-12-28",
+    "version": "0.4.1",
+    "datum": "2027-01-01",
     "datei": "RicoDessau-Video-Studio-Mac-Intel.tar.xz",
-    "sha256": "3300a7e59af3cdc267fc64c0c6f6916506956423d99e9aee9743ed4b04264f31",
-    "beschreibung": "Für Macs mit Intel-Prozessor. Entpacken und nach Programme ziehen. Beim ersten Start blockiert der Mac die App: Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen“. Erzeugte Inhalte sind als KI-generiert gekennzeichnet. Kostenlos, nicht quelloffen. Nutzungsbedingungen liegen dem Programm bei."
+    "sha256": "5c7dc441482c76cd6d88ceb490cb3007e4b72f77c97a2a97c5569ba08f187219",
+    "beschreibung": "Für Macs mit Intel-Prozessor. Videos schneiden geht ohne Server, Rico und das Erzeugen von Videos brauchen einen GPU-Server. Entpacken und nach Programme ziehen. Beim ersten Start blockiert der Mac die App: Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen“. Erzeugte Inhalte sind als KI-generiert gekennzeichnet. Kostenlos, nicht quelloffen. Nutzungsbedingungen liegen dem Programm bei."
   }
 ]
