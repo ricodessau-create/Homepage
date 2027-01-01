@@ -393,7 +393,7 @@ img { max-width: 100%; display: block; }
     color: #fff; margin-bottom: 12px;
 }
 
-/* TECH STACK */
+/* TECH STACK (Liste bis 01.01.2027, nur noch für zwischengespeicherte Seiten; aktuell: stack.css) */
 .stack-groups { display: grid; gap: 16px; margin-top: 24px; }
 .subpage-content .stack-group h2 { margin: 0; padding: 0 0 12px; border: 0; }
 .stack-row:last-child { padding-bottom: 0; }
