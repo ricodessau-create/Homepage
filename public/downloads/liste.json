@@ -15,11 +15,11 @@
     "system": "win",
     "titel": "RicoDessau Video Studio für Windows (Beta)",
     "kategorie": "Windows 10/11",
-    "version": "0.3.2",
-    "datum": "2026-12-28",
+    "version": "0.4.0",
+    "datum": "2027-01-01",
     "datei": "RicoDessau-Video-Studio-Windows-Setup.exe",
-    "sha256": "238393d2c01076076c620e1d8a53f6b9a50fca423f66b95b973da660cb9396fa",
-    "beschreibung": "Videos schneiden, mit KI erzeugen und Stimmen klonen. Setup starten. Falls Windows warnt: „Weitere Informationen“, dann „Trotzdem ausführen“. Das Erzeugen braucht einen eigenen GPU-Server (24 GB Grafikspeicher, 130 GB frei), Schneiden geht ohne. Kostenlos, nicht quelloffen. Nutzungsbedingungen liegen dem Programm bei."
+    "sha256": "d50f623c4a99f716ccb30e72ec97fc1351161ef3aab551a63b8e7b223227ff57",
+    "beschreibung": "Mit Rico reden, Videos schneiden, mit KI erzeugen und die eigene Stimme klonen, alles ohne Server auf dem eigenen Computer. Setup starten. Falls Windows warnt: „Weitere Informationen“, dann „Trotzdem ausführen“. Rico lädt beim ersten Start einmal rund 6 GB, für das Erzeugen von Videos bis zu 30 GB dazu. Empfohlen: Grafikkarte mit 8 GB und 32 GB Arbeitsspeicher. Videos erzeugen dauert auf dem eigenen Computer lange. Kostenlos, nicht quelloffen. Nutzungsbedingungen liegen dem Programm bei."
   },
   {
     "app": "video-studio",
