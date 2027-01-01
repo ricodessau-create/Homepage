@@ -3,123 +3,127 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Projekte von RicoDessau: Desktop-Software, Android-Apps, Websites und Minecraft-Erweiterungen.">
+<meta name="description" content="Projekte von RicoDessau: Desktop-Software, Android-Apps, Websites und Minecraft-Plugins.">
 <meta name="theme-color" content="#020617">
 <title>Projekte – RicoDessau</title>
 <link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/projekte.css">
 </head>
 <body>
 <div class="site-banner"><a href="/"><img src="/logo.webp" class="banner-img" alt="RicoDessau – Medien &amp; IT-Dienstleistungen" onerror="this.style.display='none';document.getElementById('sBnFb').style.display='block';"><div class="banner-fallback" id="sBnFb">RicoDessau – Medien &amp; IT-Dienstleistungen</div></a></div>
 <header class="header scrolled"><div class="header-inner"><button class="nav-toggle" id="navToggle" aria-label="Menü öffnen"><span></span><span></span><span></span></button><nav class="nav" id="navMenu"><a href="/">Startseite</a><a href="/leistungen">Leistungen</a><a href="/stack">Stack</a><a href="/projekte" aria-current="page">Projekte</a><a href="/downloads/">Downloads</a><a href="/bewertungen">Bewertungen</a><a href="/kontakt">Kontakt</a></nav></div></header>
-<main><section class="section"><div class="section-inner"><div class="subpage-content subpage-content--wide">
-<p class="section-eyebrow">Ideen werden zu Anwendungen</p><h1>Projekte</h1><p class="section-desc">Meine Arbeiten nach Bereich sortiert. Jede Karte zeigt, wofür das Projekt da ist, wie weit es ist und womit es gebaut wurde.</p>
-<nav class="jump-nav" aria-label="Projektbereiche"><a href="#desktop">Desktop-Software <span>4</span></a><a href="#android">Android-Apps <span>6</span></a><a href="#web">Websites &amp; Plattformen <span>3</span></a><a href="#minecraft">Minecraft <span>2</span></a></nav>
-<section class="project-group" id="desktop" aria-labelledby="desktop-titel"><h2 id="desktop-titel">Desktop-Software</h2><div class="project-grid project-grid--two">
-<article class="card project-card" id="video-studio">
-<div class="project-meta"><span class="project-platform">Windows &amp; macOS</span><span class="proj-status proj-status--beta">Beta</span></div>
-<h3>RicoDessau Video Studio</h3>
+<main class="pj-page"><section class="section"><div class="section-inner">
+<div class="pj-hero"><div class="subpage-content"><p class="section-eyebrow">Ideen werden zu Anwendungen</p><h1>Projekte</h1><p class="section-desc">26 Projekte, von der Android-App bis zum Minecraft-Plugin. Hier siehst du, was sie können und wie weit sie sind.</p></div>
+<div class="pj-fan" aria-hidden="true"><img src="/images/projekte/novus-ledger.webp" alt="" width="120" height="120"><img src="/images/projekte/video-studio.webp" alt="" width="120" height="120"><img src="/images/projekte/andromeda.webp" alt="" width="120" height="120"><img src="/images/projekte/sporadar.webp" alt="" width="120" height="120"><img src="/images/projekte/countdown.webp" alt="" width="120" height="120"></div></div>
+<nav class="pj-nav" aria-label="Projektbereiche"><a class="pj-zone--desktop" href="#desktop"><strong>5</strong><span>Desktop-Software</span></a><a class="pj-zone--android" href="#android"><strong>6</strong><span>Android-Apps</span></a><a class="pj-zone--web" href="#web"><strong>4</strong><span>Websites &amp; Plattformen</span></a><a class="pj-zone--minecraft" href="#minecraft"><strong>11</strong><span>Minecraft-Plugins</span></a></nav>
+<section class="pj-group pj-zone--desktop" id="desktop" aria-labelledby="desktop-titel"><h2 id="desktop-titel">Desktop-Software</h2>
+<div class="pj-grid">
+<article class="pj-card" id="video-studio">
+<div class="pj-head"><img src="/images/projekte/video-studio.webp" alt="" width="84" height="84" loading="lazy"><div><h3>RicoDessau Video Studio</h3><p class="pj-platform">Windows &amp; macOS</p><span class="pj-status pj-status--beta">Beta</span></div></div>
 <p>Schneidet Videos eigenständig und erzeugt neue per KI. Der Assistent „Rico“ steuert alles im Chat, bis zu vier Referenzfiguren bleiben im ganzen Video erkennbar, Gesangsszenen sind lippensynchron. Schneiden geht ohne Server, das Erzeugen braucht einen GPU-Server.</p>
-<ul class="project-tech" aria-label="Technik"><li>TypeScript</li><li>Electron</li><li>FFmpeg</li><li>Python</li></ul>
+<ul class="pj-tech" aria-label="Technik"><li>TypeScript</li><li>Electron</li><li>FFmpeg</li><li>Python</li></ul>
 </article>
-<article class="card project-card" id="smart-repair">
-<div class="project-meta"><span class="project-platform">Windows 10/11</span><span class="proj-status proj-status--beta">Beta</span></div>
-<h3>RicoDessau Smart Repair</h3>
+<article class="pj-card" id="smart-repair">
+<div class="pj-head"><img src="/images/projekte/smart-repair.webp" alt="" width="84" height="84" loading="lazy"><div><h3>RicoDessau Smart Repair</h3><p class="pj-platform">Windows 10/11</p><span class="pj-status pj-status--beta">Beta</span></div></div>
 <p>Sichert Fotos, Videos und Kontakte von Android-Handys, etwa von Nothing, Samsung und Honor, und spielt sie nach dem Werksreset wieder ein. Das Handy wird automatisch erkannt, Anleitungen je Marke helfen weiter.</p>
-<ul class="project-tech" aria-label="Technik"><li>TypeScript</li><li>Electron</li></ul>
+<ul class="pj-tech" aria-label="Technik"><li>TypeScript</li><li>Electron</li></ul>
 </article>
-<article class="card project-card" id="datarescue">
-<div class="project-meta"><span class="project-platform">Windows 10/11</span><span class="proj-status proj-status--dev">In Entwicklung</span></div>
-<h3>DataRescue by RicoDessau</h3>
+<article class="pj-card" id="datarescue">
+<div class="pj-head"><img src="/images/projekte/datarescue.webp" alt="" width="84" height="84" loading="lazy"><div><h3>DataRescue by RicoDessau</h3><p class="pj-platform">Windows 10/11</p><span class="pj-status pj-status--dev">In Entwicklung</span></div></div>
 <p>Analysiert Datenträger und sucht nach wiederherstellbaren Dateien: per Schnellscan im Dateisystem oder per Tiefenscan nach Dateisignaturen. Gefundene Daten werden auf einem separaten Laufwerk gesichert.</p>
-<ul class="project-tech" aria-label="Technik"><li>C#</li><li>.NET 10</li><li>WPF</li></ul>
+<ul class="pj-tech" aria-label="Technik"><li>C#</li><li>.NET 10</li><li>WPF</li></ul>
 </article>
-<article class="card project-card" id="andromeda">
-<div class="project-meta"><span class="project-platform">Desktop</span><span class="proj-status proj-status--dev">In Entwicklung</span></div>
-<h3>Andromeda Browser</h3>
+<article class="pj-card" id="andromeda">
+<div class="pj-head"><img src="/images/projekte/andromeda.webp" alt="" width="84" height="84" loading="lazy"><div><h3>Andromeda Browser</h3><p class="pj-platform">Desktop</p><span class="pj-status pj-status--dev">In Entwicklung</span></div></div>
 <p>Ein Gaming-Browser mit CPU- und Netzwerk-Limiter, einem „Hot-Tabs“-Killer gegen Speicherfresser und einer Seitenleiste für Twitch, Discord und WhatsApp.</p>
-<ul class="project-tech" aria-label="Technik"><li>Rust</li><li>Tauri</li><li>React</li><li>TypeScript</li></ul>
+<ul class="pj-tech" aria-label="Technik"><li>Rust</li><li>Tauri</li><li>React</li><li>TypeScript</li></ul>
+</article>
+<article class="pj-card" id="vectorcut-windows">
+<div class="pj-head"><img src="/images/projekte/vectorcut-windows.webp" alt="" width="84" height="84" loading="lazy"><div><h3>VectorCut für Windows</h3><p class="pj-platform">Windows</p><span class="pj-status pj-status--dev">In Entwicklung</span></div></div>
+<p>Die PC-Ausgabe von VectorCut mit FFmpeg als Schnitt-Motor. Sie wird gerade zum großen Bruder der Handy-App ausgebaut.</p>
+<ul class="pj-tech" aria-label="Technik"><li>Python</li><li>PyQt6</li><li>FFmpeg</li></ul>
 </article>
 </div></section>
-<section class="project-group" id="android" aria-labelledby="android-titel"><h2 id="android-titel">Android-Apps</h2><div class="project-grid">
-<article class="card project-card" id="novus-ledger">
-<div class="project-meta"><span class="project-platform">Android</span><span class="proj-status proj-status--live">Verfügbar</span></div>
-<h3>Novus Ledger</h3>
+<section class="pj-group pj-zone--android" id="android" aria-labelledby="android-titel"><h2 id="android-titel">Android-Apps</h2>
+<div class="pj-grid">
+<article class="pj-card" id="novus-ledger">
+<div class="pj-head"><img src="/images/projekte/novus-ledger.webp" alt="" width="84" height="84" loading="lazy"><div><h3>Novus Ledger</h3><p class="pj-platform">Android</p><span class="pj-status pj-status--live">Verfügbar</span></div></div>
 <p>Buchhaltung für Selbstständige und Kleinunternehmer: Einnahmen, Ausgaben, Rechnungen und Belege an einem Ort, dazu Auswertungen für Monat und Jahr.</p>
-<ul class="project-tech" aria-label="Technik"><li>Kotlin</li><li>Room</li><li>Material 3</li></ul>
-<a class="project-link" href="https://play.google.com/store/apps/details?id=com.ricodessau.buchhaltung" target="_blank" rel="noopener noreferrer">Bei Google Play ansehen <span aria-hidden="true">↗</span></a>
+<ul class="pj-tech" aria-label="Technik"><li>Kotlin</li><li>Room</li><li>Material 3</li></ul>
+<a class="pj-link" href="https://play.google.com/store/apps/details?id=com.ricodessau.buchhaltung" target="_blank" rel="noopener noreferrer">Bei Google Play ansehen <span aria-hidden="true">↗</span></a>
 </article>
-<article class="card project-card" id="sporadar">
-<div class="project-meta"><span class="project-platform">Android</span><span class="proj-status proj-status--dev">In Entwicklung</span></div>
-<h3>Sporadar</h3>
+<article class="pj-card" id="sporadar">
+<div class="pj-head"><img src="/images/projekte/sporadar.webp" alt="" width="84" height="84" loading="lazy"><div><h3>Sporadar</h3><p class="pj-platform">Android</p><span class="pj-status pj-status--dev">In Entwicklung</span></div></div>
 <p>Eine App für die Pilzsuche: Der Saisonkalender zeigt, welche Arten gerade Saison haben. Eigene Funde lassen sich mit Ort und Datum festhalten.</p>
-<ul class="project-tech" aria-label="Technik"><li>Kotlin</li><li>Jetpack Compose</li><li>Google Maps</li></ul>
+<ul class="pj-tech" aria-label="Technik"><li>Kotlin</li><li>Jetpack Compose</li><li>Google Maps</li></ul>
 </article>
-<article class="card project-card" id="vectorcut">
-<div class="project-meta"><span class="project-platform">Android</span><span class="proj-status proj-status--dev">In Entwicklung</span></div>
-<h3>VectorCut Studio</h3>
+<article class="pj-card" id="vectorcut">
+<div class="pj-head"><img src="/images/projekte/vectorcut.webp" alt="" width="84" height="84" loading="lazy"><div><h3>VectorCut Studio</h3><p class="pj-platform">Android</p><span class="pj-status pj-status--dev">In Entwicklung</span></div></div>
 <p>Ein Video-Editor mit Mehrspur-Zeitleiste. Schnitte und Überblendungen sehen im Export genauso aus wie in der Vorschau.</p>
-<ul class="project-tech" aria-label="Technik"><li>Kotlin</li><li>Media3</li></ul>
+<ul class="pj-tech" aria-label="Technik"><li>Kotlin</li><li>Media3</li></ul>
 </article>
-<article class="card project-card" id="ai-music-video-studio">
-<div class="project-meta"><span class="project-platform">Android</span><span class="proj-status proj-status--dev">In Entwicklung</span></div>
-<h3>AI Music Video Studio</h3>
+<article class="pj-card" id="ai-music-video-studio">
+<div class="pj-head"><img src="/images/projekte/ai-music-video-studio.webp" alt="" width="84" height="84" loading="lazy"><div><h3>AI Music Video Studio</h3><p class="pj-platform">Android</p><span class="pj-status pj-status--dev">In Entwicklung</span></div></div>
 <p>Erzeugt aus einem Song ein passendes Musikvideo, die Szenen richten sich nach den Liedabschnitten. Kostenlos, ohne Wasserzeichen und ohne Abo.</p>
-<ul class="project-tech" aria-label="Technik"><li>Kotlin</li><li>Jetpack Compose</li><li>Media3</li><li>Room</li></ul>
-<a class="project-link" href="https://github.com/ricodessau-create/AI-Music-Video-Studio" target="_blank" rel="noopener noreferrer">Quellcode ansehen <span aria-hidden="true">↗</span></a>
+<ul class="pj-tech" aria-label="Technik"><li>Kotlin</li><li>Jetpack Compose</li><li>Media3</li><li>Room</li></ul>
+<a class="pj-link" href="https://github.com/ricodessau-create/AI-Music-Video-Studio" target="_blank" rel="noopener noreferrer">Quellcode ansehen <span aria-hidden="true">↗</span></a>
 </article>
-<article class="card project-card" id="countdown">
-<div class="project-meta"><span class="project-platform">Android</span><span class="proj-status proj-status--dev">In Entwicklung</span></div>
-<h3>Countdown</h3>
+<article class="pj-card" id="countdown">
+<div class="pj-head"><img src="/images/projekte/countdown.webp" alt="" width="84" height="84" loading="lazy"><div><h3>Countdown</h3><p class="pj-platform">Android</p><span class="pj-status pj-status--dev">In Entwicklung</span></div></div>
 <p>Zählt bis Neujahr und startet jedes Jahr von selbst neu, mit Feuerwerk um Mitternacht und Widget für den Startbildschirm. Kommt ohne Internetzugriff aus.</p>
-<ul class="project-tech" aria-label="Technik"><li>Kotlin</li></ul>
+<ul class="pj-tech" aria-label="Technik"><li>Kotlin</li></ul>
 </article>
-<article class="card project-card" id="community-app">
-<div class="project-meta"><span class="project-platform">Android</span><span class="proj-status proj-status--off">Dienst eingestellt</span></div>
-<h3>Minecraft Community App</h3>
+<article class="pj-card" id="community-app">
+<div class="pj-head"><span class="pj-symbol"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14 22v-1a3 3 0 0 0-3-3H5a3 3 0 0 0-3 3v1" /> <path d="M22 16v-1a3 3 0 0 0-3-3h-4" /> <circle cx="16" cy="5" r="3" /> <circle cx="8" cy="11" r="3" /> </svg></span><div><h3>Minecraft Community App</h3><p class="pj-platform">Android</p><span class="pj-status pj-status--off">Dienst eingestellt</span></div></div>
 <p>Die App ist weiterhin zum Download verfügbar, der zugehörige Online-Dienst wurde eingestellt. Funktionen, die den Server brauchen, stehen nicht mehr zur Verfügung.</p>
-<ul class="project-tech" aria-label="Technik"><li>Android</li></ul>
+<ul class="pj-tech" aria-label="Technik"><li>Android</li></ul>
 </article>
 </div></section>
-<section class="project-group" id="web" aria-labelledby="web-titel"><h2 id="web-titel">Websites &amp; Plattformen</h2><div class="project-grid">
-<article class="card project-card" id="mtf22">
-<div class="project-meta"><span class="project-platform">Website</span><span class="proj-status proj-status--live">Live</span></div>
-<h3>MTF-22 – Offizielle Website</h3>
+<section class="pj-group pj-zone--web" id="web" aria-labelledby="web-titel"><h2 id="web-titel">Websites &amp; Plattformen</h2>
+<div class="pj-grid">
+<article class="pj-card" id="mtf22">
+<div class="pj-head"><span class="pj-symbol"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /> </svg></span><div><h3>MTF-22 – Offizielle Website</h3><p class="pj-platform">Website</p><span class="pj-status pj-status--live">Live</span></div></div>
 <p>Die öffentliche Website der Medizinischen Task Force 22 mit Auftrag, Organisation, Fahrzeugen und aktuellen Meldungen. Dazu gehören ein eigenes Verwaltungs-Backend sowie Betreuung und Betrieb.</p>
-<ul class="project-tech" aria-label="Technik"><li>Webentwicklung</li><li>Verwaltungs-Backend</li><li>Responsive Design</li></ul>
-<a class="project-link" href="https://mtf22.de" target="_blank" rel="noopener noreferrer">Website besuchen <span aria-hidden="true">↗</span></a>
+<ul class="pj-tech" aria-label="Technik"><li>Webentwicklung</li><li>Verwaltungs-Backend</li><li>Responsive Design</li></ul>
+<a class="pj-link" href="https://mtf22.de" target="_blank" rel="noopener noreferrer">Website besuchen <span aria-hidden="true">↗</span></a>
 </article>
-<article class="card project-card" id="mtf22-app">
-<div class="project-meta"><span class="project-platform">Android &amp; Web-App</span><span class="proj-status proj-status--live">Intern im Einsatz</span></div>
-<h3>MTF-22 – Interne Einsatz-App</h3>
+<article class="pj-card" id="mtf22-app">
+<div class="pj-head"><span class="pj-symbol"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16.247 7.761a6 6 0 0 1 0 8.478" /> <path d="M19.075 4.933a10 10 0 0 1 0 14.134" /> <path d="M4.925 19.067a10 10 0 0 1 0-14.134" /> <path d="M7.753 16.239a6 6 0 0 1 0-8.478" /> <circle cx="12" cy="12" r="2" /> </svg></span><div><h3>MTF-22 – Interne Einsatz-App</h3><p class="pj-platform">Android &amp; Web-App</p><span class="pj-status pj-status--live">Intern im Einsatz</span></div></div>
 <p>Plattform für Organisation und Kommunikation innerhalb der Medizinischen Task Force 22, mit Meldungen und Rechteverwaltung nach Rollen. Zugang haben nur berechtigte Mitglieder.</p>
-<ul class="project-tech" aria-label="Technik"><li>Flutter</li><li>Progressive Web App</li><li>Backend &amp; Datenbank</li></ul>
-<a class="project-link" href="https://mtf22.duckdns.org/" target="_blank" rel="noopener noreferrer">MTF-22-App öffnen <span aria-hidden="true">↗</span></a>
+<ul class="pj-tech" aria-label="Technik"><li>Flutter</li><li>Progressive Web App</li><li>Backend &amp; Datenbank</li></ul>
+<a class="pj-link" href="https://mtf22.duckdns.org/" target="_blank" rel="noopener noreferrer">MTF-22-App öffnen <span aria-hidden="true">↗</span></a>
 </article>
-<article class="card project-card" id="skaldenzorn">
-<div class="project-meta"><span class="project-platform">Website</span><span class="proj-status proj-status--live">Live</span></div>
-<h3>SKALDENZORN – Offizielle Website</h3>
+<article class="pj-card" id="skaldenzorn">
+<div class="pj-head"><img src="/images/projekte/skaldenzorn.webp" alt="" width="84" height="84" loading="lazy"><div><h3>SKALDENZORN – Offizielle Website</h3><p class="pj-platform">Website</p><span class="pj-status pj-status--live">Live</span></div></div>
 <p>Die Website des Nordic-Metal-Projekts mit Musik, Veröffentlichungen und den sechs Skalden. Eigenes dunkles Design, Spotify-Player und Link zum Shop.</p>
-<ul class="project-tech" aria-label="Technik"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-<a class="project-link" href="https://www.skaldenzorn.de" target="_blank" rel="noopener noreferrer">Website besuchen <span aria-hidden="true">↗</span></a>
+<ul class="pj-tech" aria-label="Technik"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+<a class="pj-link" href="https://www.skaldenzorn.de" target="_blank" rel="noopener noreferrer">Website besuchen <span aria-hidden="true">↗</span></a>
+</article>
+<article class="pj-card" id="homepage">
+<div class="pj-head"><img src="/images/projekte/homepage.webp" alt="" width="84" height="84" loading="lazy"><div><h3>ricodessau.de</h3><p class="pj-platform">Website</p><span class="pj-status pj-status--live">Live</span></div></div>
+<p>Die Seite, auf der du gerade bist: von Hand gebaut, schnell und ohne Baukasten, mit Downloads, Bewertungen und Kontaktformular.</p>
+<ul class="pj-tech" aria-label="Technik"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Firebase</li></ul>
 </article>
 </div></section>
-<section class="project-group" id="minecraft" aria-labelledby="minecraft-titel"><h2 id="minecraft-titel">Minecraft</h2><div class="project-grid project-grid--two">
-<article class="card project-card" id="minecraft-plugins">
-<div class="project-meta"><span class="project-platform">Paper-Server</span></div>
-<h3>Individuelle Minecraft-Erweiterungen</h3>
-<p>Eigene Plugins für Spielerfortschritt und Jobs, Handel und Wirtschaft, Grundstücke, Kisten und Belohnungen, Events und Serververwaltung, auf Wunsch für Java- und Bedrock-Spieler.</p>
-<ul class="project-tech" aria-label="Technik"><li>Java</li><li>Paper API</li><li>Maven</li></ul>
-</article>
-<article class="card project-card" id="ricoasyncedit">
-<div class="project-meta"><span class="project-platform">Paper-Server</span><span class="proj-status proj-status--dev">In Entwicklung</span></div>
-<h3>RicoAsyncEdit</h3>
-<p>Eine eigenständige Weiterentwicklung von FastAsyncWorldEdit für aktuelle Paper-Versionen. Ziel ist der volle bewährte Funktionsumfang, ergänzt um eigene Erweiterungen.</p>
-<ul class="project-tech" aria-label="Technik"><li>Java</li><li>Paper API</li><li>Gradle</li></ul>
-</article>
+<section class="pj-group pj-zone--minecraft" id="minecraft" aria-labelledby="minecraft-titel"><h2 id="minecraft-titel">Minecraft-Plugins</h2>
+<p class="pj-lead">Eigene Erweiterungen für Paper- und Purpur-Server, geschrieben in Java.</p>
+<div class="pj-plugins" id="minecraft-plugins">
+<article class="pj-plugin" id="bierofen"><span class="pj-symbol"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" /> </svg></span><h3>BierOfen</h3><p>Öfen zum Aufrüsten in fünf Stufen, bezahlt mit Spielgeld. Mit Menü und eingebautem Wiki.</p><small>Version 2.0.1</small></article>
+<article class="pj-plugin" id="biercrates"><span class="pj-symbol"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 22v-9" /> <path d="M15.17 2.21a1.67 1.67 0 0 1 1.63 0L21 4.57a1.93 1.93 0 0 1 0 3.36L8.82 14.79a1.66 1.66 0 0 1-1.64 0L3 12.43a1.93 1.93 0 0 1 0-3.36z" /> <path d="M20 13v3.87a2.06 2.06 0 0 1-1.11 1.83l-6 3.08a1.93 1.93 0 0 1-1.78 0l-6-3.08A2.06 2.06 0 0 1 4 16.87V13" /> <path d="M21 12.43a1.93 1.93 0 0 0 0-3.36L8.83 2.2a1.64 1.64 0 0 0-1.63 0L3 4.57a1.93 1.93 0 0 0 0 3.36l12.18 6.86a1.64 1.64 0 0 0 1.63 0z" /> </svg></span><h3>BierCrates</h3><p>Belohnungskisten mit Schlüsseln, Sterne-Stufen und einstellbaren Gewinnchancen.</p><small>Version 1.3</small></article>
+<article class="pj-plugin" id="bierball"><span class="pj-symbol"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 7a16 16 20 0 1 10.98 4.362" /> <path d="M12 12a13 13 0 0 1-8.66 5" /> <path d="M16.83 13.634a16 16 0 0 1-9.267 7.328" /> <path d="M20.66 17A13 13 0 0 0 12 12a13 13 0 0 1 0-10" /> <path d="M8.17 15.366a16 16 0 0 1-1.713-11.69" /> <circle cx="12" cy="12" r="10" /> </svg></span><h3>BierBall</h3><p>Fußball als Minigame: zwei Teams, eigene Arenen, Tore und Spielstand. Auch für Bedrock-Spieler.</p><small>Version 1.0.0</small></article>
+<article class="pj-plugin" id="bierevents"><span class="pj-symbol"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 2.015a3 3 0 0 1 .836 3.216" /> <path d="M14.53 8.849c0-.798.37-1.596 1.755-1.596 1.126 0 1.855-.515 1.855-1.684C18.153 2.948 20.6 2 22 2" /> <path d="M15 2h.01" /> <path d="M21 16h.01" /> <path d="M22 11.764a3 3 0 0 0-4.246.247" /> <path d="M22 7h.01" /> <path d="M3.828 15.828 8.13 20.13" /> <path d="m5.46 11.462 7.001 7" /> <path d="M6 3h.01" /> <path d="M6.591 8.465a1 1 0 0 1 1.585-.249l7.595 7.454a1 1 0 0 1-.341 1.646l-12.134 4.68A1 1 0 0 1 2 20.713L6.54 8.579z" /> </svg></span><h3>BierEvents</h3><p>Zehn Minispiele per Zufall oder auf Befehl, von Spleef über Sumo bis Ludo und Quiz.</p><small>Version 1.0.0</small></article>
+<article class="pj-plugin" id="bierendinstanz"><span class="pj-symbol"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m13 19 6-6" /> <path d="M14.5 17.5 3.586 6.586A2 2 0 0 1 3 5.172V3h2.172a2 2 0 0 1 1.414.586L17.5 14.5" /> <path d="m14.828 6.172 2.586-2.586A2 2 0 0 1 18.828 3H21v2.172a2 2 0 0 1-.586 1.414l-2.586 2.586" /> <path d="m16 16 4 4" /> <path d="m19 21 2-2" /> <path d="m5 14 4 4" /> <path d="m5 21-2-2" /> <path d="M7.5 16.5 4 20" /> </svg></span><h3>BierEndInstanz</h3><p>Eigene End-Welten für Gruppen: Freunde einladen, gemeinsam starten, ungestört kämpfen.</p><small>Version 1.1.0</small></article>
+<article class="pj-plugin" id="bierskydrop"><span class="pj-symbol"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 7v14" /> <path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /> <path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" /> <rect x="3" y="7" width="18" height="4" rx="1" /> </svg></span><h3>BierSkyDrop</h3><p>Loot-Kisten, die vom Himmel fallen, mit eigenem Beutepool und wöchentlichem Limit.</p><small>Version 1.3.1</small></article>
+<article class="pj-plugin" id="beacontools"><span class="pj-symbol"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3L11 9.999" /> <path d="M15.973 4.027A13 13 0 0 0 5.902 2.373c-1.398.342-1.092 2.158.277 2.601a19.9 19.9 0 0 1 5.822 3.024" /> <path d="M16.001 11.999a19.9 19.9 0 0 1 3.024 5.824c.444 1.369 2.26 1.676 2.603.278A13 13 0 0 0 20 8.069" /> <path d="M18.352 3.352a1.205 1.205 0 0 0-1.704 0l-5.296 5.296a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l5.296-5.296a1.205 1.205 0 0 0 0-1.704z" /> </svg></span><h3>BeaconTools</h3><p>Besondere Werkzeuge und 25 eigene Verzauberungen, zum Beispiel automatisches Schmelzen oder Holzfällen.</p><small>Version 1.1.0</small></article>
+<article class="pj-plugin" id="bierruestung"><span class="pj-symbol"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> </svg></span><h3>BierRuestung</h3><p>Besondere Rüstungen mit eigenen Büchern und Boni für das komplette Set.</p><small>Version 1.2.1</small></article>
+<article class="pj-plugin" id="bierban"><span class="pj-symbol"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3l8.384-8.381" /> <path d="m16 16 6-6" /> <path d="m21.5 10.5-8-8" /> <path d="m8 8 6-6" /> <path d="m8.5 7.5 8 8" /> </svg></span><h3>BierBan</h3><p>Bann- und Mute-System mit festen Gründen, Bann-Nummern und abgestuften Rechten fürs Team.</p><small>Version 2.0</small></article>
+<article class="pj-plugin" id="bierupdate"><span class="pj-symbol"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /> </svg></span><h3>BierUpdate</h3><p>Hält Geyser und Floodgate automatisch aktuell, damit Bedrock-Spieler immer auf den Server kommen.</p><small>Version 1.0.0</small></article>
+<article class="pj-plugin" id="ricoasyncedit"><span class="pj-symbol"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2" /> <rect x="14" y="2" width="8" height="8" rx="1" /> </svg></span><h3>RicoAsyncEdit</h3><p>Weiterentwicklung von FastAsyncWorldEdit für aktuelle Paper-Versionen, ergänzt um eigene Funktionen.</p><span class="pj-status pj-status--dev">In Entwicklung</span></article>
+<a class="pj-plugin pj-cta" href="/kontakt"><strong>Dein eigenes Plugin?</strong><span>Erzähl mir, was dein Server können soll.</span><b>Anfragen →</b></a>
 </div></section>
-<p class="project-note">Beta-Versionen lassen sich bereits nutzen, sind aber noch nicht abschließend getestet. Projekte „in Entwicklung“ sind noch keine fertigen Produkte. Womit ich arbeite, steht im <a href="/stack">Tech-Stack</a>.</p>
-</div></div></section></main>
+<p class="pj-note">Beta-Versionen lassen sich bereits nutzen, sind aber noch nicht abschließend getestet. Projekte „in Entwicklung“ sind noch keine fertigen Produkte. Womit ich arbeite, steht im <a href="/stack">Tech-Stack</a>.</p>
+</div></section></main>
 <footer class="footer"><div class="footer-inner"><div class="footer-logo"><img src="/logo.webp" class="footer-logo-img" alt="RicoDessau"><span>© <span id="year"></span> RicoDessau – Medien &amp; IT-Dienstleistungen · Ricardo Renitzsch</span></div><div class="footer-links"><a href="/agb">AGB</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></div></div></footer>
 <script src="/script.js"></script>
 </body></html>
