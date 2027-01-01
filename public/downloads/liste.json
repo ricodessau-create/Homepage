@@ -4,10 +4,10 @@
     "system": "win",
     "titel": "RicoDessau Smart Repair für Windows (Beta)",
     "kategorie": "Windows 10/11",
-    "version": "0.3.1",
+    "version": "0.3.2",
     "datum": "2027-01-01",
     "datei": "RicoDessau-Smart-Repair-Windows-Setup.exe",
-    "sha256": "5b58c1e9718bd34151afc26d5212d1b7b35c76a1c7c2c2e335f82bb681279691",
+    "sha256": "3901ad1d62fd9d5d567466a22d30088a295a28775799321adf47eafd70b453f4",
     "beschreibung": "Rettet Bilder, Videos und Kontakte von Android-Handys (Nothing, Samsung, Honor und weitere), hilft beim Werksreset und bei der Neuinstallation. Setup starten. Falls Windows warnt: „Weitere Informationen“, dann „Trotzdem ausführen“. Beim ersten Start lädt das Programm Googles Platform-Tools nach. Kostenlos, nicht quelloffen."
   },
   {
@@ -15,10 +15,10 @@
     "system": "win",
     "titel": "RicoDessau Video Studio für Windows (Beta)",
     "kategorie": "Windows 10/11",
-    "version": "0.4.1",
+    "version": "0.4.2",
     "datum": "2027-01-01",
     "datei": "RicoDessau-Video-Studio-Windows-Setup.exe",
-    "sha256": "f03ef6bdd06fcf9ea6295cb270ba78033f7dc507a8b726ced74426425aa4dab3",
+    "sha256": "feddc17bebf0a58e44ef738a30a953fe8d656113dda689904707cbfc40f040f2",
     "beschreibung": "Mit Rico reden, Videos schneiden, mit KI erzeugen und die eigene Stimme klonen, alles ohne Server auf dem eigenen Computer. Setup starten. Falls Windows warnt: „Weitere Informationen“, dann „Trotzdem ausführen“. Rico lädt beim ersten Start einmal rund 6 GB, für das Erzeugen von Videos bis zu 30 GB dazu. Empfohlen: Grafikkarte mit 8 GB und 32 GB Arbeitsspeicher. Videos erzeugen dauert auf dem eigenen Computer lange. Kostenlos, nicht quelloffen. Nutzungsbedingungen liegen dem Programm bei."
   },
   {
@@ -26,10 +26,10 @@
     "system": "mac-arm64",
     "titel": "RicoDessau Video Studio für Mac mit Apple-Chip (Beta)",
     "kategorie": "macOS",
-    "version": "0.4.1",
+    "version": "0.4.2",
     "datum": "2027-01-01",
     "datei": "RicoDessau-Video-Studio-Mac-Apple-Chip.tar.xz",
-    "sha256": "421877823b5e24d57f730faf4736acc61243869b59d40d2f538ce7f70b4f1525",
+    "sha256": "dac57a1efae72179edd98db8cbd0feefc2f7e2dfee2ccb0722f97434f8825995",
     "beschreibung": "Für Macs mit M-Chip. Mit Rico reden, Videos schneiden und die eigene Stimme klonen geht ohne Server, das Erzeugen von Videos braucht einen GPU-Server. Rico lädt beim ersten Start einmal rund 6 GB. Entpacken und nach Programme ziehen. Beim ersten Start blockiert der Mac die App: Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen“. Erzeugte Inhalte sind als KI-generiert gekennzeichnet. Kostenlos, nicht quelloffen. Nutzungsbedingungen liegen dem Programm bei."
   },
   {
@@ -37,10 +37,10 @@
     "system": "mac-x64",
     "titel": "RicoDessau Video Studio für Mac mit Intel (Beta)",
     "kategorie": "macOS",
-    "version": "0.4.1",
+    "version": "0.4.2",
     "datum": "2027-01-01",
     "datei": "RicoDessau-Video-Studio-Mac-Intel.tar.xz",
-    "sha256": "5c7dc441482c76cd6d88ceb490cb3007e4b72f77c97a2a97c5569ba08f187219",
+    "sha256": "d2c86f2be3cc4712a6f919ae4ac181d39f1429a659d12011cd73e8e91ea36443",
     "beschreibung": "Für Macs mit Intel-Prozessor. Videos schneiden geht ohne Server, Rico und das Erzeugen von Videos brauchen einen GPU-Server. Entpacken und nach Programme ziehen. Beim ersten Start blockiert der Mac die App: Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen“. Erzeugte Inhalte sind als KI-generiert gekennzeichnet. Kostenlos, nicht quelloffen. Nutzungsbedingungen liegen dem Programm bei."
   }
 ]
