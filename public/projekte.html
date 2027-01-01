@@ -3,41 +3,122 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Ausgewählte Projekte von RicoDessau: Datenrettung, Apps, Gaming-Software und individuelle Minecraft-Serverentwicklung.">
+<meta name="description" content="Projekte von RicoDessau: Desktop-Software, Android-Apps, Websites und Minecraft-Erweiterungen.">
 <meta name="theme-color" content="#020617">
 <title>Projekte – RicoDessau</title>
 <link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="/css/style.css">
-<style>
-.project-intro{max-width:760px;margin-bottom:34px}.project-group{margin-top:42px}.project-group h2{font-size:clamp(1.15rem,2.5vw,1.45rem);margin-bottom:16px}.project-card{display:flex;flex-direction:column;min-height:100%}.project-card .project-copy{flex:1}.project-card .proj-tags{margin-top:16px}.project-card .project-link{display:inline-flex;align-items:center;gap:7px;margin-top:18px;color:var(--cyan-bright);font-size:.84rem;font-weight:650}.project-card .project-link:hover{text-decoration:underline}.project-card .project-link:focus-visible{outline:2px solid var(--cyan);outline-offset:4px;border-radius:4px}.project-card--featured{border-color:rgba(6,182,212,.35)}.project-card--featured::before{opacity:1}.project-note{color:var(--text-soft);font-size:.82rem;margin-top:22px;max-width:760px}@media(prefers-reduced-motion:reduce){.project-card,.project-card::before,.project-card .project-link{transition:none}}
-</style>
 </head>
 <body>
 <div class="site-banner"><a href="/"><img src="/logo.webp" class="banner-img" alt="RicoDessau – Medien &amp; IT-Dienstleistungen" onerror="this.style.display='none';document.getElementById('sBnFb').style.display='block';"><div class="banner-fallback" id="sBnFb">RicoDessau – Medien &amp; IT-Dienstleistungen</div></a></div>
 <header class="header scrolled"><div class="header-inner"><button class="nav-toggle" id="navToggle" aria-label="Menü öffnen"><span></span><span></span><span></span></button><nav class="nav" id="navMenu"><a href="/">Startseite</a><a href="/leistungen">Leistungen</a><a href="/stack">Stack</a><a href="/projekte" aria-current="page">Projekte</a><a href="/downloads/">Downloads</a><a href="/bewertungen">Bewertungen</a><a href="/kontakt">Kontakt</a></nav></div></header>
-<main><section class="section"><div class="section-inner"><div class="subpage-content">
-<div class="project-intro"><p class="section-eyebrow">Ideen werden zu Anwendungen</p><h1>Projekte</h1><p class="section-desc">Von mobilen Anwendungen und Desktop-Software über Webplattformen bis zu individuellen Gaming- und Serverlösungen: Die Projekte zeigen die Bandbreite meiner Entwicklungsarbeit – von veröffentlichten Anwendungen bis zu laufenden Eigenentwicklungen.</p></div>
-<section class="project-group" aria-labelledby="software-heading"><h2 id="software-heading">Software &amp; Anwendungen</h2><div class="grid">
-<article class="card project-card project-card--featured"><div class="project-copy"><span class="proj-badge">Windows &amp; Mac · Kostenloser Download</span><h3>AI Video Studio</h3><p>Eine Desktop-Anwendung, die Videos eigenständig schneidet und per KI erzeugt: Szenen folgen dem Text, bis zu vier Referenzfiguren bleiben über das ganze Video hinweg erkennbar, inklusive Lippensynchronität für Gesangsszenen. Der Assistent „Rico" steuert den Ablauf im Chat, das Klonen von Stimmen läuft nur mit ausdrücklicher Zustimmung. Schneiden funktioniert ohne eigenen Server, das Erzeugen braucht einen GPU-Server.</p><div class="proj-tags"><span>Electron-Desktop-App</span><span>KI-Videoerzeugung</span><span>Windows &amp; macOS</span><span>Closed Source</span></div></div></article>
-<article class="card project-card"><div class="project-copy"><span class="proj-badge">Windows · Kostenloser Download (Beta)</span><h3>RicoDessau Smart Repair</h3><p>Rettet Fotos, Videos und Kontakte von Android-Handys bekannter Marken wie Nothing, Samsung und Honor. Das Programm erkennt das Handy automatisch, sichert die Daten und hilft beim Werksreset direkt vom PC aus – lehnt ein Modell das ab, führt eine markenspezifische Anleitung weiter. Danach lassen sich die gesicherten Daten wieder einspielen.</p><div class="proj-tags"><span>Electron-Desktop-App</span><span>Android-Datenrettung</span><span>Windows 10/11</span><span>Closed Source</span></div></div></article>
-<article class="card project-card"><div class="project-copy"><span class="proj-badge">Windows · In Entwicklung</span><h3>DataRescue by RicoDessau</h3><p>Ein Windows-Tool zur Analyse von Datenträgern und zur Suche nach wiederherstellbaren Dateien. Es kombiniert schnelle Dateisystem-Scans mit einer tiefergehenden Suche nach Dateisignaturen und unterstützt dabei, gefundene Daten auf einem separaten Zielmedium zu sichern.</p><div class="proj-tags"><span>Datenträgeranalyse</span><span>Dateiwiederherstellung</span><span>Windows 10/11</span></div></div></article>
-<article class="card project-card"><div class="project-copy"><span class="proj-badge">Android · App</span><h3>Novus Ledger</h3><p>Eine Android-Buchhaltungs-App für Selbstständige und Kleinunternehmer. Novus Ledger unterstützt die strukturierte Verwaltung von Einnahmen, Ausgaben und Rechnungen und bündelt wichtige kaufmännische Abläufe in einer mobilen Anwendung.</p><div class="proj-tags"><span>Android</span><span>Buchhaltung</span><span>Kleinunternehmen</span></div></div><a class="project-link" href="https://play.google.com/store/apps/details?id=com.ricodessau.buchhaltung" target="_blank" rel="noopener noreferrer">Bei Google Play ansehen <span aria-hidden="true">↗</span></a></article>
-<article class="card project-card"><div class="project-copy"><span class="proj-badge">Android · In Entwicklung</span><h3>Sporadar</h3><p>Eine Android-App für die Pilzsuche: Ein Saisonkalender zeigt, welche Pilzarten gerade Saison haben, eigene Funde lassen sich mit Ort und Datum festhalten und nach Zeitraum durchsehen.</p><div class="proj-tags"><span>Android</span><span>Jetpack Compose</span><span>Standortdaten</span></div></div></article>
-<article class="card project-card"><div class="project-copy"><span class="proj-badge">Android · In Entwicklung</span><h3>VectorCut Studio</h3><p>Ein Video-Editor für Android mit Mehrspur-Zeitleiste: Schnitte und Überblendungen zeigen in Vorschau und Export dasselbe Ergebnis.</p><div class="proj-tags"><span>Android</span><span>Videoschnitt</span><span>Mehrspur-Timeline</span></div></div></article>
-<article class="card project-card"><div class="project-copy"><span class="proj-badge">Android · Open Source · In Entwicklung</span><h3>AI Music Video Studio</h3><p>Eine offene Android-App, die aus einem Song automatisch ein passendes Musikvideo erzeugt – Szenen richten sich nach den Liedabschnitten, ganz ohne versteckte Kosten, Wasserzeichen oder Abos.</p><div class="proj-tags"><span>Android</span><span>Open Source</span><span>Kostenlos</span></div></div><a class="project-link" href="https://github.com/ricodessau-create/AI-Music-Video-Studio" target="_blank" rel="noopener noreferrer">Quellcode ansehen <span aria-hidden="true">↗</span></a></article>
-<article class="card project-card"><div class="project-copy"><span class="proj-badge">Android · Download verfügbar · Dienst eingestellt</span><h3>Minecraft Community App</h3><p>Die Android-App ist weiterhin zum Download verfügbar. Der dazugehörige Online-Dienst wurde jedoch eingestellt. Serverabhängige Community-Funktionen stehen deshalb nicht mehr zur Verfügung.</p><div class="proj-tags"><span>Android</span><span>Download verfügbar</span><span>Service eingestellt</span></div></div></article>
+<main><section class="section"><div class="section-inner"><div class="subpage-content subpage-content--wide">
+<p class="section-eyebrow">Ideen werden zu Anwendungen</p><h1>Projekte</h1><p class="section-desc">Meine Arbeiten nach Bereich sortiert. Jede Karte zeigt, wofür das Projekt da ist, wie weit es ist und womit es gebaut wurde.</p>
+<nav class="jump-nav" aria-label="Projektbereiche"><a href="#desktop">Desktop-Software <span>4</span></a><a href="#android">Android-Apps <span>6</span></a><a href="#web">Websites &amp; Plattformen <span>3</span></a><a href="#minecraft">Minecraft <span>2</span></a></nav>
+<section class="project-group" id="desktop" aria-labelledby="desktop-titel"><h2 id="desktop-titel">Desktop-Software</h2><div class="project-grid project-grid--two">
+<article class="card project-card" id="video-studio">
+<div class="project-meta"><span class="project-platform">Windows &amp; macOS</span><span class="proj-status proj-status--beta">Beta</span></div>
+<h3>RicoDessau Video Studio</h3>
+<p>Schneidet Videos eigenständig und erzeugt neue per KI. Der Assistent „Rico“ steuert alles im Chat, bis zu vier Referenzfiguren bleiben im ganzen Video erkennbar, Gesangsszenen sind lippensynchron. Schneiden geht ohne Server, das Erzeugen braucht einen GPU-Server.</p>
+<ul class="project-tech" aria-label="Technik"><li>TypeScript</li><li>Electron</li><li>FFmpeg</li><li>Python</li></ul>
+</article>
+<article class="card project-card" id="smart-repair">
+<div class="project-meta"><span class="project-platform">Windows 10/11</span><span class="proj-status proj-status--beta">Beta</span></div>
+<h3>RicoDessau Smart Repair</h3>
+<p>Sichert Fotos, Videos und Kontakte von Android-Handys, etwa von Nothing, Samsung und Honor, und spielt sie nach dem Werksreset wieder ein. Das Handy wird automatisch erkannt, Anleitungen je Marke helfen weiter.</p>
+<ul class="project-tech" aria-label="Technik"><li>TypeScript</li><li>Electron</li></ul>
+</article>
+<article class="card project-card" id="datarescue">
+<div class="project-meta"><span class="project-platform">Windows 10/11</span><span class="proj-status proj-status--dev">In Entwicklung</span></div>
+<h3>DataRescue by RicoDessau</h3>
+<p>Analysiert Datenträger und sucht nach wiederherstellbaren Dateien: per Schnellscan im Dateisystem oder per Tiefenscan nach Dateisignaturen. Gefundene Daten werden auf einem separaten Laufwerk gesichert.</p>
+<ul class="project-tech" aria-label="Technik"><li>C#</li><li>.NET 10</li><li>WPF</li></ul>
+</article>
+<article class="card project-card" id="andromeda">
+<div class="project-meta"><span class="project-platform">Desktop</span><span class="proj-status proj-status--dev">In Entwicklung</span></div>
+<h3>Andromeda Browser</h3>
+<p>Ein Gaming-Browser mit CPU- und Netzwerk-Limiter, einem „Hot-Tabs“-Killer gegen Speicherfresser und einer Seitenleiste für Twitch, Discord und WhatsApp.</p>
+<ul class="project-tech" aria-label="Technik"><li>Rust</li><li>Tauri</li><li>React</li><li>TypeScript</li></ul>
+</article>
 </div></section>
-<section class="project-group" aria-labelledby="web-heading"><h2 id="web-heading">Websites &amp; digitale Plattformen</h2><div class="grid">
-<article class="card project-card"><div class="project-copy"><span class="proj-badge">Website · Live</span><h3>MTF-22 – Offizielle Website</h3><p>Die öffentliche Website der Medizinischen Task Force 22 präsentiert Auftrag, Organisation, Teileinheiten, Fahrzeuge und aktuelle Meldungen. Zum Projekt gehören die individuelle Webentwicklung, ein eigenes Verwaltungs-Backend für Inhalte und Medien sowie die technische Betreuung und der Betrieb.</p><div class="proj-tags"><span>Webentwicklung</span><span>Content-Verwaltung</span><span>Responsive Design</span><span>Datenschutz</span></div></div><a class="project-link" href="https://mtf22.de" target="_blank" rel="noopener noreferrer">Website besuchen <span aria-hidden="true">↗</span></a></article>
-<article class="card project-card"><div class="project-copy"><span class="proj-badge">Website · Live</span><h3>SKALDENZORN – Offizielle Website</h3><p>Die Website des Nordic-Metal-Projekts SKALDENZORN stellt Musik, Veröffentlichungen und die sechs Skalden vor. Eigenes dunkles Design, für Handy und Desktop gebaut, mit Spotify-Player und Link zum Shop für CD und Vinyl.</p><div class="proj-tags"><span>Webdesign</span><span>Webentwicklung</span><span>Responsive Design</span></div></div><a class="project-link" href="https://www.skaldenzorn.de" target="_blank" rel="noopener noreferrer">Website besuchen <span aria-hidden="true">↗</span></a></article>
-<article class="card project-card"><div class="project-copy"><span class="proj-badge">Android &amp; PWA · Intern im Einsatz</span><h3>MTF-22 – Interne Einsatz-App</h3><p>Eine eigens entwickelte Plattform für die interne Organisation und Kommunikation der Medizinischen Task Force 22. Sie verbindet Android-App und Progressive Web App mit Backend, Datenbank, rollenbasierter Rechteverwaltung, Meldungen und internen Kommunikationsfunktionen. Der Zugang ist ausschließlich berechtigten Mitgliedern vorbehalten.</p><div class="proj-tags"><span>Flutter</span><span>Android</span><span>Progressive Web App</span><span>Interne Kommunikation</span><span>Rollen- &amp; Rechteverwaltung</span></div></div><a class="project-link" href="https://mtf22.duckdns.org/" target="_blank" rel="noopener noreferrer">MTF-22-App öffnen <span aria-hidden="true">↗</span></a></article>
+<section class="project-group" id="android" aria-labelledby="android-titel"><h2 id="android-titel">Android-Apps</h2><div class="project-grid">
+<article class="card project-card" id="novus-ledger">
+<div class="project-meta"><span class="project-platform">Android</span><span class="proj-status proj-status--live">Verfügbar</span></div>
+<h3>Novus Ledger</h3>
+<p>Buchhaltung für Selbstständige und Kleinunternehmer: Einnahmen, Ausgaben, Rechnungen und Belege an einem Ort, dazu Auswertungen für Monat und Jahr.</p>
+<ul class="project-tech" aria-label="Technik"><li>Kotlin</li><li>Room</li><li>Material 3</li></ul>
+<a class="project-link" href="https://play.google.com/store/apps/details?id=com.ricodessau.buchhaltung" target="_blank" rel="noopener noreferrer">Bei Google Play ansehen <span aria-hidden="true">↗</span></a>
+</article>
+<article class="card project-card" id="sporadar">
+<div class="project-meta"><span class="project-platform">Android</span><span class="proj-status proj-status--dev">In Entwicklung</span></div>
+<h3>Sporadar</h3>
+<p>Eine App für die Pilzsuche: Der Saisonkalender zeigt, welche Arten gerade Saison haben. Eigene Funde lassen sich mit Ort und Datum festhalten.</p>
+<ul class="project-tech" aria-label="Technik"><li>Kotlin</li><li>Jetpack Compose</li><li>Google Maps</li></ul>
+</article>
+<article class="card project-card" id="vectorcut">
+<div class="project-meta"><span class="project-platform">Android</span><span class="proj-status proj-status--dev">In Entwicklung</span></div>
+<h3>VectorCut Studio</h3>
+<p>Ein Video-Editor mit Mehrspur-Zeitleiste. Schnitte und Überblendungen sehen im Export genauso aus wie in der Vorschau.</p>
+<ul class="project-tech" aria-label="Technik"><li>Kotlin</li><li>Media3</li></ul>
+</article>
+<article class="card project-card" id="ai-music-video-studio">
+<div class="project-meta"><span class="project-platform">Android</span><span class="proj-status proj-status--dev">In Entwicklung</span></div>
+<h3>AI Music Video Studio</h3>
+<p>Erzeugt aus einem Song ein passendes Musikvideo, die Szenen richten sich nach den Liedabschnitten. Kostenlos, ohne Wasserzeichen und ohne Abo.</p>
+<ul class="project-tech" aria-label="Technik"><li>Kotlin</li><li>Jetpack Compose</li><li>Media3</li><li>Room</li></ul>
+<a class="project-link" href="https://github.com/ricodessau-create/AI-Music-Video-Studio" target="_blank" rel="noopener noreferrer">Quellcode ansehen <span aria-hidden="true">↗</span></a>
+</article>
+<article class="card project-card" id="countdown">
+<div class="project-meta"><span class="project-platform">Android</span><span class="proj-status proj-status--dev">In Entwicklung</span></div>
+<h3>Countdown</h3>
+<p>Zählt bis Neujahr und startet jedes Jahr von selbst neu, mit Feuerwerk um Mitternacht und Widget für den Startbildschirm. Kommt ohne Internetzugriff aus.</p>
+<ul class="project-tech" aria-label="Technik"><li>Kotlin</li></ul>
+</article>
+<article class="card project-card" id="community-app">
+<div class="project-meta"><span class="project-platform">Android</span><span class="proj-status proj-status--off">Dienst eingestellt</span></div>
+<h3>Minecraft Community App</h3>
+<p>Die App ist weiterhin zum Download verfügbar, der zugehörige Online-Dienst wurde eingestellt. Funktionen, die den Server brauchen, stehen nicht mehr zur Verfügung.</p>
+<ul class="project-tech" aria-label="Technik"><li>Android</li></ul>
+</article>
 </div></section>
-<section class="project-group" aria-labelledby="gaming-heading"><h2 id="gaming-heading">Gaming &amp; Serverentwicklung</h2><div class="grid">
-<article class="card project-card"><div class="project-copy"><span class="proj-badge">Minecraft · Serverentwicklung</span><h3>Individuelle Minecraft-Erweiterungen</h3><p>Individuell entwickelte Minecraft-Serverfunktionen und Erweiterungen für Paper-Server. Das Spektrum reicht von eigenen Gameplay-Systemen und Automatisierungen bis zu Werkzeugen für Administration und Community-Verwaltung:</p><div class="proj-tags"><span>Spielerfortschritt &amp; Jobs</span><span>Handel &amp; Wirtschaft</span><span>Grundstücksverwaltung</span><span>Belohnungs- &amp; Kistensysteme</span><span>Events &amp; Saisonaktionen</span><span>Gameplay-Modi</span><span>Java-/Bedrock-Kompatibilität</span><span>Serververwaltung</span></div></div></article>
-<article class="card project-card"><div class="project-copy"><span class="proj-badge">Paper · In Entwicklung</span><h3>RicoAsyncEdit</h3><p>Eine eigenständige Weiterentwicklung auf Basis von FastAsyncWorldEdit für aktuelle Paper-Versionen. Ziel ist es, den bewährten Funktionsumfang mit eigenen Erweiterungen zu verbinden und die Kompatibilität über mehrere Minecraft-Versionen hinweg zu pflegen.</p><div class="proj-tags"><span>Java</span><span>Paper API</span><span>FAWE-Fork</span><span>Eigene Erweiterungen</span></div></div></article>
-<article class="card project-card"><div class="project-copy"><span class="proj-badge">Desktop · In Entwicklung</span><h3>Andromeda Gaming Browser</h3><p>Ein eigenständiger Desktop-Browser mit Fokus auf Gaming: CPU- und Netzwerk-Limiter für einzelne Tabs, ein „Hot-Tabs"-Killer gegen Speicherfresser sowie eine Seitenleiste für Twitch, Discord und WhatsApp neben dem eigentlichen Browserfenster. Rust-Kern und React-Oberfläche verbinden native Performance mit praktischen Gaming-Funktionen.</p><div class="proj-tags"><span>Rust</span><span>Tauri</span><span>React</span><span>Gaming</span></div></div></article>
+<section class="project-group" id="web" aria-labelledby="web-titel"><h2 id="web-titel">Websites &amp; Plattformen</h2><div class="project-grid">
+<article class="card project-card" id="mtf22">
+<div class="project-meta"><span class="project-platform">Website</span><span class="proj-status proj-status--live">Live</span></div>
+<h3>MTF-22 – Offizielle Website</h3>
+<p>Die öffentliche Website der Medizinischen Task Force 22 mit Auftrag, Organisation, Fahrzeugen und aktuellen Meldungen. Dazu gehören ein eigenes Verwaltungs-Backend sowie Betreuung und Betrieb.</p>
+<ul class="project-tech" aria-label="Technik"><li>Webentwicklung</li><li>Verwaltungs-Backend</li><li>Responsive Design</li></ul>
+<a class="project-link" href="https://mtf22.de" target="_blank" rel="noopener noreferrer">Website besuchen <span aria-hidden="true">↗</span></a>
+</article>
+<article class="card project-card" id="mtf22-app">
+<div class="project-meta"><span class="project-platform">Android &amp; Web-App</span><span class="proj-status proj-status--live">Intern im Einsatz</span></div>
+<h3>MTF-22 – Interne Einsatz-App</h3>
+<p>Plattform für Organisation und Kommunikation innerhalb der Medizinischen Task Force 22, mit Meldungen und Rechteverwaltung nach Rollen. Zugang haben nur berechtigte Mitglieder.</p>
+<ul class="project-tech" aria-label="Technik"><li>Flutter</li><li>Progressive Web App</li><li>Backend &amp; Datenbank</li></ul>
+<a class="project-link" href="https://mtf22.duckdns.org/" target="_blank" rel="noopener noreferrer">MTF-22-App öffnen <span aria-hidden="true">↗</span></a>
+</article>
+<article class="card project-card" id="skaldenzorn">
+<div class="project-meta"><span class="project-platform">Website</span><span class="proj-status proj-status--live">Live</span></div>
+<h3>SKALDENZORN – Offizielle Website</h3>
+<p>Die Website des Nordic-Metal-Projekts mit Musik, Veröffentlichungen und den sechs Skalden. Eigenes dunkles Design, Spotify-Player und Link zum Shop.</p>
+<ul class="project-tech" aria-label="Technik"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+<a class="project-link" href="https://www.skaldenzorn.de" target="_blank" rel="noopener noreferrer">Website besuchen <span aria-hidden="true">↗</span></a>
+</article>
 </div></section>
-<p class="project-note">Die Projekte befinden sich in unterschiedlichen Entwicklungs- und Reifegraden. Als „in Entwicklung“ gekennzeichnete Vorhaben sind noch nicht als fertige oder allgemein verfügbare Produkte zu verstehen.</p>
+<section class="project-group" id="minecraft" aria-labelledby="minecraft-titel"><h2 id="minecraft-titel">Minecraft</h2><div class="project-grid project-grid--two">
+<article class="card project-card" id="minecraft-plugins">
+<div class="project-meta"><span class="project-platform">Paper-Server</span></div>
+<h3>Individuelle Minecraft-Erweiterungen</h3>
+<p>Eigene Plugins für Spielerfortschritt und Jobs, Handel und Wirtschaft, Grundstücke, Kisten und Belohnungen, Events und Serververwaltung, auf Wunsch für Java- und Bedrock-Spieler.</p>
+<ul class="project-tech" aria-label="Technik"><li>Java</li><li>Paper API</li><li>Maven</li></ul>
+</article>
+<article class="card project-card" id="ricoasyncedit">
+<div class="project-meta"><span class="project-platform">Paper-Server</span><span class="proj-status proj-status--dev">In Entwicklung</span></div>
+<h3>RicoAsyncEdit</h3>
+<p>Eine eigenständige Weiterentwicklung von FastAsyncWorldEdit für aktuelle Paper-Versionen. Ziel ist der volle bewährte Funktionsumfang, ergänzt um eigene Erweiterungen.</p>
+<ul class="project-tech" aria-label="Technik"><li>Java</li><li>Paper API</li><li>Gradle</li></ul>
+</article>
+</div></section>
+<p class="project-note">Beta-Versionen lassen sich bereits nutzen, sind aber noch nicht abschließend getestet. Projekte „in Entwicklung“ sind noch keine fertigen Produkte. Womit ich arbeite, steht im <a href="/stack">Tech-Stack</a>.</p>
 </div></div></section></main>
 <footer class="footer"><div class="footer-inner"><div class="footer-logo"><img src="/logo.webp" class="footer-logo-img" alt="RicoDessau"><span>© <span id="year"></span> RicoDessau – Medien &amp; IT-Dienstleistungen · Ricardo Renitzsch</span></div><div class="footer-links"><a href="/agb">AGB</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></div></div></footer>
 <script src="/script.js"></script>
